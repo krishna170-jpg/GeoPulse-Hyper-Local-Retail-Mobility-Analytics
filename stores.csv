@@ -1,0 +1,22 @@
+StoreID,StoreName,Area,Category,Latitude,Longitude,FloorArea,OpenedOn
+ST001,Food Hub 1,Zone A,Food & Beverage,26.145809,91.733622,"1,305 sq ft",2021-09-12
+ST002,Fashion Hub 2,Zone A,fashion,26.14436,91.735645,"2,479 sq ft","April 15, 2022"
+ST003,Electronics Hub 3,Zone A,Electronics,26.143514,91.737797,174 sqm,09/09/2018
+ST004,Food Hub 4,Zone A,FOOD & BEVERAGE,26.150497,91.734981,112 sqm,
+ST005,Grocery Hub 5,Zone B,GROCERY,26.149681,91.74248,"2,868 sq ft",2018-05-23
+ST006,Electronics Hub 6,Zone B,Electronics ,26.151521,91.743003,"1,516 sq ft",12-Jul-19
+ST007,Electronics Hub 7,Zone B,ELECTRONICS,26.150626,91.747037,"1,775 sq ft",17/05/2023
+ST008,Food Hub 8,Zone B,food and beverage,26.14592,91.744041,"1,192 sq ft",12-Oct-20
+ST009,Food Hub 9,Zone C,FOOD & BEVERAGE,91.730905,26.135576,74 sqm,10 Oct 2019
+ST010,Grocery Hub 10,Zone C,grocery,26.139641,91.730134,"3,941 sq ft",09-Apr-23
+ST011,Grocery Hub 11,Zone C,GROCERY,26.137464,91.724173,"2,929 sq ft",01/03/2018
+ST012,Fashion Hub 12,Zone C,Fashion,26.138399,91.730071,161 m2,24-Apr-16
+ST013,Food Hub 13,Zone D,Food & Beverage,26.159279,91.730014,94 sqm,"October 17, 2020"
+ST014,Electronics Hub 14,Zone D,ELECTRONICS,26.159364,91.730592,"1,817 sq ft",15/05/2024
+ST015,Electronics Hub 15,Zone D,ELECTRONICS,26.157724,91.73073,142 m2,18/03/2020
+ST016,Grocery Hub 16,Zone D,Grocery,26.154296,91.729008,244 sqm,23/10/2018
+ST017,Fashion Hub 17,Zone E,Fashion,26.129002,91.752213,248 sqm,14/06/2024
+ST018,Fashion Hub 18,Zone E,Apparel,26.129051,91.752521,138 sqm,29/04/2022
+ST019,Fashion Hub 19,Zone E,Apparel,26.125951,91.750216,"1,596 sq ft","February 07, 2017"
+ST020,Grocery Hub 20,Zone E,GROCERY,26.134485,91.749282,"3,924 sq ft",17 Jul 2021
+ST007,Electronics Hub 7,Zone B,ELECTRONICS,26.150626,91.747037,"1,775 sq ft",17/05/2023

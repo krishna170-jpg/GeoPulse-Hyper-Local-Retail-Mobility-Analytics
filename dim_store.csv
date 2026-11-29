@@ -1,0 +1,21 @@
+store_id,store_name,zone,category,latitude,longitude,floor_area_sqm,opened_on
+ST001,Food Hub 1,Zone A,Food & Beverage,26.145809,91.733622,121.2,2021-09-12
+ST002,Fashion Hub 2,Zone A,Fashion,26.14436,91.735645,230.3,2022-04-15
+ST003,Electronics Hub 3,Zone A,Electronics,26.143514,91.737797,174.0,2018-09-09
+ST004,Food Hub 4,Zone A,Food & Beverage,26.150497,91.734981,112.0,
+ST005,Grocery Hub 5,Zone B,Grocery,26.149681,91.74248,266.4,2018-05-23
+ST006,Electronics Hub 6,Zone B,Electronics,26.151521,91.743003,140.8,2019-07-12
+ST007,Electronics Hub 7,Zone B,Electronics,26.150626,91.747037,164.9,2023-05-17
+ST008,Food Hub 8,Zone B,Food & Beverage,26.14592,91.744041,110.7,2020-10-12
+ST009,Food Hub 9,Zone C,Food & Beverage,26.135576,91.730905,74.0,2019-10-10
+ST010,Grocery Hub 10,Zone C,Grocery,26.139641,91.730134,366.1,2023-04-09
+ST011,Grocery Hub 11,Zone C,Grocery,26.137464,91.724173,272.1,2018-03-01
+ST012,Fashion Hub 12,Zone C,Fashion,26.138399,91.730071,161.0,2016-04-24
+ST013,Food Hub 13,Zone D,Food & Beverage,26.159279,91.730014,94.0,2020-10-17
+ST014,Electronics Hub 14,Zone D,Electronics,26.159364,91.730592,168.8,2024-05-15
+ST015,Electronics Hub 15,Zone D,Electronics,26.157724,91.73073,142.0,2020-03-18
+ST016,Grocery Hub 16,Zone D,Grocery,26.154296,91.729008,244.0,2018-10-23
+ST017,Fashion Hub 17,Zone E,Fashion,26.129002,91.752213,248.0,2024-06-14
+ST018,Fashion Hub 18,Zone E,Fashion,26.129051,91.752521,138.0,2022-04-29
+ST019,Fashion Hub 19,Zone E,Fashion,26.125951,91.750216,148.3,2017-02-07
+ST020,Grocery Hub 20,Zone E,Grocery,26.134485,91.749282,364.6,2021-07-17
