@@ -1,0 +1,2 @@
+store_id,store_name,zone,category,latitude,longitude,FloorArea,OpenedOn,reject_reason
+ST007,Electronics Hub 7,Zone B,ELECTRONICS,26.150626,91.747037,"1,775 sq ft",17/05/2023,duplicate store_id

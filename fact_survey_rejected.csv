@@ -1,0 +1,36 @@
+respondent_id,store_id,VisitDate,Gender,DateOfBirth,MonthlySpend,DistanceToStore,reject_reason,gender_raw,gender,visit_date,birth_date,age
+R00001,ST006,2026-10-09,M,"February 11, 2008","₹12,800",0.34 mi,duplicate respondent,,,,,
+R00002,ST012,2026-10-30,M,05/09/2005,"Rs 4,219",0.40 mi,duplicate respondent,,,,,
+R00003,ST018,22/10/2026,Female,02-Dec-85,4.9K,0.66 mi,duplicate respondent,,,,,
+R00004,ST006,25-Oct-26,Man,02-Dec-07,INR 7187,2414 m,duplicate respondent,,,,,
+R00005,ST017,2026-10-24,Male,10-Sep-04,"Rs 11,997",0.55 mi,duplicate respondent,,,,,
+R00006,ST017,20 Oct 2026,Female,"April 21, 1994",INR 2704,0.99 km,duplicate respondent,,,,,
+R00007,ST019,22 Oct 2026,MALE,03/01/1998,4.5K,0.44 mi,duplicate respondent,,,,,
+R00008,ST005,15-Oct-26,FEMALE,06-May-79,2186,250 m,duplicate respondent,,,,,
+R00009,ST010,"October 29, 2026",Man,10/02/1993,1684,1275 m,duplicate respondent,,,,,
+R00010,ST009,2026-10-23,f,30 May 1989,1.6K,0.28 mi,duplicate respondent,,,,,
+R00011,ST018,2026-10-09,f,24/09/1994,"Rs 4,368","1,127 m",duplicate respondent,,,,,
+R00012,ST013,13/10/2026,Woman,"May 16, 1992","Rs 2,336",622 m,duplicate respondent,,,,,
+R00013,ST007,27 Oct 2026,M,2002-08-21,6311,489 m,duplicate respondent,,,,,
+R00014,ST003,12-Oct-26,Man,2002-10-05,"₹12,473",1.05 mi,duplicate respondent,,,,,
+R00015,ST008,26 Oct 2026,Male,17/02/2003,0.5K,"1,381 m",duplicate respondent,,,,,
+R00151,ST999,2026-10-19,FEMALE,1992-04-01,"Rs 14,558",1.44 km,unknown store_id,,,,,
+R00347,ST999,2026-10-19,,25-May-84,"Rs 4,025",0.56 mi,unknown store_id,,,,,
+R00666,ST999,22-Oct-26,FEMALE,1996-06-20,"₹3,762",1132 m,unknown store_id,,,,,
+R00707,ST999,18 Oct 2026,Man,18/08/1989,3118,745 m,unknown store_id,,,,,
+R00802,ST999,19-Oct-26,female,14/12/2000,6.5K,0.99 mi,unknown store_id,,,,,
+R00824,ST999,08 Oct 2026,Woman,06-Feb-05,"₹4,841",1.18 mi,unknown store_id,,,,,
+R00826,ST999,11/10/2026,m,09-Aug-97,"Rs 4,189",0.39 km,unknown store_id,,,,,
+R01012,ST999,24/10/2026,Man,12/03/1987,INR 931,0.57 km,unknown store_id,,,,,
+R00138,ST002,"October 08, 2026",FEMALE,2031-04-02,"Rs 2,729",935 m,impossible age,FEMALE,Female,2026-10-08,2031-04-02,-4
+R00464,ST007,08-Oct-26,MALE,1890-01-15,"Rs 5,856",2992 m,impossible age,MALE,Male,2026-10-08,1890-01-15,137
+R00540,ST018,"October 28, 2026",M,1890-01-15,"Rs 3,739",1.30 km,impossible age,M,Male,2026-10-28,1890-01-15,137
+R00618,ST018,2026-10-08,f,2031-04-02,"Rs 6,968",0.89 km,impossible age,f,Female,2026-10-08,2031-04-02,-4
+R00743,ST018,"October 11, 2026",Man,1890-01-15,"Rs 2,404",683 m,impossible age,Man,Male,2026-10-11,1890-01-15,137
+R00778,ST019,27-Oct-26,F,2031-04-02,INR 2175,512 m,impossible age,F,Female,2026-10-27,2031-04-02,-4
+R00825,ST002,08 Oct 2026,f,1890-01-15,"₹5,867",1677 m,impossible age,f,Female,2026-10-08,1890-01-15,137
+R01148,ST010,22 Oct 2026,f,2031-04-02,1639,0.58 mi,impossible age,f,Female,2026-10-22,2031-04-02,-4
+R01314,ST014,"October 18, 2026",M,1890-01-15,"Rs 6,610",0.36 mi,impossible age,M,Male,2026-10-18,1890-01-15,137
+R01701,ST012,27/10/2026,M,2031-04-02,6.8K,1.30 km,impossible age,M,Male,2026-10-27,2031-04-02,-4
+R01748,ST002,21-Oct-26,f,2031-04-02,2.4K,0.63 mi,impossible age,f,Female,2026-10-21,2031-04-02,-4
+R01940,ST018,2026-10-13,Male,1890-01-15,3.8K,0.86 mi,impossible age,Male,Male,2026-10-13,1890-01-15,137

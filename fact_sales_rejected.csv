@@ -1,0 +1,31 @@
+store_id,SaleDate,ProductCategory,Units,Revenue,sale_date_parsed,product_category,reject_reason,revenue_inr,units,sale_date
+ST999,11-Oct-26,FASHION,2,"Rs. 2,867",2026-10-11,Fashion,unknown store_id,,,
+ST999,01/11/2026,Grocery ,36,"INR 6,092",2026-11-01,Grocery,unknown store_id,,,
+ST999,"October 25, 2026",ELECTRONICS,1,"₹5,843.49",2026-10-25,Electronics,unknown store_id,,,
+ST001,08-Oct-26,Grocery,20,"-Rs. 3,085",2026-10-08,Grocery,revenue or units missing or negative,-3085.0,20.0,
+ST002,"October 26, 2026",Fashion,6,-9839.37,2026-10-26,Fashion,revenue or units missing or negative,-9839.37,6.0,
+ST004,2026-10-09,Food & Beverage,29,,2026-10-09,Food & Beverage,revenue or units missing or negative,,29.0,
+ST005,"October 15, 2026",Fashion wear,1,,2026-10-15,Fashion,revenue or units missing or negative,,1.0,
+ST005,"October 29, 2026",Apparel,2,-2375.50,2026-10-29,Fashion,revenue or units missing or negative,-2375.5,2.0,
+ST011,10/10/2026,Food & Beverage,12,,2026-10-10,Food & Beverage,revenue or units missing or negative,,12.0,
+ST011,18/10/2026,Food&Beverage,9,,2026-10-18,Food & Beverage,revenue or units missing or negative,,9.0,
+ST012,"October 07, 2026",electronics,1,"-₹3,841.26",2026-10-07,Electronics,revenue or units missing or negative,-3841.26,1.0,
+ST012,"October 31, 2026",grocery,17,,2026-10-31,Grocery,revenue or units missing or negative,,17.0,
+ST013,27/10/2026,GROCERY,5,,2026-10-27,Grocery,revenue or units missing or negative,,5.0,
+ST014,20-Oct-26,Electronics ,1,"-INR 4,895",2026-10-20,Electronics,revenue or units missing or negative,-4895.0,1.0,
+ST020,22-Oct-26,Grocery ,37,"-Rs. 7,176",2026-10-22,Grocery,revenue or units missing or negative,-7176.0,37.0,
+ST016,29 Oct 2026,F&B,3,Rs. 987,2026-10-29,Food & Beverage,duplicate sales row,987.0,3.0,2026-10-29
+ST012,"October 22, 2026",FASHION,8,"₹11,574.47",2026-10-22,Fashion,duplicate sales row,11574.47,8.0,2026-10-22
+ST011,19/10/2026,Grocery ,31,"INR 5,679",2026-10-19,Grocery,duplicate sales row,5679.0,31.0,2026-10-19
+ST017,23/10/2026,GROCERY,6,"Rs. 1,149",2026-10-23,Grocery,duplicate sales row,1149.0,6.0,2026-10-23
+ST006,15-Oct-26,Apparel,2,"Rs. 2,771",2026-10-15,Fashion,duplicate sales row,2771.0,2.0,2026-10-15
+ST008,14-Oct-26,food and beverage,16,4484.46,2026-10-14,Food & Beverage,duplicate sales row,4484.46,16.0,2026-10-14
+ST012,"October 31, 2026",Electronic,1,"₹5,493.96",2026-10-31,Electronics,duplicate sales row,5493.96,1.0,2026-10-31
+ST012,"October 21, 2026",electronics,1,"₹3,812.91",2026-10-21,Electronics,duplicate sales row,3812.91,1.0,2026-10-21
+ST008,23-Oct-26,food and beverage,15,3338.39,2026-10-23,Food & Beverage,duplicate sales row,3338.39,15.0,2026-10-23
+ST010,09-Oct-26,Apparel,2,"INR 3,567",2026-10-09,Fashion,duplicate sales row,3567.0,2.0,2026-10-09
+ST019,"November 01, 2026",Electronic,1,"INR 3,148",2026-11-01,Electronics,duplicate sales row,3148.0,1.0,2026-11-01
+ST008,28-Oct-26,F&B,27,6005.26,2026-10-28,Food & Beverage,duplicate sales row,6005.26,27.0,2026-10-28
+ST001,16-Oct-26,electronics,1,"Rs. 1,945",2026-10-16,Electronics,duplicate sales row,1945.0,1.0,2026-10-16
+ST010,13-Oct-26,electronics,1,"INR 1,872",2026-10-13,Electronics,duplicate sales row,1872.0,1.0,2026-10-13
+ST003,"October 25, 2026",Fashion,2,"₹2,917.90",2026-10-25,Fashion,duplicate sales row,2917.9,2.0,2026-10-25

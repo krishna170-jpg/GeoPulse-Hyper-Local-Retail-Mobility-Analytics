@@ -1,0 +1,1372 @@
+device_id,session_id,latitude,longitude,ts_raw,speed,unit,reject_reason,ts,speed_kmh
+,S003543,26.159054,91.729859,1792493808,0.08,m/s,missing device or session id,,
+,S000577,26.164957,91.753032,1792150743,1.03,m/s,missing device or session id,,
+,S003288,26.154201,91.72889,30/10/2026 15:42:05,0.06,mph,missing device or session id,,
+,S002924,26.14427,91.735769,1792321749,0.24,m/s,missing device or session id,,
+,S000949,26.149754,91.742468,2026-10-14 11:50:09,0.68,kmh,missing device or session id,,
+,S000732,26.151536,91.742686,18/10/2026 16:53:06,0.39,mph,missing device or session id,,
+,S003428,26.135259,91.756165,1791953337,1.12,m/s,missing device or session id,,
+,S000223,26.159283,91.729953,08/10/2026 13:36:22,0.34,mph,missing device or session id,,
+,S003764,26.134635,91.749536,2026-10-06 12:43:10,0.94,kmh,missing device or session id,,
+,S000693,26.150393,91.746916,15/10/2026 14:22:35,0.1,mph,missing device or session id,,
+,S000422,26.146464,91.745239,1792756915,3.5,m/s,missing device or session id,,
+,S001216,26.150343,91.735101,1793318864,0.03,m/s,missing device or session id,,
+,S001613,26.128998,91.752517,1792935254,0.19,m/s,missing device or session id,,
+,S001301,26.131475,91.75638,31/10/2026 18:12:24,2.66,mph,missing device or session id,,
+,S001456,26.159955,91.725889,1793528956,8.73,m/s,missing device or session id,,
+,S003800,26.141678,91.740425,1792058129,1.21,m/s,missing device or session id,,
+,S000232,26.12947,91.752784,1793240501,1.08,m/s,missing device or session id,,
+,S003048,26.129128,91.752374,16/10/2026 12:07:12,0.05,mph,missing device or session id,,
+,S001684,26.14561,91.739523,1793366169,4.85,m/s,missing device or session id,,
+,S002403,26.129,91.752349,15/10/2026 17:12:28,0.02,mph,missing device or session id,,
+,S003781,26.126092,91.73993,2026-10-24 12:19:53,6.24,kmh,missing device or session id,,
+,S000654,26.138104,91.732767,2026-10-29 13:32:46,3.1,kmh,missing device or session id,,
+,S002967,26.129015,91.752263,2026-10-30 19:48:17,0.54,kmh,missing device or session id,,
+,S003503,26.146235,91.744267,1791717709,0.03,m/s,missing device or session id,,
+,S003542,26.140652,91.710129,1792862627,1.39,m/s,missing device or session id,,
+,S000575,26.137392,91.724205,2026-10-11 16:27:11,1.59,kmh,missing device or session id,,
+,S003182,26.15098,91.74456,1792395871,3.5,m/s,missing device or session id,,
+,S002122,26.138429,91.730272,17/10/2026 07:26:56,0.29,mph,missing device or session id,,
+,S002501,26.144298,91.735554,09/10/2026 06:13:58,0.47,mph,missing device or session id,,
+,S000434,26.134684,91.749393,1791524048,0.19,m/s,missing device or session id,,
+,S000119,26.151537,91.742771,2026-10-16 17:08:18,0.04,kmh,missing device or session id,,
+,S001175,26.128715,91.752391,08/10/2026 07:47:07,0.65,mph,missing device or session id,,
+,S001084,26.157258,91.724254,1792898953,1.09,m/s,missing device or session id,,
+,S001754,26.145045,91.755426,2026-10-15 14:11:38,19.6,kmh,missing device or session id,,
+,S002725,26.134527,91.749012,1791287466,0.24,m/s,missing device or session id,,
+,S001048,26.12909,91.752324,06/10/2026 18:15:03,0.22,mph,missing device or session id,,
+,S001611,26.129091,91.752139,2026-10-10 19:11:13,0.85,kmh,missing device or session id,,
+,S000173,26.150542,91.747375,17/10/2026 14:40:00,0.33,mph,missing device or session id,,
+,S000882,26.13804,91.724796,1792306936,1.4,m/s,missing device or session id,,
+,S000586,26.15039,91.734976,31/10/2026 20:23:58,0.53,mph,missing device or session id,,
+,S000810,26.134739,91.749363,1791204690,0.12,m/s,missing device or session id,,
+,S000459,26.137362,91.724319,1791286585,0.1,m/s,missing device or session id,,
+,S000996,26.149526,91.742725,1791268112,0.14,m/s,missing device or session id,,
+,S001612,26.118638,91.755328,1792492883,8.78,m/s,missing device or session id,,
+,S003839,26.125896,91.750071,31/10/2026 11:08:31,0.02,mph,missing device or session id,,
+,S001941,26.128736,91.752262,2026-10-07 18:43:51,0.4,kmh,missing device or session id,,
+,S002820,26.134686,91.74925,1793516769,0.13,m/s,missing device or session id,,
+,S000078,26.138552,91.729897,1792908956,0.02,m/s,missing device or session id,,
+,S002896,26.150468,91.746651,1792398939,0.2,m/s,missing device or session id,,
+,S002692,26.156345,91.741512,2026-11-01 13:55:11,21.05,kmh,missing device or session id,,
+,S000502,26.128928,91.752005,1791898776,0.0,m/s,missing device or session id,,
+,S001085,26.159654,91.730561,2026-10-25 13:30:13,0.5,kmh,missing device or session id,,
+,S002643,26.156003,91.748514,2026-10-27 19:52:19,4.52,kmh,missing device or session id,,
+,S000905,26.167803,91.71805,14/10/2026 16:52:14,7.12,mph,missing device or session id,,
+,S003793,26.154569,91.735038,2026-10-13 13:38:01,41.43,kmh,missing device or session id,,
+,S002973,26.149681,91.742376,1791886180,0.01,m/s,missing device or session id,,
+,S003012,26.139648,91.730288,1791727238,0.14,m/s,missing device or session id,,
+,S003272,26.112199,91.721374,2026-10-23 17:12:00,30.98,kmh,missing device or session id,,
+,S000957,26.1387,91.729996,2026-10-21 16:10:04,0.47,kmh,missing device or session id,,
+,S001811,26.150992,91.742961,1793156930,1.66,m/s,missing device or session id,,
+,S002798,26.145728,91.733569,06/10/2026 19:59:07,0.46,mph,missing device or session id,,
+,S000949,26.149432,91.742344,2026-10-14 11:43:33,0.14,kmh,missing device or session id,,
+,S000302,26.150749,91.73219,11/10/2026 14:01:46,3.3,mph,missing device or session id,,
+,S003257,26.13446,91.749232,1791357212,0.12,m/s,missing device or session id,,
+,S000663,26.137436,91.724103,1792898016,0.09,m/s,missing device or session id,,
+,S001437,26.137179,91.724338,1792513730,0.29,m/s,missing device or session id,,
+,S003624,26.15098,91.712643,20/10/2026 00:22:18,19.52,mph,missing device or session id,,
+,S002690,26.166268,91.747738,21/10/2026 18:54:28,8.63,mph,missing device or session id,,
+,S000876,26.151982,91.732187,2026-10-10 16:59:38,5.33,kmh,missing device or session id,,
+,S002284,26.139701,91.730439,06/10/2026 10:35:19,0.19,mph,missing device or session id,,
+,S003082,26.149424,91.742389,18/10/2026 14:35:38,0.5,mph,missing device or session id,,
+,S001305,26.128725,91.74867,2026-10-20 08:35:28,4.56,kmh,missing device or session id,,
+,S000251,26.135091,91.730595,1793255055,3.56,m/s,missing device or session id,,
+,S002032,26.135403,91.730873,2026-10-30 15:18:05,0.12,kmh,missing device or session id,,
+,S000208,26.15933,91.730115,2026-10-23 12:26:32,0.97,kmh,missing device or session id,,
+,S001841,26.13491,91.766928,25/10/2026 13:26:42,16.72,mph,missing device or session id,,
+,S001755,26.157492,91.731033,1792212658,0.22,m/s,missing device or session id,,
+,S000200,26.150702,91.751744,2026-10-07 09:39:10,13.52,kmh,missing device or session id,,
+,S002930,26.151764,91.743023,2026-10-25 09:06:14,0.01,kmh,missing device or session id,,
+,S002776,26.13363,91.763931,2026-10-24 08:00:04,29.14,kmh,missing device or session id,,
+,S001316,26.13018,91.738519,07/10/2026 12:32:13,3.27,mph,missing device or session id,,
+,S000947,26.140036,91.715457,1791378421,1.11,m/s,missing device or session id,,
+,S002084,26.143411,91.738088,2026-10-30 16:50:59,0.66,kmh,missing device or session id,,
+,S001700,26.13303,91.730873,08/10/2026 08:11:24,3.96,mph,missing device or session id,,
+,S002143,26.134562,91.723654,1792507051,1.73,m/s,missing device or session id,,
+,S001967,26.150606,91.747233,2026-10-08 17:20:36,0.15,kmh,missing device or session id,,
+,S002428,26.154525,91.729226,11/10/2026 12:55:11,0.35,mph,missing device or session id,,
+,S000654,26.143239,91.737347,2026-10-29 13:44:27,3.59,kmh,missing device or session id,,
+,S002829,26.136906,91.747177,2026-10-31 07:00:52,43.8,kmh,missing device or session id,,
+,S003476,26.133235,91.728995,17/10/2026 11:28:13,2.98,mph,missing device or session id,,
+,S002999,26.150625,91.734823,2026-10-22 17:59:44,0.3,kmh,missing device or session id,,
+,S000464,26.150678,91.746529,1792072107,0.27,m/s,missing device or session id,,
+,S000891,26.159745,91.727481,2026-10-07 12:36:22,15.2,kmh,missing device or session id,,
+,S001970,26.139477,91.726202,2026-10-29 18:23:29,5.0,kmh,missing device or session id,,
+,S000282,26.129211,91.752375,1792669825,0.06,m/s,missing device or session id,,
+,S000077,26.137186,91.724288,1791792168,0.25,m/s,missing device or session id,,
+,S000327,26.124121,91.734274,2026-10-05 14:02:22,3.28,kmh,missing device or session id,,
+,S001507,26.135837,91.730768,1792677544,0.51,m/s,missing device or session id,,
+,S000680,26.133938,91.711495,06/10/2026 11:59:13,23.66,mph,missing device or session id,,
+,S002452,26.114789,91.746886,1792048755,1.16,m/s,missing device or session id,,
+,S000348,26.125649,91.75029,2026-10-05 13:13:46,1.05,kmh,missing device or session id,,
+,S001488,26.118527,91.733039,11/10/2026 17:47:56,1.77,mph,missing device or session id,,
+,S002098,26.181914,91.762623,23/10/2026 19:04:14,22.33,mph,missing device or session id,,
+,S000562,26.143468,91.738026,11/10/2026 10:37:31,0.34,mph,missing device or session id,,
+,S001384,26.129166,91.752303,2026-10-06 15:56:26,0.57,kmh,missing device or session id,,
+,S002687,26.135389,91.731169,1792853945,0.23,m/s,missing device or session id,,
+,S000907,26.144539,91.73588,2026-10-26 10:41:03,0.4,kmh,missing device or session id,,
+,S003460,26.129104,91.752464,10/10/2026 16:25:13,0.3,mph,missing device or session id,,
+,S001930,26.152778,91.743208,2026-10-26 19:58:20,37.49,kmh,missing device or session id,,
+,S002461,26.137259,91.724117,07/10/2026 06:32:49,0.72,mph,missing device or session id,,
+,S002518,26.120871,91.739412,1791447422,9.13,m/s,missing device or session id,,
+,S000975,26.128892,91.734744,2026-10-08 17:28:58,5.63,kmh,missing device or session id,,
+,S000375,26.139457,91.730337,13/10/2026 20:29:34,0.46,mph,missing device or session id,,
+,S000802,26.139892,91.730013,1792551314,0.19,m/s,missing device or session id,,
+,S000836,26.137177,91.724478,2026-10-05 14:48:31,0.01,kmh,missing device or session id,,
+,S002032,26.13206,91.735682,2026-10-30 15:04:18,10.66,kmh,missing device or session id,,
+,S002213,26.134773,91.749241,2026-10-30 17:57:04,0.44,kmh,missing device or session id,,
+,S002832,26.10591,91.719149,2026-10-11 21:09:17,33.1,kmh,missing device or session id,,
+,S002885,26.145305,91.733342,2026-10-22 13:46:08,7.12,kmh,missing device or session id,,
+,S000290,26.137688,91.757489,1791363034,1.22,m/s,missing device or session id,,
+,S002504,26.140078,91.728523,1791805889,12.29,m/s,missing device or session id,,
+,S001245,26.157069,91.740899,31/10/2026 18:40:50,14.71,mph,missing device or session id,,
+,S001632,26.137103,91.732819,1791733321,0.63,m/s,missing device or session id,,
+,S003196,26.126291,91.750448,15/10/2026 18:56:34,0.11,mph,missing device or session id,,
+,S001525,26.149722,91.74245,17/10/2026 12:44:42,0.26,mph,missing device or session id,,
+,S002799,26.155993,91.732307,1791683845,1.11,m/s,missing device or session id,,
+,S003191,26.174535,91.724385,2026-10-20 08:36:03,39.81,kmh,missing device or session id,,
+,S003478,26.145803,91.733505,2026-10-07 13:10:33,1.16,kmh,missing device or session id,,
+,S000200,26.150504,91.746966,2026-10-07 09:50:06,0.49,kmh,missing device or session id,,
+,S003031,26.15919,91.729965,2026-10-12 15:23:47,0.47,kmh,missing device or session id,,
+,S002300,26.134783,91.749264,14/10/2026 10:42:27,0.07,mph,missing device or session id,,
+,S001317,26.15371,91.752722,09/10/2026 20:20:06,5.19,mph,missing device or session id,,
+,S001679,26.144274,91.735943,24/10/2026 07:17:31,0.1,mph,missing device or session id,,
+,S000158,26.14447,91.732821,14/10/2026 16:31:04,2.8,mph,missing device or session id,,
+,S002991,26.134226,91.746428,2026-10-18 14:27:30,5.56,kmh,missing device or session id,,
+,S002802,26.155987,91.748111,1792227253,0.96,m/s,missing device or session id,,
+,S003447,26.180335,91.738045,1792928424,8.64,m/s,missing device or session id,,
+,S001946,26.159393,91.730732,2026-10-21 21:16:17,0.82,kmh,missing device or session id,,
+,S002905,26.138467,91.730119,22/10/2026 19:07:18,0.58,mph,missing device or session id,,
+,S000359,26.147451,91.751228,1791560130,1.54,m/s,missing device or session id,,
+,S000503,26.148503,91.745027,06/10/2026 18:46:41,16.73,mph,missing device or session id,,
+,S003014,26.109668,91.739785,30/10/2026 19:15:47,26.41,mph,missing device or session id,,
+,S002512,26.141821,91.728398,1792479694,1.57,m/s,missing device or session id,,
+,S001841,26.144224,91.752984,25/10/2026 13:30:22,18.26,mph,missing device or session id,,
+,S002212,26.122492,91.720933,11/10/2026 13:18:02,22.29,mph,missing device or session id,,
+,S003047,26.16218,91.767495,10/10/2026 18:27:00,17.93,mph,missing device or session id,,
+,S003130,26.165992,91.700735,2026-10-29 13:59:38,28.33,kmh,missing device or session id,,
+,S001451,26.151466,91.742777,1792927928,0.04,m/s,missing device or session id,,
+,S003490,26.125701,91.750067,1791285229,0.26,m/s,missing device or session id,,
+,S001178,26.153354,91.752498,21/10/2026 12:40:41,3.36,mph,missing device or session id,,
+,S002763,26.154049,91.729479,29/10/2026 15:34:26,2.76,mph,missing device or session id,,
+,S003109,26.145848,91.733944,1793062178,0.17,m/s,missing device or session id,,
+,S002542,26.118496,91.703073,2026-10-21 18:23:36,34.38,kmh,missing device or session id,,
+,S000709,26.159318,91.730404,1791798634,0.25,m/s,missing device or session id,,
+,S002516,26.129108,91.721961,20/10/2026 11:43:03,14.68,mph,missing device or session id,,
+,S002070,26.131884,91.738756,07/10/2026 17:34:36,21.21,mph,missing device or session id,,
+,S003526,26.129223,91.75205,1793431996,1.73,m/s,missing device or session id,,
+,S003506,26.149094,91.75211,1792216901,5.78,m/s,missing device or session id,,
+,S003635,26.13771,91.753894,2026-10-18 12:29:15,34.38,kmh,missing device or session id,,
+,S003253,26.155045,91.732225,2026-10-10 12:04:44,6.74,kmh,missing device or session id,,
+,S001756,26.159263,91.729856,2026-10-07 18:57:59,1.3,kmh,missing device or session id,,
+,S003180,26.151096,91.753113,1792816313,8.14,m/s,missing device or session id,,
+,S001377,26.128808,91.75241,1792332332,0.05,m/s,missing device or session id,,
+,S000726,26.146125,91.74406,2026-10-17 20:35:41,0.89,kmh,missing device or session id,,
+,S000053,26.109322,91.735389,05/10/2026 11:48:10,14.77,mph,missing device or session id,,
+,S000444,26.149869,91.727648,2026-10-07 12:32:21,22.36,kmh,missing device or session id,,
+,S000610,26.125731,91.749571,1791964788,1.36,m/s,missing device or session id,,
+,S001897,26.138111,91.730055,1792331217,0.06,m/s,missing device or session id,,
+,S000872,26.152331,91.730282,1792219482,10.26,m/s,missing device or session id,,
+,S001107,26.145803,91.743847,2026-10-26 16:26:39,0.17,kmh,missing device or session id,,
+,S000889,26.154242,91.729,2026-10-20 11:53:57,0.72,kmh,missing device or session id,,
+,S000441,26.135881,91.719468,2026-10-26 16:31:09,6.83,kmh,missing device or session id,,
+,S002341,26.135614,91.731,12/10/2026 11:46:57,0.65,mph,missing device or session id,,
+,S003619,26.137299,91.724179,2026-10-07 17:32:20,0.01,kmh,missing device or session id,,
+,S003572,26.142867,91.729417,1793242322,1.43,m/s,missing device or session id,,
+,S002005,26.134758,91.749738,2026-10-07 20:46:57,0.45,kmh,missing device or session id,,
+,S000151,26.14742,91.722568,12/10/2026 12:07:42,6.07,mph,missing device or session id,,
+,S001914,26.158028,91.730758,07/10/2026 16:26:54,0.14,mph,missing device or session id,,
+,S002895,26.135621,91.730624,12/10/2026 19:03:13,0.12,mph,missing device or session id,,
+,S000256,26.137386,91.724002,27/10/2026 21:43:21,0.31,mph,missing device or session id,,
+,S002801,26.144188,91.735885,21/10/2026 16:26:13,0.38,mph,missing device or session id,,
+,S003120,26.146011,91.733725,2026-10-31 10:58:10,1.27,kmh,missing device or session id,,
+,S001498,26.138035,91.730187,22/10/2026 13:28:25,0.71,mph,missing device or session id,,
+,S001277,26.137222,91.724536,2026-10-24 17:45:22,0.04,kmh,missing device or session id,,
+,S002270,26.144741,91.746133,17/10/2026 11:30:51,1.94,mph,missing device or session id,,
+,S000809,26.137433,91.724149,1792994594,0.15,m/s,missing device or session id,,
+,S003166,26.185352,91.732818,2026-10-14 22:28:45,31.29,kmh,missing device or session id,,
+,S001291,26.138043,91.729857,23/10/2026 17:53:42,0.18,mph,missing device or session id,,
+,S003845,26.138523,91.729954,1791271588,0.09,m/s,missing device or session id,,
+,S001655,26.150575,91.734766,2026-10-19 16:36:45,0.49,kmh,missing device or session id,,
+,S000295,26.135646,91.73083,05/10/2026 14:00:28,0.05,mph,missing device or session id,,
+,S001173,26.128832,91.752242,2026-10-19 20:20:25,0.38,kmh,missing device or session id,,
+,S001938,26.151924,91.737417,12/10/2026 07:57:52,16.63,mph,missing device or session id,,
+,S002529,26.150374,91.746831,1792924107,0.24,m/s,missing device or session id,,
+,S002971,26.140261,91.759239,11/10/2026 16:29:08,7.32,mph,missing device or session id,,
+,S002393,26.150793,91.746851,2026-10-24 09:12:26,0.02,kmh,missing device or session id,,
+,S001320,26.145585,91.733417,31/10/2026 20:30:39,0.21,mph,missing device or session id,,
+,S002212,26.145736,91.733667,11/10/2026 13:23:51,0.55,mph,missing device or session id,,
+,S001141,26.137884,91.733719,08/10/2026 22:02:33,8.91,mph,missing device or session id,,
+,S000687,26.15407,91.728989,1792928117,0.04,m/s,missing device or session id,,
+,S002871,26.144313,91.735721,27/10/2026 21:39:19,2.92,mph,missing device or session id,,
+D0849,S003208,26.150624,91.735044,,0.22,m/s,timestamp missing or unreadable,,
+D1356,S001924,26.159171,91.729835,,0.08,m/s,timestamp missing or unreadable,,
+D1119,S001555,26.13753,91.724488,,0.2,m/s,timestamp missing or unreadable,,
+D0321,S000960,26.14604,91.74831,,5.17,m/s,timestamp missing or unreadable,,
+D0630,S002512,26.157106,91.729715,,1.35,m/s,timestamp missing or unreadable,,
+D1522,S003072,26.150267,91.746924,,1.14,kmh,timestamp missing or unreadable,,
+D1147,S000523,26.143162,91.728221,,3.51,kmh,timestamp missing or unreadable,,
+D1549,S002144,26.129098,91.752537,,0.04,kmh,timestamp missing or unreadable,,
+D0296,S001799,26.145932,91.733827,,0.14,mph,timestamp missing or unreadable,,
+D1588,S002420,26.130278,91.75021,,3.49,kmh,timestamp missing or unreadable,,
+D1031,S003618,26.134498,91.749394,,0.55,mph,timestamp missing or unreadable,,
+D0078,S002482,26.189297,91.742129,,7.0,m/s,timestamp missing or unreadable,,
+D0857,S000664,26.141068,91.737912,,15.69,mph,timestamp missing or unreadable,,
+D0183,S001100,26.160281,91.722778,,1.48,m/s,timestamp missing or unreadable,,
+D0222,S000958,26.14522,91.730152,,7.05,m/s,timestamp missing or unreadable,,
+D0085,S000372,26.137297,91.724729,,0.93,kmh,timestamp missing or unreadable,,
+D0956,S001982,26.144437,91.735782,,0.34,mph,timestamp missing or unreadable,,
+D0523,S002915,26.150549,91.747377,,0.1,kmh,timestamp missing or unreadable,,
+D1293,S002304,26.143674,91.737407,,0.08,m/s,timestamp missing or unreadable,,
+D1717,S000754,26.144311,91.735855,,0.62,kmh,timestamp missing or unreadable,,
+D0853,S003200,26.144519,91.735608,,0.82,kmh,timestamp missing or unreadable,,
+D0356,S000256,26.156263,91.701375,,2.75,mph,timestamp missing or unreadable,,
+D0834,S003055,26.147975,91.731042,,3.08,m/s,timestamp missing or unreadable,,
+D1075,S003226,26.143309,91.737758,,0.63,kmh,timestamp missing or unreadable,,
+D0316,S003502,26.144404,91.735773,,0.01,kmh,timestamp missing or unreadable,,
+D0587,S002902,26.150622,91.74692,,0.29,mph,timestamp missing or unreadable,,
+D0146,S001907,26.134264,91.749545,,0.32,mph,timestamp missing or unreadable,,
+D1452,S000649,26.150182,91.751206,,1.21,m/s,timestamp missing or unreadable,,
+D1542,S000630,26.150468,91.73511,,0.11,m/s,timestamp missing or unreadable,,
+D0143,S000817,26.150578,91.734685,,0.08,mph,timestamp missing or unreadable,,
+D0064,S002565,26.138063,91.7303,,0.43,kmh,timestamp missing or unreadable,,
+D0574,S000420,26.128888,91.772246,,29.11,kmh,timestamp missing or unreadable,,
+D0230,S002531,26.139438,91.730271,,0.61,mph,timestamp missing or unreadable,,
+D1010,S001488,26.120427,91.737553,,1.98,mph,timestamp missing or unreadable,,
+D0460,S002162,26.143712,91.737622,,1.23,kmh,timestamp missing or unreadable,,
+D0759,S002125,26.140948,91.717679,,4.01,m/s,timestamp missing or unreadable,,
+D1129,S002291,26.147133,91.742396,,20.8,kmh,timestamp missing or unreadable,,
+D0675,S000985,26.13959,91.730432,,0.16,m/s,timestamp missing or unreadable,,
+D0313,S000146,26.153466,91.742799,,4.5,kmh,timestamp missing or unreadable,,
+D1067,S003705,26.158017,91.730462,,0.44,mph,timestamp missing or unreadable,,
+D1275,S000525,26.150391,91.747015,,0.41,m/s,timestamp missing or unreadable,,
+D1417,S000602,26.144331,91.73554,,1.22,kmh,timestamp missing or unreadable,,
+D1661,S002922,26.143606,91.737929,,0.35,mph,timestamp missing or unreadable,,
+D0646,S003287,26.145318,91.742642,,7.87,kmh,timestamp missing or unreadable,,
+D0907,S003737,26.152726,91.733874,,31.3,kmh,timestamp missing or unreadable,,
+D0879,S001904,26.148457,91.753399,,6.27,m/s,timestamp missing or unreadable,,
+D0224,S002498,26.165902,91.739269,,6.61,mph,timestamp missing or unreadable,,
+D1244,S002090,26.126177,91.750022,,0.14,mph,timestamp missing or unreadable,,
+D1169,S000990,26.139774,91.73043,,0.04,mph,timestamp missing or unreadable,,
+D0411,S003687,26.136783,91.741088,,8.92,m/s,timestamp missing or unreadable,,
+D0006,S001809,26.135817,91.730771,,0.14,m/s,timestamp missing or unreadable,,
+D0305,S001540,26.139754,91.718855,,24.22,mph,timestamp missing or unreadable,,
+D1791,S000589,26.129164,91.750216,,3.42,m/s,timestamp missing or unreadable,,
+D1476,S001962,26.158235,91.73086,,0.14,m/s,timestamp missing or unreadable,,
+D0112,S000836,26.137471,91.724352,,0.0,kmh,timestamp missing or unreadable,,
+D0080,S000682,26.142754,91.741325,,2.56,mph,timestamp missing or unreadable,,
+D0740,S001279,26.128777,91.752277,,0.0,mph,timestamp missing or unreadable,,
+D0079,S002110,26.134331,91.749543,,0.54,kmh,timestamp missing or unreadable,,
+D0149,S003364,26.13531,91.733102,,3.03,mph,timestamp missing or unreadable,,
+D1502,S003527,26.134463,91.749258,,0.21,mph,timestamp missing or unreadable,,
+D1707,S001827,26.180671,91.74072,,7.49,m/s,timestamp missing or unreadable,,
+D1722,S003805,26.127104,91.722571,,10.15,m/s,timestamp missing or unreadable,,
+D1349,S002081,26.129151,91.752766,,0.32,mph,timestamp missing or unreadable,,
+D1398,S000703,26.143643,91.73754,,0.13,m/s,timestamp missing or unreadable,,
+D0493,S003308,26.143541,91.737811,,1.0,kmh,timestamp missing or unreadable,,
+D0956,S001205,26.162041,91.748635,,17.33,mph,timestamp missing or unreadable,,
+D0936,S003831,26.135425,91.73085,,0.22,m/s,timestamp missing or unreadable,,
+D0866,S001396,26.135425,91.730859,,0.21,mph,timestamp missing or unreadable,,
+D0916,S002867,26.134473,91.749051,,0.6,kmh,timestamp missing or unreadable,,
+D1708,S002979,26.159301,91.729641,,0.15,kmh,timestamp missing or unreadable,,
+D0194,S001527,26.143142,91.741564,,1.75,mph,timestamp missing or unreadable,,
+D0462,S002914,26.132464,91.713497,,4.41,m/s,timestamp missing or unreadable,,
+D1246,S003373,26.138391,91.729768,,0.05,kmh,timestamp missing or unreadable,,
+D1088,S000326,26.144545,91.735701,,0.53,mph,timestamp missing or unreadable,,
+D1685,S002988,26.128548,91.75202,,0.59,mph,timestamp missing or unreadable,,
+D0778,S002572,26.153262,91.739051,,35.06,kmh,timestamp missing or unreadable,,
+D1305,S002458,26.145978,91.733649,,0.18,m/s,timestamp missing or unreadable,,
+D0169,S002209,26.159143,91.729919,,1.52,kmh,timestamp missing or unreadable,,
+D0873,S003090,26.143534,91.75682,,1.32,m/s,timestamp missing or unreadable,,
+D0145,S003139,26.14353,91.737775,,0.5,kmh,timestamp missing or unreadable,,
+D1148,S000499,26.139863,91.730102,,0.34,mph,timestamp missing or unreadable,,
+D1769,S002977,26.134553,91.749549,,0.56,mph,timestamp missing or unreadable,,
+D0651,S001923,26.157843,91.730672,,0.14,m/s,timestamp missing or unreadable,,
+D1496,S000528,26.128868,91.752552,,0.59,mph,timestamp missing or unreadable,,
+D1449,S002153,26.128882,91.752546,,0.26,m/s,timestamp missing or unreadable,,
+D0992,S001679,26.144381,91.735509,,0.33,mph,timestamp missing or unreadable,,
+D0281,S001538,26.139044,91.729898,,0.63,mph,timestamp missing or unreadable,,
+D1274,S000591,26.139447,91.730103,,0.23,mph,timestamp missing or unreadable,,
+D1046,S003566,26.14124,91.736688,,11.92,mph,timestamp missing or unreadable,,
+D1109,S003168,26.138095,91.73177,,17.62,mph,timestamp missing or unreadable,,
+D0043,S003117,26.151566,91.743137,,0.42,kmh,timestamp missing or unreadable,,
+D1029,S001341,26.124578,91.736922,,1.14,m/s,timestamp missing or unreadable,,
+D0474,S002320,26.139955,91.737403,,1.35,m/s,timestamp missing or unreadable,,
+D0674,S002812,26.154392,91.728942,,0.53,mph,timestamp missing or unreadable,,
+D1569,S003193,26.145766,91.727237,,1.19,m/s,timestamp missing or unreadable,,
+D0196,S000167,26.129132,91.752816,,0.04,kmh,timestamp missing or unreadable,,
+D1412,S002337,26.150936,91.747018,,0.55,mph,timestamp missing or unreadable,,
+D0142,S002692,26.145708,91.733613,,0.32,kmh,timestamp missing or unreadable,,
+D0107,S003828,26.145691,91.733582,,0.31,mph,timestamp missing or unreadable,,
+D0878,S000126,26.135221,91.750481,,10.47,mph,timestamp missing or unreadable,,
+D1600,S003023,26.126317,91.750241,,0.77,kmh,timestamp missing or unreadable,,
+D0482,S003674,26.166179,91.746302,,9.7,mph,timestamp missing or unreadable,,
+D0080,S002031,26.133356,91.743575,,15.83,mph,timestamp missing or unreadable,,
+D0886,S002048,26.151364,91.743083,,0.56,kmh,timestamp missing or unreadable,,
+D1466,S002508,26.117997,91.727561,,13.42,mph,timestamp missing or unreadable,,
+D1138,S000514,26.096217,91.712356,,4.52,kmh,timestamp missing or unreadable,,
+D0500,S002657,26.138415,91.730109,,0.03,mph,timestamp missing or unreadable,,
+D0161,S001359,26.144217,91.735449,,0.19,mph,timestamp missing or unreadable,,
+D1796,S000289,26.138525,91.730358,,0.42,mph,timestamp missing or unreadable,,
+D0652,S000804,26.134616,91.751225,,41.65,kmh,timestamp missing or unreadable,,
+D1502,S003531,26.145716,91.733837,,0.07,mph,timestamp missing or unreadable,,
+D1485,S000725,26.127905,91.722815,,0.98,m/s,timestamp missing or unreadable,,
+D0573,S003495,26.119666,91.753466,,8.94,m/s,timestamp missing or unreadable,,
+D1366,S002157,26.154448,91.728834,,0.67,kmh,timestamp missing or unreadable,,
+D1106,S002765,26.125301,91.742727,,22.12,mph,timestamp missing or unreadable,,
+D1183,S001045,26.149863,91.742527,,0.32,kmh,timestamp missing or unreadable,,
+D0585,S001058,26.146311,91.731495,,3.39,m/s,timestamp missing or unreadable,,
+D0896,S000302,26.128833,91.750552,,3.71,mph,timestamp missing or unreadable,,
+D0587,S003049,26.158378,91.735367,,2.96,mph,timestamp missing or unreadable,,
+D1365,S000643,26.12896,91.752582,,0.34,m/s,timestamp missing or unreadable,,
+D0800,S000515,26.139633,91.729927,,0.91,mph,timestamp missing or unreadable,,
+D0611,S002892,26.146006,91.751005,,1.85,mph,timestamp missing or unreadable,,
+D0060,S001723,26.157852,91.730502,,0.01,m/s,timestamp missing or unreadable,,
+D1631,S002929,26.146774,91.781077,,2.14,mph,timestamp missing or unreadable,,
+D0053,S001899,26.125823,91.750001,,0.09,mph,timestamp missing or unreadable,,
+D0720,S000888,26.157614,91.730975,,0.14,m/s,timestamp missing or unreadable,,
+D0955,S003600,26.137806,91.725179,,5.44,kmh,timestamp missing or unreadable,,
+D0424,S001228,26.135478,91.730828,,0.27,kmh,timestamp missing or unreadable,,
+D0685,S003829,26.135286,91.730822,,0.79,kmh,timestamp missing or unreadable,,
+D0185,S002496,26.150569,91.747184,,0.36,mph,timestamp missing or unreadable,,
+D1336,S002869,26.115018,91.749942,,15.51,kmh,timestamp missing or unreadable,,
+D0370,S002945,26.126498,91.750242,,0.69,kmh,timestamp missing or unreadable,,
+D0091,S000330,26.144457,91.762708,,35.19,kmh,timestamp missing or unreadable,,
+D1147,S003605,26.144183,91.735795,,0.61,kmh,timestamp missing or unreadable,,
+D1132,S001660,26.158569,91.755483,,5.2,kmh,timestamp missing or unreadable,,
+D1453,S001274,26.163411,91.720222,,4.83,kmh,timestamp missing or unreadable,,
+D1058,S002466,26.14354,91.737794,,0.19,mph,timestamp missing or unreadable,,
+D1007,S002585,26.140106,91.741588,,3.19,mph,timestamp missing or unreadable,,
+D1637,S001751,26.144803,91.754925,,27.61,mph,timestamp missing or unreadable,,
+D1637,S000992,26.126011,91.750522,,0.39,mph,timestamp missing or unreadable,,
+D1442,S003537,26.137564,91.738921,,2.97,mph,timestamp missing or unreadable,,
+D1090,S002201,26.156868,91.754227,,54.38,kmh,timestamp missing or unreadable,,
+D1249,S002921,26.149682,91.74285,,0.82,kmh,timestamp missing or unreadable,,
+D0535,S003792,26.129,91.752791,,0.08,kmh,timestamp missing or unreadable,,
+D0567,S003199,26.157784,91.730863,,0.04,m/s,timestamp missing or unreadable,,
+D0416,S000680,26.147872,91.730967,,28.15,mph,timestamp missing or unreadable,,
+D0256,S001405,26.15756,91.730641,,0.72,kmh,timestamp missing or unreadable,,
+D1047,S001587,26.149832,91.742404,,0.15,m/s,timestamp missing or unreadable,,
+D1498,S000619,26.144726,91.73546,,0.06,kmh,timestamp missing or unreadable,,
+D0538,S002919,26.151955,91.740847,,15.83,kmh,timestamp missing or unreadable,,
+D0360,S003230,26.143548,91.738221,,0.2,m/s,timestamp missing or unreadable,,
+D0847,S001650,26.149907,91.74268,,1.37,kmh,timestamp missing or unreadable,,
+D1749,S001533,26.128988,91.752121,,0.14,m/s,timestamp missing or unreadable,,
+D0292,S001043,26.120187,91.733988,,4.72,kmh,timestamp missing or unreadable,,
+D0119,S001747,26.129052,91.752613,,0.04,mph,timestamp missing or unreadable,,
+D1646,S001178,26.154351,91.758085,,3.02,mph,timestamp missing or unreadable,,
+D0839,S000195,26.148544,91.718812,,3.32,mph,timestamp missing or unreadable,,
+D0677,S002206,26.157753,91.723297,,2.71,mph,timestamp missing or unreadable,,
+D0725,S002953,26.160644,91.754268,,11.86,mph,timestamp missing or unreadable,,
+D1145,S002488,26.14587,91.743889,,0.31,mph,timestamp missing or unreadable,,
+D0098,S003054,26.154237,91.728847,,0.17,mph,timestamp missing or unreadable,,
+D0744,S002154,26.148857,91.739532,,9.16,m/s,timestamp missing or unreadable,,
+D0376,S001802,26.159192,91.730542,,0.05,kmh,timestamp missing or unreadable,,
+D1037,S003069,26.134215,91.749396,,0.33,mph,timestamp missing or unreadable,,
+D0692,S001041,26.13755,91.724225,,0.22,mph,timestamp missing or unreadable,,
+D1187,S000309,26.129019,91.75222,,0.0,mph,timestamp missing or unreadable,,
+D1138,S001080,26.136391,91.73256,,30.57,kmh,timestamp missing or unreadable,,
+D0607,S003067,26.137513,91.723982,,0.47,kmh,timestamp missing or unreadable,,
+D0333,S002105,26.143891,91.735149,,0.03,m/s,timestamp missing or unreadable,,
+D1198,S002590,26.169574,91.718528,,9.28,kmh,timestamp missing or unreadable,,
+D0263,S003533,26.127503,91.767187,,2.81,mph,timestamp missing or unreadable,,
+D0399,S003391,26.129074,91.752375,,0.19,m/s,timestamp missing or unreadable,,
+D0602,S003470,26.149108,91.767167,,4.67,mph,timestamp missing or unreadable,,
+D1280,S002469,26.141391,91.763837,,2.98,mph,timestamp missing or unreadable,,
+D1349,S002638,26.125068,91.745775,,4.63,mph,timestamp missing or unreadable,,
+D1702,S000489,26.133927,91.749371,,5.14,kmh,timestamp missing or unreadable,,
+D1457,S003094,26.163168,91.743364,,19.89,mph,timestamp missing or unreadable,,
+D0406,S000665,26.138516,91.730086,,0.76,kmh,timestamp missing or unreadable,,
+D1474,S002742,26.144163,91.735585,,0.28,kmh,timestamp missing or unreadable,,
+D1153,S002829,26.1462,91.743895,,1.26,kmh,timestamp missing or unreadable,,
+D0222,S000958,26.145753,91.733335,,0.08,m/s,timestamp missing or unreadable,,
+D0520,S001434,26.150587,91.746943,,0.01,kmh,timestamp missing or unreadable,,
+D1582,S000949,26.141614,91.752507,,4.77,kmh,timestamp missing or unreadable,,
+D1260,S003012,26.139524,91.730128,,0.37,m/s,timestamp missing or unreadable,,
+D1349,S002318,26.124237,91.741002,,8.91,mph,timestamp missing or unreadable,,
+D1277,S000912,26.156341,91.724933,,21.2,mph,timestamp missing or unreadable,,
+D0559,S003426,26.130965,91.727159,,26.28,kmh,timestamp missing or unreadable,,
+D1628,S002516,26.131311,91.701732,,18.37,mph,timestamp missing or unreadable,,
+D0024,S001869,26.128877,91.74887,,1.45,m/s,timestamp missing or unreadable,,
+D1216,S002734,26.163577,91.724749,,29.69,kmh,timestamp missing or unreadable,,
+D1629,S001936,26.131978,91.768427,,0.98,m/s,timestamp missing or unreadable,,
+D1137,S003125,26.147489,91.743889,,0.65,m/s,timestamp missing or unreadable,,
+D0668,S002064,26.157864,91.730929,,0.53,mph,timestamp missing or unreadable,,
+D0813,S001782,26.153331,91.756246,,7.49,m/s,timestamp missing or unreadable,,
+D0173,S001375,26.159061,91.73021,,0.1,mph,timestamp missing or unreadable,,
+D0312,S003673,26.144843,91.739396,,1.34,m/s,timestamp missing or unreadable,,
+D0744,S002154,26.146053,91.743948,,0.12,m/s,timestamp missing or unreadable,,
+D1795,S002170,26.145829,91.743838,,0.46,kmh,timestamp missing or unreadable,,
+D1722,S002055,26.146139,91.743999,,0.29,m/s,timestamp missing or unreadable,,
+D0727,S000676,26.124357,91.741556,,2.98,kmh,timestamp missing or unreadable,,
+D0364,S001073,26.139649,91.730014,,0.24,kmh,timestamp missing or unreadable,,
+D1563,S002834,26.125996,91.751641,,4.03,m/s,timestamp missing or unreadable,,
+D0440,S003066,26.134535,91.722743,,9.41,mph,timestamp missing or unreadable,,
+D0358,S001838,26.159225,91.72997,,0.84,kmh,timestamp missing or unreadable,,
+D1368,S001451,26.15131,91.74315,,0.14,m/s,timestamp missing or unreadable,,
+D0999,S002701,26.136481,91.739331,,1.62,m/s,timestamp missing or unreadable,,
+D1117,S002448,26.139083,91.727735,,16.97,kmh,timestamp missing or unreadable,,
+D0031,S000286,26.138415,91.730238,,0.49,kmh,timestamp missing or unreadable,,
+D0312,S001076,26.145929,91.766213,,2.01,m/s,timestamp missing or unreadable,,
+D0864,S003694,26.138627,91.746114,,1.64,m/s,timestamp missing or unreadable,,
+D0095,S002536,26.162137,91.728624,,2.88,mph,timestamp missing or unreadable,,
+D0176,S000121,26.135467,91.730786,,0.46,mph,timestamp missing or unreadable,,
+D0384,S001889,26.14532,91.732598,,1.39,m/s,timestamp missing or unreadable,,
+D0823,S001118,26.15149,91.743335,,0.2,kmh,timestamp missing or unreadable,,
+D0704,S002216,26.113754,91.734314,,17.97,mph,timestamp missing or unreadable,,
+D0890,S002729,26.151505,91.742972,,0.14,mph,timestamp missing or unreadable,,
+D0131,S000766,26.123881,91.71424,,3.58,mph,timestamp missing or unreadable,,
+D0736,S003686,26.139232,91.733779,,15.68,kmh,timestamp missing or unreadable,,
+D1028,S002211,26.151463,91.743342,,0.4,mph,timestamp missing or unreadable,,
+D0270,S001500,26.137503,91.764057,,1.13,m/s,timestamp missing or unreadable,,
+D0819,S002704,26.138336,91.73404,,1.41,m/s,timestamp missing or unreadable,,
+D0356,S000225,26.184275,91.702187,,9.86,mph,timestamp missing or unreadable,,
+D1741,S001973,26.152856,91.745788,,5.71,kmh,timestamp missing or unreadable,,
+D1289,S001896,26.151381,91.743215,,0.66,mph,timestamp missing or unreadable,,
+D0455,S002120,26.144776,91.735636,,0.2,mph,timestamp missing or unreadable,,
+D1722,S002055,26.144194,91.738561,,6.53,m/s,timestamp missing or unreadable,,
+D1508,S000783,26.126154,91.750681,,2.87,mph,timestamp missing or unreadable,,
+D1447,S002543,26.128886,91.752374,,1.36,kmh,timestamp missing or unreadable,,
+D1141,S002817,26.126362,91.750473,,0.64,kmh,timestamp missing or unreadable,,
+D1480,S002315,26.13852,91.730212,,0.94,kmh,timestamp missing or unreadable,,
+D0195,S002555,26.126037,91.750208,,0.08,m/s,timestamp missing or unreadable,,
+D0059,S002567,26.134035,91.729148,,3.1,mph,timestamp missing or unreadable,,
+D1334,S001950,26.143266,91.737852,,0.02,mph,timestamp missing or unreadable,,
+D0479,S003009,26.129018,91.752561,,0.09,mph,timestamp missing or unreadable,,
+D0207,S000786,26.134734,91.749538,,0.22,m/s,timestamp missing or unreadable,,
+D1696,S000620,26.135495,91.730834,,0.0,kmh,timestamp missing or unreadable,,
+D0875,S001070,26.136332,91.727047,,17.56,mph,timestamp missing or unreadable,,
+D1539,S002126,26.150817,91.734721,,0.18,m/s,timestamp missing or unreadable,,
+D0608,S000411,26.150192,91.739786,,3.5,mph,timestamp missing or unreadable,,
+D0459,S001194,26.101948,91.774045,,1.26,m/s,timestamp missing or unreadable,,
+D0497,S003349,26.158431,91.768379,,20.23,mph,timestamp missing or unreadable,,
+D1684,S000834,26.153938,91.73622,,17.41,kmh,timestamp missing or unreadable,,
+D0630,S003027,26.138382,91.729881,,0.1,m/s,timestamp missing or unreadable,,
+D1536,S001069,26.140722,91.740019,,1.51,m/s,timestamp missing or unreadable,,
+D1402,S001067,26.15403,91.729223,,0.24,kmh,timestamp missing or unreadable,,
+D0758,S003604,26.143484,91.737777,,0.89,mph,timestamp missing or unreadable,,
+D0215,S002375,26.129106,91.752363,,0.19,mph,timestamp missing or unreadable,,
+D0697,S000972,26.154318,91.728837,,0.38,kmh,timestamp missing or unreadable,,
+D0552,S000610,26.101214,91.730997,,1.21,m/s,timestamp missing or unreadable,,
+D1665,S002893,26.138557,91.730188,,0.03,m/s,timestamp missing or unreadable,,
+D0720,S000888,26.157836,91.730794,,0.24,m/s,timestamp missing or unreadable,,
+D0149,S003364,26.130177,91.738201,,3.12,mph,timestamp missing or unreadable,,
+D1519,S003031,26.158593,91.729804,,3.78,kmh,timestamp missing or unreadable,,
+D1637,S001751,26.146109,91.733564,,0.17,mph,timestamp missing or unreadable,,
+D1698,S003257,26.134634,91.745726,,9.73,m/s,timestamp missing or unreadable,,
+D0620,S001759,26.137577,91.724501,,0.05,mph,timestamp missing or unreadable,,
+D0178,S000536,26.126233,91.749928,,0.52,kmh,timestamp missing or unreadable,,
+D1244,S002090,26.125685,91.749904,,0.37,mph,timestamp missing or unreadable,,
+D1527,S002441,26.172358,91.745911,,10.31,m/s,timestamp missing or unreadable,,
+D0679,S001579,26.154181,91.762081,,26.77,kmh,timestamp missing or unreadable,,
+D1792,S000878,26.135352,91.730577,,0.79,kmh,timestamp missing or unreadable,,
+D0321,S001856,26.147316,91.737925,,10.17,m/s,timestamp missing or unreadable,,
+D1200,S000118,26.12605,91.756354,,5.44,m/s,timestamp missing or unreadable,,
+D0999,S000434,26.13762,91.738066,,4.32,m/s,timestamp missing or unreadable,,
+D0369,S000547,26.129382,91.752018,,0.02,m/s,timestamp missing or unreadable,,
+D1497,S002592,26.144165,91.704028,,3.45,m/s,timestamp missing or unreadable,,
+D1227,S000582,26.149559,91.742334,,0.18,m/s,timestamp missing or unreadable,,
+D0169,S000868,26.144003,91.735894,,0.04,kmh,timestamp missing or unreadable,,
+D0048,S003369,26.133678,91.760706,,1.22,m/s,timestamp missing or unreadable,,
+D0174,S001569,26.14596,91.733562,,0.17,m/s,timestamp missing or unreadable,,
+D1131,S001915,26.144637,91.735694,,0.07,m/s,timestamp missing or unreadable,,
+D1119,S001848,26.153481,91.756366,,2.44,m/s,timestamp missing or unreadable,,
+D0670,S003018,26.179934,91.747158,,25.76,kmh,timestamp missing or unreadable,,
+D1665,S003421,26.139593,91.730313,,0.24,m/s,timestamp missing or unreadable,,
+D0400,S002785,26.148669,91.725822,,12.63,kmh,timestamp missing or unreadable,,
+D0257,S002964,26.166834,91.740617,,1.99,mph,timestamp missing or unreadable,,
+D1069,S000621,26.168744,91.736442,,5.09,kmh,timestamp missing or unreadable,,
+D0406,S003726,26.153817,91.737692,,5.09,kmh,timestamp missing or unreadable,,
+D0860,S003834,26.138137,91.730077,,0.65,mph,timestamp missing or unreadable,,
+D0916,S003259,26.138594,91.730083,,0.02,kmh,timestamp missing or unreadable,,
+D1563,S000578,26.129088,91.752838,,0.26,m/s,timestamp missing or unreadable,,
+D0916,S003259,26.130396,91.736249,,36.57,kmh,timestamp missing or unreadable,,
+D0545,S002338,26.127,91.726388,,3.06,mph,timestamp missing or unreadable,,
+D0465,S001602,26.145702,91.733765,,0.2,m/s,timestamp missing or unreadable,,
+D0583,S001514,26.150779,91.735153,,1.06,kmh,timestamp missing or unreadable,,
+D0655,S000953,26.141067,91.731369,,3.41,kmh,timestamp missing or unreadable,,
+D1130,S003782,26.153001,91.711502,,12.79,mph,timestamp missing or unreadable,,
+D1379,S001398,26.146684,91.72924,,18.91,mph,timestamp missing or unreadable,,
+D0840,S003341,26.117242,91.720063,,1.44,m/s,timestamp missing or unreadable,,
+D0615,S002295,26.13845,91.730034,,0.05,m/s,timestamp missing or unreadable,,
+D0878,S000126,26.131637,91.752532,,11.25,mph,timestamp missing or unreadable,,
+D1487,S000237,26.143568,91.737709,,0.05,mph,timestamp missing or unreadable,,
+D0093,S003313,26.159423,91.730153,,0.24,m/s,timestamp missing or unreadable,,
+D0418,S000800,26.145802,91.743891,,37.77,kmh,timestamp missing or unreadable,,
+D0002,S002401,26.142587,91.740688,,8.16,mph,timestamp missing or unreadable,,
+D0153,S003623,26.135707,91.730817,,0.22,m/s,timestamp missing or unreadable,,
+D0058,S002810,26.159356,91.730106,,0.51,kmh,timestamp missing or unreadable,,
+D0674,S002812,26.148331,91.745869,,9.96,mph,timestamp missing or unreadable,,
+D0905,S003689,26.157886,91.730491,,0.38,mph,timestamp missing or unreadable,,
+D0967,S000177,26.15164,91.742978,2026-11-02 00:04:37,0.41,kmh,timestamp outside study window,2026-11-02 00:04:37,
+D0967,S000177,26.151711,91.743056,2026-11-02 00:05:21,0.26,kmh,timestamp outside study window,2026-11-02 00:05:21,
+D0967,S000177,26.15144,91.743118,2026-11-02 00:03:48,0.03,kmh,timestamp outside study window,2026-11-02 00:03:48,
+D0967,S000177,26.151491,91.742889,2026-11-02 00:00:48,0.33,kmh,timestamp outside study window,2026-11-02 00:00:48,
+D0967,S000177,26.151686,91.743046,2026-11-02 00:00:05,1.06,kmh,timestamp outside study window,2026-11-02 00:00:05,
+D0967,S000177,26.151568,91.743081,2026-11-02 00:03:01,0.86,kmh,timestamp outside study window,2026-11-02 00:03:01,
+D0967,S000177,26.151734,91.743066,2026-11-02 00:01:34,1.28,kmh,timestamp outside study window,2026-11-02 00:01:34,
+D0967,S000177,26.151511,91.743038,2026-11-02 00:02:21,0.26,kmh,timestamp outside study window,2026-11-02 00:02:21,
+D0591,S001289,0.0,0.0,1792493317,0.27,m/s,coordinates outside Guwahati,2026-10-20 16:18:37,
+D0102,S003761,0.0,0.0,1792638824,6.46,m/s,coordinates outside Guwahati,2026-10-22 08:43:44,
+D0068,S003388,0.0,0.0,01/11/2026 13:43:50,0.07,mph,coordinates outside Guwahati,2026-11-01 13:43:50,
+D0706,S002628,0.0,0.0,2026-10-25 15:39:48,0.08,kmh,coordinates outside Guwahati,2026-10-25 15:39:48,
+D1214,S003282,0.0,0.0,05/10/2026 09:50:09,0.15,mph,coordinates outside Guwahati,2026-10-05 09:50:09,
+D0270,S003670,0.0,0.0,1792764287,0.05,m/s,coordinates outside Guwahati,2026-10-23 19:34:47,
+D0326,S003853,0.0,0.0,01/11/2026 16:37:08,20.62,mph,coordinates outside Guwahati,2026-11-01 16:37:08,
+D0311,S002259,0.0,0.0,27/10/2026 21:06:01,0.36,mph,coordinates outside Guwahati,2026-10-27 21:06:01,
+D0911,S001485,0.0,0.0,13/10/2026 13:06:22,0.24,mph,coordinates outside Guwahati,2026-10-13 13:06:22,
+D0360,S003230,0.0,0.0,1792114886,4.25,m/s,coordinates outside Guwahati,2026-10-16 07:11:26,
+D1455,S000189,0.0,0.0,1793026337,2.0,m/s,coordinates outside Guwahati,2026-10-26 20:22:17,
+D0971,S000081,0.0,0.0,25/10/2026 15:24:18,3.04,mph,coordinates outside Guwahati,2026-10-25 15:24:18,
+D1327,S001725,0.0,0.0,2026-10-17 22:06:13,0.11,kmh,coordinates outside Guwahati,2026-10-17 22:06:13,
+D1071,S003083,0.0,0.0,1793149251,5.25,m/s,coordinates outside Guwahati,2026-10-28 06:30:51,
+D0845,S000295,0.0,0.0,05/10/2026 13:58:10,0.48,mph,coordinates outside Guwahati,2026-10-05 13:58:10,
+D0786,S003331,0.0,0.0,1792652629,0.05,m/s,coordinates outside Guwahati,2026-10-22 12:33:49,
+D0765,S001379,0.0,0.0,1792332089,1.02,m/s,coordinates outside Guwahati,2026-10-18 19:31:29,
+D1629,S001216,0.0,0.0,1793318207,14.6,m/s,coordinates outside Guwahati,2026-10-30 05:26:47,
+D1168,S003652,0.0,0.0,2026-10-07 13:42:49,12.46,kmh,coordinates outside Guwahati,2026-10-07 13:42:49,
+D0555,S002771,0.0,0.0,1792154203,3.59,m/s,coordinates outside Guwahati,2026-10-16 18:06:43,
+D1063,S000601,0.0,0.0,2026-10-23 20:52:25,8.66,kmh,coordinates outside Guwahati,2026-10-23 20:52:25,
+D0009,S003112,0.0,0.0,1791199262,0.24,m/s,coordinates outside Guwahati,2026-10-05 16:51:02,
+D1607,S003697,0.0,0.0,13/10/2026 12:00:55,4.08,mph,coordinates outside Guwahati,2026-10-13 12:00:55,
+D1458,S000232,0.0,0.0,1793237958,1.03,m/s,coordinates outside Guwahati,2026-10-29 07:09:18,
+D0466,S003164,0.0,0.0,2026-10-25 13:50:24,16.29,kmh,coordinates outside Guwahati,2026-10-25 13:50:24,
+D1236,S002205,0.0,0.0,1792070150,0.96,m/s,coordinates outside Guwahati,2026-10-15 18:45:50,
+D0047,S001883,0.0,0.0,06/10/2026 17:27:16,18.94,mph,coordinates outside Guwahati,2026-10-06 17:27:16,
+D0060,S002124,0.0,0.0,1792245670,1.16,m/s,coordinates outside Guwahati,2026-10-17 19:31:10,
+D0128,S003483,0.0,0.0,28/10/2026 19:05:19,5.12,mph,coordinates outside Guwahati,2026-10-28 19:05:19,
+D0031,S000539,0.0,0.0,2026-10-21 20:24:45,5.55,kmh,coordinates outside Guwahati,2026-10-21 20:24:45,
+D0989,S003165,0.0,0.0,16/10/2026 17:22:05,29.39,mph,coordinates outside Guwahati,2026-10-16 17:22:05,
+D1531,S001550,0.0,0.0,2026-10-16 08:45:55,0.23,kmh,coordinates outside Guwahati,2026-10-16 08:45:55,
+D0342,S003283,0.0,0.0,1793167923,9.24,m/s,coordinates outside Guwahati,2026-10-28 11:42:03,
+D0523,S002915,0.0,0.0,2026-10-22 02:17:21,0.86,kmh,coordinates outside Guwahati,2026-10-22 02:17:21,
+D1336,S002447,0.0,0.0,2026-10-29 22:22:26,1.04,kmh,coordinates outside Guwahati,2026-10-29 22:22:26,
+D1069,S002243,0.0,0.0,2026-10-21 17:22:41,0.23,kmh,coordinates outside Guwahati,2026-10-21 17:22:41,
+D1602,S002261,0.0,0.0,1793089268,1.45,m/s,coordinates outside Guwahati,2026-10-27 13:51:08,
+D0761,S000920,0.0,0.0,10/10/2026 22:11:59,3.78,mph,coordinates outside Guwahati,2026-10-10 22:11:59,
+D0252,S003234,0.0,0.0,1793362342,0.02,m/s,coordinates outside Guwahati,2026-10-30 17:42:22,
+D0922,S003620,0.0,0.0,2026-10-11 16:38:47,1.28,kmh,coordinates outside Guwahati,2026-10-11 16:38:47,
+D0416,S001844,0.0,0.0,21/10/2026 13:27:48,0.28,mph,coordinates outside Guwahati,2026-10-21 13:27:48,
+D0368,S002614,0.0,0.0,29/10/2026 15:25:35,0.5,mph,coordinates outside Guwahati,2026-10-29 15:25:35,
+D0793,S002414,0.0,0.0,2026-10-18 17:40:46,11.56,kmh,coordinates outside Guwahati,2026-10-18 17:40:46,
+D1638,S003629,0.0,0.0,1792782965,0.21,m/s,coordinates outside Guwahati,2026-10-24 00:46:05,
+D1701,S000781,0.0,0.0,1793091029,0.04,m/s,coordinates outside Guwahati,2026-10-27 14:20:29,
+D0107,S003828,0.0,0.0,01/11/2026 21:07:27,19.29,mph,coordinates outside Guwahati,2026-11-01 21:07:27,
+D0867,S001632,0.0,0.0,1791732723,0.5,m/s,coordinates outside Guwahati,2026-10-11 21:02:03,
+D0309,S003482,0.0,0.0,1792764398,16.7,m/s,coordinates outside Guwahati,2026-10-23 19:36:38,
+D0289,S002053,0.0,0.0,2026-10-06 10:24:00,4.88,kmh,coordinates outside Guwahati,2026-10-06 10:24:00,
+D1767,S001059,0.0,0.0,1791626001,0.14,m/s,coordinates outside Guwahati,2026-10-10 15:23:21,
+D0708,S003029,0.0,0.0,1791277131,8.68,m/s,coordinates outside Guwahati,2026-10-06 14:28:51,
+D0746,S000019,0.0,0.0,18/10/2026 07:30:07,16.67,mph,coordinates outside Guwahati,2026-10-18 07:30:07,
+D0890,S001190,0.0,0.0,06/10/2026 13:49:30,1.97,mph,coordinates outside Guwahati,2026-10-06 13:49:30,
+D1336,S002447,0.0,0.0,2026-10-29 22:15:22,42.22,kmh,coordinates outside Guwahati,2026-10-29 22:15:22,
+D1137,S001249,0.0,0.0,1792473540,7.63,m/s,coordinates outside Guwahati,2026-10-20 10:49:00,
+D1379,S003286,0.0,0.0,11/10/2026 19:33:52,0.54,mph,coordinates outside Guwahati,2026-10-11 19:33:52,
+D0867,S002325,0.0,0.0,1792312667,0.2,m/s,coordinates outside Guwahati,2026-10-18 14:07:47,
+D1732,S000105,0.0,0.0,2026-10-11 20:33:44,0.29,kmh,coordinates outside Guwahati,2026-10-11 20:33:44,
+D0676,S003842,0.0,0.0,2026-10-07 14:01:02,29.98,kmh,coordinates outside Guwahati,2026-10-07 14:01:02,
+D1554,S003454,0.0,0.0,1793345773,0.04,m/s,coordinates outside Guwahati,2026-10-30 13:06:13,
+D1459,S003823,0.0,0.0,2026-10-10 23:58:38,9.6,kmh,coordinates outside Guwahati,2026-10-10 23:58:38,
+D0640,S000894,0.0,0.0,2026-11-01 16:14:41,21.05,kmh,coordinates outside Guwahati,2026-11-01 16:14:41,
+D1496,S002547,0.0,0.0,10/10/2026 14:36:22,0.07,mph,coordinates outside Guwahati,2026-10-10 14:36:22,
+D0381,S000413,0.0,0.0,1793084994,3.45,m/s,coordinates outside Guwahati,2026-10-27 12:39:54,
+D0370,S002510,0.0,0.0,2026-10-11 19:25:01,0.54,kmh,coordinates outside Guwahati,2026-10-11 19:25:01,
+D0423,S002818,0.0,0.0,1792829394,0.23,m/s,coordinates outside Guwahati,2026-10-24 13:39:54,
+D0052,S002894,0.0,0.0,2026-10-08 11:56:38,5.1,kmh,coordinates outside Guwahati,2026-10-08 11:56:38,
+D0898,S002839,0.0,0.0,2026-10-05 19:43:40,1.39,kmh,coordinates outside Guwahati,2026-10-05 19:43:40,
+D0596,S002553,0.0,0.0,28/10/2026 07:40:59,0.39,mph,coordinates outside Guwahati,2026-10-28 07:40:59,
+D1690,S001250,0.0,0.0,2026-10-11 07:30:21,4.95,kmh,coordinates outside Guwahati,2026-10-11 07:30:21,
+D1313,S001291,0.0,0.0,23/10/2026 18:02:18,0.03,mph,coordinates outside Guwahati,2026-10-23 18:02:18,
+D1324,S002777,0.0,0.0,2026-11-01 20:24:34,0.34,kmh,coordinates outside Guwahati,2026-11-01 20:24:34,
+D0717,S000627,0.0,0.0,1791882478,0.02,m/s,coordinates outside Guwahati,2026-10-13 14:37:58,
+D1470,S000316,0.0,0.0,1792936502,0.01,m/s,coordinates outside Guwahati,2026-10-25 19:25:02,
+D0422,S000365,0.0,0.0,13/10/2026 19:57:57,3.47,mph,coordinates outside Guwahati,2026-10-13 19:57:57,
+D1744,S001057,0.0,0.0,2026-10-14 19:42:12,0.5,kmh,coordinates outside Guwahati,2026-10-14 19:42:12,
+D1229,S000752,0.0,0.0,22/10/2026 11:33:20,16.75,mph,coordinates outside Guwahati,2026-10-22 11:33:20,
+D1563,S000578,0.0,0.0,1792482444,8.21,m/s,coordinates outside Guwahati,2026-10-20 13:17:24,
+D0906,S001348,0.0,0.0,1792635966,1.31,m/s,coordinates outside Guwahati,2026-10-22 07:56:06,
+D0073,S003325,0.0,0.0,2026-10-19 11:21:20,13.68,kmh,coordinates outside Guwahati,2026-10-19 11:21:20,
+D0199,S000756,0.0,0.0,2026-10-12 21:39:40,0.02,kmh,coordinates outside Guwahati,2026-10-12 21:39:40,
+D1049,S002403,0.0,0.0,15/10/2026 17:32:23,0.81,mph,coordinates outside Guwahati,2026-10-15 17:32:23,
+D0536,S003839,0.0,0.0,31/10/2026 10:47:40,3.38,mph,coordinates outside Guwahati,2026-10-31 10:47:40,
+D0665,S001111,0.0,0.0,11/10/2026 10:22:39,0.05,mph,coordinates outside Guwahati,2026-10-11 10:22:39,
+D1358,S000241,0.0,0.0,21/10/2026 14:45:52,0.02,mph,coordinates outside Guwahati,2026-10-21 14:45:52,
+D0790,S002022,0.0,0.0,2026-10-17 19:10:53,21.84,kmh,coordinates outside Guwahati,2026-10-17 19:10:53,
+D1602,S001377,0.0,0.0,1792332291,0.0,m/s,coordinates outside Guwahati,2026-10-18 19:34:51,
+D0706,S001042,0.0,0.0,2026-10-18 19:13:05,0.75,kmh,coordinates outside Guwahati,2026-10-18 19:13:05,
+D1286,S000549,0.0,0.0,19/10/2026 17:34:54,0.1,mph,coordinates outside Guwahati,2026-10-19 17:34:54,
+D0339,S003306,0.0,0.0,1793272163,0.96,m/s,coordinates outside Guwahati,2026-10-29 16:39:23,
+D0478,S003667,0.0,0.0,2026-10-15 12:26:33,1.22,kmh,coordinates outside Guwahati,2026-10-15 12:26:33,
+D1071,S000842,0.0,0.0,1793228626,0.28,m/s,coordinates outside Guwahati,2026-10-29 04:33:46,
+D0618,S000810,0.0,0.0,1791204783,0.04,m/s,coordinates outside Guwahati,2026-10-05 18:23:03,
+D0523,S003272,0.0,0.0,2026-10-23 17:25:27,1.18,kmh,coordinates outside Guwahati,2026-10-23 17:25:27,
+D1365,S000643,0.0,0.0,1793249808,1.37,m/s,coordinates outside Guwahati,2026-10-29 10:26:48,
+D1601,S000178,0.0,0.0,11/10/2026 10:55:19,19.64,mph,coordinates outside Guwahati,2026-10-11 10:55:19,
+D0900,S001468,0.0,0.0,1792595625,7.21,m/s,coordinates outside Guwahati,2026-10-21 20:43:45,
+D0406,S003726,0.0,0.0,2026-10-30 11:57:40,3.7,kmh,coordinates outside Guwahati,2026-10-30 11:57:40,
+D0759,S003679,0.0,0.0,1792405001,5.67,m/s,coordinates outside Guwahati,2026-10-19 15:46:41,
+D1740,S003517,0.0,0.0,1793328643,0.0,m/s,coordinates outside Guwahati,2026-10-30 08:20:43,
+D0566,S000580,0.0,0.0,18/10/2026 08:58:03,20.3,mph,coordinates outside Guwahati,2026-10-18 08:58:03,
+D1067,S000808,0.0,0.0,12/10/2026 17:30:15,1.99,mph,coordinates outside Guwahati,2026-10-12 17:30:15,
+D1109,S003168,0.0,0.0,13/10/2026 10:44:34,0.04,mph,coordinates outside Guwahati,2026-10-13 10:44:34,
+D1103,S001932,0.0,0.0,01/11/2026 11:11:17,2.14,mph,coordinates outside Guwahati,2026-11-01 11:11:17,
+D1714,S001671,0.0,0.0,2026-10-25 16:45:56,0.02,kmh,coordinates outside Guwahati,2026-10-25 16:45:56,
+D1745,S001630,0.0,0.0,24/10/2026 13:44:24,8.38,mph,coordinates outside Guwahati,2026-10-24 13:44:24,
+D0060,S002124,0.0,0.0,1792246523,1.1,m/s,coordinates outside Guwahati,2026-10-17 19:45:23,
+D1485,S000725,0.0,0.0,1791625546,1.06,m/s,coordinates outside Guwahati,2026-10-10 15:15:46,
+D1440,S003851,0.0,0.0,1792676226,0.17,m/s,coordinates outside Guwahati,2026-10-22 19:07:06,
+D1632,S001911,0.0,0.0,1791519946,1.7,m/s,coordinates outside Guwahati,2026-10-09 09:55:46,
+D1430,S001071,0.0,0.0,31/10/2026 15:35:33,0.41,mph,coordinates outside Guwahati,2026-10-31 15:35:33,
+D0640,S000894,0.0,0.0,2026-11-01 16:16:50,1.1,kmh,coordinates outside Guwahati,2026-11-01 16:16:50,
+D1133,S000341,0.0,0.0,06/10/2026 12:09:45,0.43,mph,coordinates outside Guwahati,2026-10-06 12:09:45,
+D0229,S003523,0.0,0.0,2026-10-31 20:06:20,0.97,kmh,coordinates outside Guwahati,2026-10-31 20:06:20,
+D1328,S000234,0.0,0.0,10/10/2026 15:43:42,0.43,mph,coordinates outside Guwahati,2026-10-10 15:43:42,
+D1342,S001903,0.0,0.0,2026-10-08 10:41:14,0.59,kmh,coordinates outside Guwahati,2026-10-08 10:41:14,
+D0653,S001849,0.0,0.0,18/10/2026 20:42:50,0.57,mph,coordinates outside Guwahati,2026-10-18 20:42:50,
+D0758,S003604,0.0,0.0,29/10/2026 14:59:11,19.36,mph,coordinates outside Guwahati,2026-10-29 14:59:11,
+D1389,S001811,0.0,0.0,1793157018,0.04,m/s,coordinates outside Guwahati,2026-10-28 08:40:18,
+D1342,S001730,0.0,0.0,2026-10-27 17:54:08,21.28,kmh,coordinates outside Guwahati,2026-10-27 17:54:08,
+D0591,S002471,0.0,0.0,1793499987,0.17,m/s,coordinates outside Guwahati,2026-11-01 07:56:27,
+D1788,S003229,0.0,0.0,1793438785,2.71,m/s,coordinates outside Guwahati,2026-10-31 14:56:25,
+D1328,S000702,0.0,0.0,29/10/2026 18:53:46,0.4,mph,coordinates outside Guwahati,2026-10-29 18:53:46,
+D0879,S003597,0.0,0.0,1793413063,0.89,m/s,coordinates outside Guwahati,2026-10-31 07:47:43,
+D0776,S001672,0.0,0.0,09/10/2026 13:06:19,10.04,mph,coordinates outside Guwahati,2026-10-09 13:06:19,
+D0258,S003783,0.0,0.0,1793411930,12.02,m/s,coordinates outside Guwahati,2026-10-31 07:28:50,
+D0019,S001367,0.0,0.0,2026-10-27 19:24:55,0.07,kmh,coordinates outside Guwahati,2026-10-27 19:24:55,
+D1118,S002613,0.0,0.0,14/10/2026 07:10:02,0.17,mph,coordinates outside Guwahati,2026-10-14 07:10:02,
+D0804,S002524,0.0,0.0,1791955934,4.0,m/s,coordinates outside Guwahati,2026-10-14 11:02:14,
+D1370,S002579,0.0,0.0,27/10/2026 11:51:04,0.16,mph,coordinates outside Guwahati,2026-10-27 11:51:04,
+D1662,S003108,0.0,0.0,1793287275,0.15,m/s,coordinates outside Guwahati,2026-10-29 20:51:15,
+D1375,S000981,0.0,0.0,2026-10-25 08:52:06,4.34,kmh,coordinates outside Guwahati,2026-10-25 08:52:06,
+D0466,S003164,0.0,0.0,2026-10-25 13:52:39,14.05,kmh,coordinates outside Guwahati,2026-10-25 13:52:39,
+D1121,S003501,0.0,0.0,12/10/2026 17:52:00,0.37,mph,coordinates outside Guwahati,2026-10-12 17:52:00,
+D1698,S001724,0.0,0.0,1791353517,0.08,m/s,coordinates outside Guwahati,2026-10-07 11:41:57,
+D0734,S000442,0.0,0.0,11/10/2026 17:02:15,0.77,mph,coordinates outside Guwahati,2026-10-11 17:02:15,
+D0416,S003714,0.0,0.0,19/10/2026 11:39:45,0.23,mph,coordinates outside Guwahati,2026-10-19 11:39:45,
+D0415,S003704,0.0,0.0,2026-10-31 13:39:11,33.4,kmh,coordinates outside Guwahati,2026-10-31 13:39:11,
+D1736,S002426,0.0,0.0,31/10/2026 14:08:31,0.23,mph,coordinates outside Guwahati,2026-10-31 14:08:31,
+D0489,S001613,0.0,0.0,1792933549,4.63,m/s,coordinates outside Guwahati,2026-10-25 18:35:49,
+D1777,S000010,0.0,0.0,2026-10-30 18:46:38,0.83,kmh,coordinates outside Guwahati,2026-10-30 18:46:38,
+D1483,S001606,0.0,0.0,2026-11-01 20:38:05,11.24,kmh,coordinates outside Guwahati,2026-11-01 20:38:05,
+D0704,S003204,0.0,0.0,28/10/2026 16:03:13,0.41,mph,coordinates outside Guwahati,2026-10-28 16:03:13,
+D0837,S000908,0.0,0.0,1793256039,8.24,m/s,coordinates outside Guwahati,2026-10-29 12:10:39,
+D0351,S002676,0.0,0.0,1791550517,0.15,m/s,coordinates outside Guwahati,2026-10-09 18:25:17,
+D0696,S001840,0.0,0.0,1791268212,9.13,m/s,coordinates outside Guwahati,2026-10-06 12:00:12,
+D0509,S003121,0.0,0.0,14/10/2026 15:41:18,3.76,mph,coordinates outside Guwahati,2026-10-14 15:41:18,
+D0249,S000709,0.0,0.0,1791798403,1.99,m/s,coordinates outside Guwahati,2026-10-12 15:16:43,
+D1545,S002140,0.0,0.0,1793075238,0.14,m/s,coordinates outside Guwahati,2026-10-27 09:57:18,
+D1007,S000599,0.0,0.0,19/10/2026 02:50:14,3.43,mph,coordinates outside Guwahati,2026-10-19 02:50:14,
+D0946,S000119,0.0,0.0,2026-10-16 17:01:33,0.48,kmh,coordinates outside Guwahati,2026-10-16 17:01:33,
+D0247,S001596,0.0,0.0,2026-10-05 11:48:54,0.6,kmh,coordinates outside Guwahati,2026-10-05 11:48:54,
+D1244,S003047,0.0,0.0,10/10/2026 18:29:03,17.43,mph,coordinates outside Guwahati,2026-10-10 18:29:03,
+D1012,S000654,0.0,0.0,2026-10-29 13:41:15,3.8,kmh,coordinates outside Guwahati,2026-10-29 13:41:15,
+D1312,S002551,0.0,0.0,2026-10-28 21:34:43,0.68,kmh,coordinates outside Guwahati,2026-10-28 21:34:43,
+D0965,S001551,0.0,0.0,18/10/2026 19:01:57,20.58,mph,coordinates outside Guwahati,2026-10-18 19:01:57,
+D1091,S002324,0.0,0.0,05/10/2026 19:53:05,2.64,mph,coordinates outside Guwahati,2026-10-05 19:53:05,
+D0934,S003723,0.0,0.0,2026-10-09 16:28:05,29.78,kmh,coordinates outside Guwahati,2026-10-09 16:28:05,
+D1200,S002781,0.0,0.0,1791947984,3.31,m/s,coordinates outside Guwahati,2026-10-14 08:49:44,
+D1799,S002473,0.0,0.0,06/10/2026 09:39:13,2.82,mph,coordinates outside Guwahati,2026-10-06 09:39:13,
+D1777,S000652,0.0,0.0,2026-10-29 16:01:21,0.23,kmh,coordinates outside Guwahati,2026-10-29 16:01:21,
+D1453,S001274,0.0,0.0,2026-10-30 17:22:37,0.12,kmh,coordinates outside Guwahati,2026-10-30 17:22:37,
+D0591,S001230,0.0,0.0,1792234960,0.02,m/s,coordinates outside Guwahati,2026-10-17 16:32:40,
+D1452,S000572,0.0,0.0,1791893078,3.42,m/s,coordinates outside Guwahati,2026-10-13 17:34:38,
+D1700,S000231,0.0,0.0,16/10/2026 14:35:29,0.19,mph,coordinates outside Guwahati,2026-10-16 14:35:29,
+D0914,S003550,0.0,0.0,17/10/2026 05:27:10,0.19,mph,coordinates outside Guwahati,2026-10-17 05:27:10,
+D1537,S001604,0.0,0.0,2026-10-20 08:11:07,0.93,kmh,coordinates outside Guwahati,2026-10-20 08:11:07,
+D1383,S000474,0.0,0.0,1792810608,0.27,m/s,coordinates outside Guwahati,2026-10-24 08:26:48,
+D1141,S001173,0.0,0.0,2026-10-19 20:29:22,1.01,kmh,coordinates outside Guwahati,2026-10-19 20:29:22,
+D0662,S002895,0.0,0.0,12/10/2026 19:01:01,0.23,mph,coordinates outside Guwahati,2026-10-12 19:01:01,
+D0451,S000333,0.0,0.0,2026-10-05 19:38:38,0.6,kmh,coordinates outside Guwahati,2026-10-05 19:38:38,
+D1384,S000391,0.0,0.0,2026-10-22 17:38:31,1.08,kmh,coordinates outside Guwahati,2026-10-22 17:38:31,
+D0807,S001631,0.0,0.0,1792641899,0.09,m/s,coordinates outside Guwahati,2026-10-22 09:34:59,
+D0116,S001474,0.0,0.0,29/10/2026 17:30:34,2.9,mph,coordinates outside Guwahati,2026-10-29 17:30:34,
+D1646,S000661,0.0,0.0,30/10/2026 17:42:27,0.07,mph,coordinates outside Guwahati,2026-10-30 17:42:27,
+D0292,S000973,0.0,0.0,2026-10-30 19:47:56,5.7,kmh,coordinates outside Guwahati,2026-10-30 19:47:56,
+D0112,S000836,0.0,0.0,2026-10-05 14:52:59,0.31,kmh,coordinates outside Guwahati,2026-10-05 14:52:59,
+D0224,S000127,0.0,0.0,29/10/2026 16:03:04,0.29,mph,coordinates outside Guwahati,2026-10-29 16:03:04,
+D0169,S002209,0.0,0.0,2026-10-27 19:06:31,28.78,kmh,coordinates outside Guwahati,2026-10-27 19:06:31,
+D0444,S003039,0.0,0.0,1791809056,0.14,m/s,coordinates outside Guwahati,2026-10-12 18:14:16,
+D1318,S001179,0.0,0.0,2026-10-11 15:38:43,1.1,kmh,coordinates outside Guwahati,2026-10-11 15:38:43,
+D1623,S002880,0.0,0.0,1791732495,1.37,m/s,coordinates outside Guwahati,2026-10-11 20:58:15,
+D0891,S002340,0.0,0.0,1791730286,7.99,m/s,coordinates outside Guwahati,2026-10-11 20:21:26,
+D1730,S001117,0.0,0.0,18/10/2026 19:06:52,0.32,mph,coordinates outside Guwahati,2026-10-18 19:06:52,
+D0434,S002252,0.0,0.0,31/10/2026 19:41:40,3.13,mph,coordinates outside Guwahati,2026-10-31 19:41:40,
+D0059,S001013,0.0,0.0,17/10/2026 07:41:53,0.6,mph,coordinates outside Guwahati,2026-10-17 07:41:53,
+D0658,S002099,0.0,0.0,2026-10-31 13:24:09,27.21,kmh,coordinates outside Guwahati,2026-10-31 13:24:09,
+D0270,S001500,0.0,0.0,1792152111,0.03,m/s,coordinates outside Guwahati,2026-10-16 17:31:51,
+D0880,S001651,0.0,0.0,2026-10-17 09:14:17,20.13,kmh,coordinates outside Guwahati,2026-10-17 09:14:17,
+D1588,S002420,0.0,0.0,2026-10-07 17:19:30,0.15,kmh,coordinates outside Guwahati,2026-10-07 17:19:30,
+D0456,S001549,0.0,0.0,1791717957,9.46,m/s,coordinates outside Guwahati,2026-10-11 16:55:57,
+D0987,S003008,0.0,0.0,1792237915,5.53,m/s,coordinates outside Guwahati,2026-10-17 17:21:55,
+D1573,S002148,0.0,0.0,2026-10-11 15:29:36,0.1,kmh,coordinates outside Guwahati,2026-10-11 15:29:36,
+D0605,S000388,0.0,0.0,18/10/2026 11:38:41,0.52,mph,coordinates outside Guwahati,2026-10-18 11:38:41,
+D0616,S001281,0.0,0.0,2026-10-11 13:04:09,6.47,kmh,coordinates outside Guwahati,2026-10-11 13:04:09,
+D0144,S000462,0.0,0.0,1792138000,0.08,m/s,coordinates outside Guwahati,2026-10-16 13:36:40,
+D0786,S003331,0.0,0.0,1792652375,0.01,m/s,coordinates outside Guwahati,2026-10-22 12:29:35,
+D1684,S002068,0.0,0.0,2026-11-01 14:51:24,0.03,kmh,coordinates outside Guwahati,2026-11-01 14:51:24,
+D0650,S002588,0.0,0.0,28/10/2026 12:49:35,0.44,mph,coordinates outside Guwahati,2026-10-28 12:49:35,
+D1110,S003799,0.0,0.0,1792305916,1.24,m/s,coordinates outside Guwahati,2026-10-18 12:15:16,
+D0068,S003388,0.0,0.0,01/11/2026 13:33:35,17.5,mph,coordinates outside Guwahati,2026-11-01 13:33:35,
+D0338,S002429,0.0,0.0,13/10/2026 15:18:15,15.52,mph,coordinates outside Guwahati,2026-10-13 15:18:15,
+D0518,S001162,0.0,0.0,23/10/2026 17:35:07,21.53,mph,coordinates outside Guwahati,2026-10-23 17:35:07,
+D0361,S002355,0.0,0.0,2026-10-14 22:29:05,32.29,kmh,coordinates outside Guwahati,2026-10-14 22:29:05,
+D0951,S000393,0.0,0.0,1792019742,0.14,m/s,coordinates outside Guwahati,2026-10-15 04:45:42,
+D0626,S002871,0.0,0.0,27/10/2026 20:58:58,2.87,mph,coordinates outside Guwahati,2026-10-27 20:58:58,
+D1453,S001313,0.0,0.0,2026-10-24 09:24:39,0.88,kmh,coordinates outside Guwahati,2026-10-24 09:24:39,
+D1722,S002760,0.0,0.0,1792598023,11.67,m/s,coordinates outside Guwahati,2026-10-21 21:23:43,
+D0281,S002141,0.0,0.0,11/10/2026 12:36:17,2.86,mph,coordinates outside Guwahati,2026-10-11 12:36:17,
+D1511,S001048,0.0,0.0,06/10/2026 18:15:47,0.24,mph,coordinates outside Guwahati,2026-10-06 18:15:47,
+D0221,S003276,0.0,0.0,11/10/2026 21:45:21,2.83,mph,coordinates outside Guwahati,2026-10-11 21:45:21,
+D1390,S000060,0.0,0.0,2026-10-31 18:51:19,5.66,kmh,coordinates outside Guwahati,2026-10-31 18:51:19,
+D1053,S003625,0.0,0.0,1792309812,0.04,m/s,coordinates outside Guwahati,2026-10-18 13:20:12,
+D0136,S002174,0.0,0.0,2026-10-26 06:31:32,0.53,kmh,coordinates outside Guwahati,2026-10-26 06:31:32,
+D0083,S002060,0.0,0.0,30/10/2026 08:27:29,18.8,mph,coordinates outside Guwahati,2026-10-30 08:27:29,
+D0351,S001935,0.0,0.0,1792907297,0.43,m/s,coordinates outside Guwahati,2026-10-25 11:18:17,
+D0114,S001236,0.0,0.0,1792823696,1.2,m/s,coordinates outside Guwahati,2026-10-24 12:04:56,
+D0615,S003144,0.0,0.0,1793528730,0.22,m/s,coordinates outside Guwahati,2026-11-01 15:55:30,
+D1112,S001547,0.0,0.0,11/10/2026 16:17:30,0.75,mph,coordinates outside Guwahati,2026-10-11 16:17:30,
+D0161,S001359,0.0,0.0,07/10/2026 20:39:25,4.33,mph,coordinates outside Guwahati,2026-10-07 20:39:25,
+D0904,S002998,0.0,0.0,2026-10-13 17:38:43,0.65,kmh,coordinates outside Guwahati,2026-10-13 17:38:43,
+D0833,S000074,0.0,0.0,22/10/2026 21:29:34,0.12,mph,coordinates outside Guwahati,2026-10-22 21:29:34,
+D0465,S001602,0.0,0.0,1793418914,0.01,m/s,coordinates outside Guwahati,2026-10-31 09:25:14,
+D1421,S003374,0.0,0.0,19/10/2026 15:48:04,0.04,mph,coordinates outside Guwahati,2026-10-19 15:48:04,
+D1691,S002747,0.0,0.0,31/10/2026 15:07:47,3.27,mph,coordinates outside Guwahati,2026-10-31 15:07:47,
+D1012,S000022,0.0,0.0,2026-10-17 13:39:14,0.39,kmh,coordinates outside Guwahati,2026-10-17 13:39:14,
+D0996,S001695,0.0,0.0,1793536685,10.1,m/s,coordinates outside Guwahati,2026-11-01 18:08:05,
+D0487,S002457,0.0,0.0,2026-10-18 19:36:53,7.12,kmh,coordinates outside Guwahati,2026-10-18 19:36:53,
+D0256,S000841,0.0,0.0,2026-10-24 19:21:26,3.06,kmh,coordinates outside Guwahati,2026-10-24 19:21:26,
+D1368,S003303,0.0,0.0,1791351701,1.41,m/s,coordinates outside Guwahati,2026-10-07 11:11:41,
+D1336,S000915,0.0,0.0,2026-10-31 18:52:51,2.88,kmh,coordinates outside Guwahati,2026-10-31 18:52:51,
+D0590,S002264,0.0,0.0,08/10/2026 08:49:00,2.26,mph,coordinates outside Guwahati,2026-10-08 08:49:00,
+D0432,S001821,0.0,0.0,1793068509,1.62,m/s,coordinates outside Guwahati,2026-10-27 08:05:09,
+D1211,S000671,0.0,0.0,28/10/2026 16:38:09,0.07,mph,coordinates outside Guwahati,2026-10-28 16:38:09,
+D1645,S003471,0.0,0.0,2026-10-18 20:00:13,0.26,kmh,coordinates outside Guwahati,2026-10-18 20:00:13,
+D1728,S003472,0.0,0.0,1791382803,1.61,m/s,coordinates outside Guwahati,2026-10-07 19:50:03,
+D0393,S000579,0.0,0.0,1791812762,0.13,m/s,coordinates outside Guwahati,2026-10-12 19:16:02,
+D1147,S000523,0.0,0.0,2026-10-21 19:17:20,0.84,kmh,coordinates outside Guwahati,2026-10-21 19:17:20,
+D0502,S000120,0.0,0.0,2026-10-18 12:17:52,0.2,kmh,coordinates outside Guwahati,2026-10-18 12:17:52,
+D0249,S003664,0.0,0.0,1791618705,1.66,m/s,coordinates outside Guwahati,2026-10-10 13:21:45,
+D0784,S000818,0.0,0.0,2026-10-11 10:33:14,0.48,kmh,coordinates outside Guwahati,2026-10-11 10:33:14,
+D0256,S003857,0.0,0.0,2026-10-06 09:34:14,0.76,kmh,coordinates outside Guwahati,2026-10-06 09:34:14,
+D0526,S002411,0.0,0.0,2026-10-13 12:20:48,24.28,kmh,coordinates outside Guwahati,2026-10-13 12:20:48,
+D1176,S000071,0.0,0.0,1793508628,1.11,m/s,coordinates outside Guwahati,2026-11-01 10:20:28,
+D1186,S002965,0.0,0.0,2026-11-01 20:05:12,4.87,kmh,coordinates outside Guwahati,2026-11-01 20:05:12,
+D0594,S001749,0.0,0.0,1793179813,1.43,m/s,coordinates outside Guwahati,2026-10-28 15:00:13,
+D0970,S001062,0.0,0.0,2026-10-23 12:33:54,30.69,kmh,coordinates outside Guwahati,2026-10-23 12:33:54,
+D1506,S001025,0.0,0.0,1791244555,1.8,m/s,coordinates outside Guwahati,2026-10-06 05:25:55,
+D0464,S001036,0.0,0.0,16/10/2026 11:00:01,0.29,mph,coordinates outside Guwahati,2026-10-16 11:00:01,
+D0865,S000193,0.0,0.0,2026-10-16 13:39:01,0.08,kmh,coordinates outside Guwahati,2026-10-16 13:39:01,
+D0916,S002476,0.0,0.0,2026-10-09 18:27:19,4.0,kmh,coordinates outside Guwahati,2026-10-09 18:27:19,
+D1219,S003788,0.0,0.0,2026-10-20 12:39:13,1.04,kmh,coordinates outside Guwahati,2026-10-20 12:39:13,
+D0394,S002629,0.0,0.0,2026-10-16 06:27:43,4.14,kmh,coordinates outside Guwahati,2026-10-16 06:27:43,
+D1348,S001818,0.0,0.0,2026-10-14 14:22:21,21.27,kmh,coordinates outside Guwahati,2026-10-14 14:22:21,
+D1029,S001341,0.0,0.0,1793515829,1.3,m/s,coordinates outside Guwahati,2026-11-01 12:20:29,
+D0103,S001524,0.0,0.0,2026-10-05 11:25:30,0.7,kmh,coordinates outside Guwahati,2026-10-05 11:25:30,
+D1455,S000971,0.0,0.0,1791518058,0.06,m/s,coordinates outside Guwahati,2026-10-09 09:24:18,
+D1208,S001094,0.0,0.0,18/10/2026 09:30:02,0.65,mph,coordinates outside Guwahati,2026-10-18 09:30:02,
+D0117,S000226,0.0,0.0,1792727914,0.27,m/s,coordinates outside Guwahati,2026-10-23 09:28:34,
+D0431,S001309,0.0,0.0,13/10/2026 18:32:36,3.93,mph,coordinates outside Guwahati,2026-10-13 18:32:36,
+D1376,S003292,0.0,0.0,16/10/2026 18:59:57,0.06,mph,coordinates outside Guwahati,2026-10-16 18:59:57,
+D0970,S003231,0.0,0.0,2026-10-31 13:34:15,36.54,kmh,coordinates outside Guwahati,2026-10-31 13:34:15,
+D0249,S000709,0.0,0.0,1791797123,1.57,m/s,coordinates outside Guwahati,2026-10-12 14:55:23,
+D1763,S002439,0.0,0.0,20/10/2026 17:30:58,2.63,mph,coordinates outside Guwahati,2026-10-20 17:30:58,
+D1334,S001950,0.0,0.0,28/10/2026 18:35:08,3.2,mph,coordinates outside Guwahati,2026-10-28 18:35:08,
+D0432,S003176,0.0,0.0,1792580710,0.23,m/s,coordinates outside Guwahati,2026-10-21 16:35:10,
+D0889,S000534,0.0,0.0,2026-10-24 12:33:32,0.89,kmh,coordinates outside Guwahati,2026-10-24 12:33:32,
+D1049,S002403,0.0,0.0,15/10/2026 17:01:00,8.35,mph,coordinates outside Guwahati,2026-10-15 17:01:00,
+D0684,S002927,0.0,0.0,1791977533,0.05,m/s,coordinates outside Guwahati,2026-10-14 17:02:13,
+D0931,S002936,0.0,0.0,2026-10-19 12:15:36,0.9,kmh,coordinates outside Guwahati,2026-10-19 12:15:36,
+D1333,S003764,0.0,0.0,2026-10-06 12:40:02,0.92,kmh,coordinates outside Guwahati,2026-10-06 12:40:02,
+D0584,S001174,0.0,0.0,16/10/2026 19:02:20,3.22,mph,coordinates outside Guwahati,2026-10-16 19:02:20,
+D0478,S001948,0.0,0.0,2026-10-07 20:04:10,0.34,kmh,coordinates outside Guwahati,2026-10-07 20:04:10,
+D1112,S002307,0.0,0.0,26/10/2026 10:47:46,13.85,mph,coordinates outside Guwahati,2026-10-26 10:47:46,
+D0074,S001005,0.0,0.0,28/10/2026 18:32:07,16.45,mph,coordinates outside Guwahati,2026-10-28 18:32:07,
+D1077,S002480,0.0,0.0,1791512686,0.16,m/s,coordinates outside Guwahati,2026-10-09 07:54:46,
+D0183,S003520,0.0,0.0,1792668304,8.52,m/s,coordinates outside Guwahati,2026-10-22 16:55:04,
+D0028,S000498,0.0,0.0,2026-10-23 18:26:03,0.24,kmh,coordinates outside Guwahati,2026-10-23 18:26:03,
+D0377,S003678,0.0,0.0,15/10/2026 19:51:36,0.09,mph,coordinates outside Guwahati,2026-10-15 19:51:36,
+D1467,S002631,0.0,0.0,1792818275,0.22,m/s,coordinates outside Guwahati,2026-10-24 10:34:35,
+D1599,S001568,0.0,0.0,1792320128,0.04,m/s,coordinates outside Guwahati,2026-10-18 16:12:08,
+D1059,S002762,0.0,0.0,1793516149,1.25,m/s,coordinates outside Guwahati,2026-11-01 12:25:49,
+D1070,S001574,0.0,0.0,29/10/2026 13:20:35,16.0,mph,coordinates outside Guwahati,2026-10-29 13:20:35,
+D1563,S000012,0.0,0.0,1792760524,0.33,m/s,coordinates outside Guwahati,2026-10-23 18:32:04,
+D0568,S003650,0.0,0.0,2026-10-31 09:01:08,3.88,kmh,coordinates outside Guwahati,2026-10-31 09:01:08,
+D1009,S003581,0.0,0.0,2026-10-26 13:16:19,0.38,kmh,coordinates outside Guwahati,2026-10-26 13:16:19,
+D1731,S000228,0.0,0.0,1792049122,0.77,m/s,coordinates outside Guwahati,2026-10-15 12:55:22,
+D0647,S000110,0.0,0.0,07/10/2026 17:19:34,0.09,mph,coordinates outside Guwahati,2026-10-07 17:19:34,
+D1193,S001038,0.0,0.0,13/10/2026 15:59:19,0.12,mph,coordinates outside Guwahati,2026-10-13 15:59:19,
+D1492,S003539,0.0,0.0,2026-10-06 12:14:51,0.73,kmh,coordinates outside Guwahati,2026-10-06 12:14:51,
+D0592,S000653,0.0,0.0,2026-10-10 19:55:12,0.13,kmh,coordinates outside Guwahati,2026-10-10 19:55:12,
+D1406,S002591,0.0,0.0,22/10/2026 12:33:15,2.77,mph,coordinates outside Guwahati,2026-10-22 12:33:15,
+D0857,S000664,0.0,0.0,12/10/2026 08:27:57,18.64,mph,coordinates outside Guwahati,2026-10-12 08:27:57,
+D1533,S003343,0.0,0.0,1791443397,8.71,m/s,coordinates outside Guwahati,2026-10-08 12:39:57,
+D0603,S002305,0.0,0.0,1792808433,3.05,m/s,coordinates outside Guwahati,2026-10-24 07:50:33,
+D1029,S001341,0.0,0.0,1793516313,0.31,m/s,coordinates outside Guwahati,2026-11-01 12:28:33,
+D0880,S002102,0.0,0.0,2026-10-15 20:12:43,0.7,kmh,coordinates outside Guwahati,2026-10-15 20:12:43,
+D1168,S003652,0.0,0.0,2026-10-07 13:39:42,14.2,kmh,coordinates outside Guwahati,2026-10-07 13:39:42,
+D1521,S001489,0.0,0.0,1792758362,1.76,m/s,coordinates outside Guwahati,2026-10-23 17:56:02,
+D1067,S003705,0.0,0.0,21/10/2026 14:51:00,0.1,mph,coordinates outside Guwahati,2026-10-21 14:51:00,
+D0252,S003234,0.0,0.0,1793362050,3.88,m/s,coordinates outside Guwahati,2026-10-30 17:37:30,
+D1569,S003193,0.0,0.0,1791729899,0.08,m/s,coordinates outside Guwahati,2026-10-11 20:14:59,
+D1467,S002631,0.0,0.0,1792817279,1.58,m/s,coordinates outside Guwahati,2026-10-24 10:17:59,
+D0533,S000977,0.0,0.0,05/10/2026 16:12:44,22.77,mph,coordinates outside Guwahati,2026-10-05 16:12:44,
+D0325,S003235,0.0,0.0,2026-10-27 10:29:35,0.46,kmh,coordinates outside Guwahati,2026-10-27 10:29:35,
+D1569,S001200,0.0,0.0,1792795818,11.5,m/s,coordinates outside Guwahati,2026-10-24 04:20:18,
+D1026,S001363,0.0,0.0,1791895376,0.28,m/s,coordinates outside Guwahati,2026-10-13 18:12:56,
+D0852,S000543,0.0,0.0,1792305327,1.44,m/s,coordinates outside Guwahati,2026-10-18 12:05:27,
+D0122,S002113,0.0,0.0,27/10/2026 14:18:21,10.94,mph,coordinates outside Guwahati,2026-10-27 14:18:21,
+D1371,S002896,0.0,0.0,1792398549,0.33,m/s,coordinates outside Guwahati,2026-10-19 13:59:09,
+D0638,S001373,0.0,0.0,18/10/2026 07:34:22,0.4,mph,coordinates outside Guwahati,2026-10-18 07:34:22,
+D1499,S002249,0.0,0.0,08/10/2026 17:51:48,0.24,mph,coordinates outside Guwahati,2026-10-08 17:51:48,
+D1683,S000846,0.0,0.0,1792928420,0.99,m/s,coordinates outside Guwahati,2026-10-25 17:10:20,
+D0540,S000951,0.0,0.0,1792692583,0.03,m/s,coordinates outside Guwahati,2026-10-22 23:39:43,
+D0050,S003611,0.0,0.0,05/10/2026 18:08:08,0.54,mph,coordinates outside Guwahati,2026-10-05 18:08:08,
+D1302,S001121,0.0,0.0,1791255091,0.15,m/s,coordinates outside Guwahati,2026-10-06 08:21:31,
+D0716,S002737,0.0,0.0,10/10/2026 14:33:22,3.13,mph,coordinates outside Guwahati,2026-10-10 14:33:22,
+D0496,S003758,0.0,0.0,2026-10-22 15:13:11,0.42,kmh,coordinates outside Guwahati,2026-10-22 15:13:11,
+D0322,S001909,0.0,0.0,2026-10-22 09:44:37,28.6,kmh,coordinates outside Guwahati,2026-10-22 09:44:37,
+D0194,S001009,0.0,0.0,30/10/2026 12:15:03,0.09,mph,coordinates outside Guwahati,2026-10-30 12:15:03,
+D0077,S003598,0.0,0.0,01/11/2026 19:17:34,17.91,mph,coordinates outside Guwahati,2026-11-01 19:17:34,
+D0651,S002015,0.0,0.0,1791727209,7.97,m/s,coordinates outside Guwahati,2026-10-11 19:30:09,
+D1705,S001124,0.0,0.0,2026-10-10 07:15:42,34.97,kmh,coordinates outside Guwahati,2026-10-10 07:15:42,
+D1595,S002656,0.0,0.0,19/10/2026 17:48:17,12.1,mph,coordinates outside Guwahati,2026-10-19 17:48:17,
+D0078,S002482,0.0,0.0,1791286651,0.14,m/s,coordinates outside Guwahati,2026-10-06 17:07:31,
+D0776,S000865,0.0,0.0,11/10/2026 12:19:10,0.02,mph,coordinates outside Guwahati,2026-10-11 12:19:10,
+D1656,S002231,0.0,0.0,1793456841,1.15,m/s,coordinates outside Guwahati,2026-10-31 19:57:21,
+D0390,S003529,0.0,0.0,1791964658,0.07,m/s,coordinates outside Guwahati,2026-10-14 13:27:38,
+D0812,S000008,0.0,0.0,24/10/2026 20:20:26,0.28,mph,coordinates outside Guwahati,2026-10-24 20:20:26,
+D0949,S002782,0.0,0.0,2026-10-25 10:19:51,2.92,kmh,coordinates outside Guwahati,2026-10-25 10:19:51,
+D1474,S000318,0.0,0.0,2026-11-01 12:28:20,0.78,kmh,coordinates outside Guwahati,2026-11-01 12:28:20,
+D0236,S000401,0.0,0.0,25/10/2026 20:18:03,2.47,mph,coordinates outside Guwahati,2026-10-25 20:18:03,
+D0926,S000052,0.0,0.0,24/10/2026 19:50:53,16.17,mph,coordinates outside Guwahati,2026-10-24 19:50:53,
+D0168,S000728,0.0,0.0,1791695632,0.06,m/s,coordinates outside Guwahati,2026-10-11 10:43:52,
+D0755,S002816,0.0,0.0,27/10/2026 10:14:24,7.49,mph,coordinates outside Guwahati,2026-10-27 10:14:24,
+D1462,S001784,0.0,0.0,2026-10-21 18:59:17,5.13,kmh,coordinates outside Guwahati,2026-10-21 18:59:17,
+D1790,S000531,0.0,0.0,14/10/2026 14:15:51,3.09,mph,coordinates outside Guwahati,2026-10-14 14:15:51,
+D0326,S003853,0.0,0.0,01/11/2026 16:46:48,0.19,mph,coordinates outside Guwahati,2026-11-01 16:46:48,
+D0735,S000062,0.0,0.0,1793089984,0.19,m/s,coordinates outside Guwahati,2026-10-27 14:03:04,
+D1416,S003357,0.0,0.0,1793417451,3.15,m/s,coordinates outside Guwahati,2026-10-31 09:00:51,
+D1145,S002488,0.0,0.0,13/10/2026 15:20:08,0.88,mph,coordinates outside Guwahati,2026-10-13 15:20:08,
+D0893,S002971,0.0,0.0,11/10/2026 16:06:13,5.01,mph,coordinates outside Guwahati,2026-10-11 16:06:13,
+D0276,S000970,0.0,0.0,1792919940,1.43,m/s,coordinates outside Guwahati,2026-10-25 14:49:00,
+D1135,S001277,0.0,0.0,2026-10-24 17:57:21,0.12,kmh,coordinates outside Guwahati,2026-10-24 17:57:21,
+D1483,S002569,0.0,0.0,2026-10-10 09:34:12,16.13,kmh,coordinates outside Guwahati,2026-10-10 09:34:12,
+D0658,S001033,0.0,0.0,2026-10-17 18:38:45,0.55,kmh,coordinates outside Guwahati,2026-10-17 18:38:45,
+D0457,S000175,0.0,0.0,2026-10-07 19:30:06,26.93,kmh,coordinates outside Guwahati,2026-10-07 19:30:06,
+D1696,S001879,0.0,0.0,2026-10-26 22:01:59,8.89,kmh,coordinates outside Guwahati,2026-10-26 22:01:59,
+D0216,S000494,0.0,0.0,1793366954,0.17,m/s,coordinates outside Guwahati,2026-10-30 18:59:14,
+D0432,S003176,0.0,0.0,1792579221,0.45,m/s,coordinates outside Guwahati,2026-10-21 16:10:21,
+D1567,S002008,0.0,0.0,2026-10-25 12:16:22,0.26,kmh,coordinates outside Guwahati,2026-10-25 12:16:22,
+D0257,S002964,0.0,0.0,31/10/2026 17:45:28,2.21,mph,coordinates outside Guwahati,2026-10-31 17:45:28,
+D1453,S000889,0.0,0.0,2026-10-20 11:24:49,4.72,kmh,coordinates outside Guwahati,2026-10-20 11:24:49,
+D1442,S001022,0.0,0.0,31/10/2026 08:17:45,0.55,mph,coordinates outside Guwahati,2026-10-31 08:17:45,
+D1651,S002218,0.0,0.0,2026-10-22 18:46:50,0.2,kmh,coordinates outside Guwahati,2026-10-22 18:46:50,
+D0814,S002963,0.0,0.0,2026-10-16 08:24:06,0.26,kmh,coordinates outside Guwahati,2026-10-16 08:24:06,
+D0054,S001974,0.0,0.0,1793178681,0.11,m/s,coordinates outside Guwahati,2026-10-28 14:41:21,
+D1506,S001025,0.0,0.0,1791243314,2.01,m/s,coordinates outside Guwahati,2026-10-06 05:05:14,
+D0683,S000883,0.0,0.0,18/10/2026 20:56:44,3.49,mph,coordinates outside Guwahati,2026-10-18 20:56:44,
+D0632,S000156,0.0,0.0,24/10/2026 14:04:55,7.74,mph,coordinates outside Guwahati,2026-10-24 14:04:55,
+D0758,S001143,0.0,0.0,31/10/2026 21:07:54,0.18,mph,coordinates outside Guwahati,2026-10-31 21:07:54,
+D0312,S001076,0.0,0.0,1791713396,1.54,m/s,coordinates outside Guwahati,2026-10-11 15:39:56,
+D0748,S001970,0.0,0.0,2026-10-29 18:06:48,4.96,kmh,coordinates outside Guwahati,2026-10-29 18:06:48,
+D0999,S000434,0.0,0.0,1791523230,0.14,m/s,coordinates outside Guwahati,2026-10-09 10:50:30,
+D0312,S003673,0.0,0.0,1792847487,0.98,m/s,coordinates outside Guwahati,2026-10-24 18:41:27,
+D0858,S003335,0.0,0.0,1791533360,0.01,m/s,coordinates outside Guwahati,2026-10-09 13:39:20,
+D1527,S003565,0.0,0.0,1793194862,1.05,m/s,coordinates outside Guwahati,2026-10-28 19:11:02,
+D0237,S003653,0.0,0.0,1792855411,1.12,m/s,coordinates outside Guwahati,2026-10-24 20:53:31,
+D0093,S003313,0.0,0.0,1793366370,0.14,m/s,coordinates outside Guwahati,2026-10-30 18:49:30,
+D1125,S000508,0.0,0.0,1792989992,0.19,m/s,coordinates outside Guwahati,2026-10-26 10:16:32,
+D0714,S000663,0.0,0.0,1792897792,7.31,m/s,coordinates outside Guwahati,2026-10-25 08:39:52,
+D1161,S000280,0.0,0.0,1793094199,3.36,m/s,coordinates outside Guwahati,2026-10-27 15:13:19,
+D0112,S000836,0.0,0.0,2026-10-05 14:54:22,0.82,kmh,coordinates outside Guwahati,2026-10-05 14:54:22,
+D0188,S001996,0.0,0.0,14/10/2026 07:11:32,0.02,mph,coordinates outside Guwahati,2026-10-14 07:11:32,
+D0857,S003841,0.0,0.0,11/10/2026 12:36:19,0.23,mph,coordinates outside Guwahati,2026-10-11 12:36:19,
+D1777,S000010,0.0,0.0,2026-10-30 18:44:58,0.17,kmh,coordinates outside Guwahati,2026-10-30 18:44:58,
+D1556,S003405,0.0,0.0,20/10/2026 17:46:12,0.31,mph,coordinates outside Guwahati,2026-10-20 17:46:12,
+D0371,S000137,0.0,0.0,12/10/2026 00:28:38,0.22,mph,coordinates outside Guwahati,2026-10-12 00:28:38,
+D0756,S002943,0.0,0.0,1792920513,0.22,m/s,coordinates outside Guwahati,2026-10-25 14:58:33,
+D0760,S001912,0.0,0.0,2026-10-31 10:10:14,0.07,kmh,coordinates outside Guwahati,2026-10-31 10:10:14,
+D0101,S001828,0.0,0.0,05/10/2026 17:33:33,11.39,mph,coordinates outside Guwahati,2026-10-05 17:33:33,
+D1631,S002929,0.0,0.0,21/10/2026 00:19:34,1.92,mph,coordinates outside Guwahati,2026-10-21 00:19:34,
+D0949,S002782,0.0,0.0,2026-10-25 10:05:36,3.45,kmh,coordinates outside Guwahati,2026-10-25 10:05:36,
+D1791,S000589,0.0,0.0,1791775038,0.29,m/s,coordinates outside Guwahati,2026-10-12 08:47:18,
+D0735,S000062,0.0,0.0,1793089799,0.13,m/s,coordinates outside Guwahati,2026-10-27 13:59:59,
+D1745,S001630,0.0,0.0,24/10/2026 13:31:31,8.82,mph,coordinates outside Guwahati,2026-10-24 13:31:31,
+D0153,S003623,0.0,0.0,1792495043,1.59,m/s,coordinates outside Guwahati,2026-10-20 16:47:23,
+D0914,S003550,0.0,0.0,17/10/2026 05:27:52,0.56,mph,coordinates outside Guwahati,2026-10-17 05:27:52,
+D0678,S001193,0.0,0.0,1793447586,9.49,m/s,coordinates outside Guwahati,2026-10-31 17:23:06,
+D0506,S000886,0.0,0.0,13/10/2026 11:42:04,17.58,mph,coordinates outside Guwahati,2026-10-13 11:42:04,
+D0904,S003107,0.0,0.0,2026-10-16 23:08:17,4.25,kmh,coordinates outside Guwahati,2026-10-16 23:08:17,
+D1726,S002898,0.0,0.0,2026-10-18 11:09:03,0.42,kmh,coordinates outside Guwahati,2026-10-18 11:09:03,
+D0971,S003750,0.0,0.0,21/10/2026 11:06:41,0.21,mph,coordinates outside Guwahati,2026-10-21 11:06:41,
+D0074,S001005,0.0,0.0,28/10/2026 18:45:32,0.01,mph,coordinates outside Guwahati,2026-10-28 18:45:32,
+D0435,S003610,0.0,0.0,1792733567,0.33,m/s,coordinates outside Guwahati,2026-10-23 11:02:47,
+D0860,S002601,0.0,0.0,31/10/2026 16:39:48,3.07,mph,coordinates outside Guwahati,2026-10-31 16:39:48,
+D0049,S003291,0.0,0.0,2026-11-01 20:17:25,4.3,kmh,coordinates outside Guwahati,2026-11-01 20:17:25,
+D1429,S002655,0.0,0.0,2026-10-13 19:24:33,0.56,kmh,coordinates outside Guwahati,2026-10-13 19:24:33,
+D1147,S000523,0.0,0.0,2026-10-21 19:03:01,3.62,kmh,coordinates outside Guwahati,2026-10-21 19:03:01,
+D0935,S001502,0.0,0.0,17/10/2026 13:58:36,0.12,mph,coordinates outside Guwahati,2026-10-17 13:58:36,
+D1719,S000744,26.145805,91.738565,1792291691,59.26,m/s,speed spike,2026-10-18 08:18:11,213.34
+D1002,S002639,26.149033,91.74068,1792050231,50.96,m/s,speed spike,2026-10-15 13:13:51,183.46
+D0074,S001005,26.172215,91.723427,28/10/2026 18:31:18,124.94,mph,speed spike,2026-10-28 18:31:18,201.07
+D0681,S000700,26.149222,91.735781,1792894741,56.77,m/s,speed spike,2026-10-25 07:49:01,204.37
+D0169,S000868,26.151687,91.773781,2026-10-05 18:29:29,187.82,kmh,speed spike,2026-10-05 18:29:29,187.82
+D1277,S003858,26.170341,91.707909,20/10/2026 20:24:38,103.65,mph,speed spike,2026-10-20 20:24:38,166.81
+D0598,S002619,26.129785,91.719495,2026-11-01 11:06:00,303.16,kmh,speed spike,2026-11-01 11:06:00,303.16
+D0251,S001689,26.13643,91.728527,11/10/2026 14:07:11,210.22,mph,speed spike,2026-10-11 14:07:11,338.32
+D0758,S003604,26.14338,91.758537,29/10/2026 14:58:31,177.1,mph,speed spike,2026-10-29 14:58:31,285.01
+D1496,S000528,26.132092,91.755517,17/10/2026 17:12:19,133.8,mph,speed spike,2026-10-17 17:12:19,215.33
+D1284,S001355,26.154347,91.732881,1793198289,88.22,m/s,speed spike,2026-10-28 20:08:09,317.59
+D0653,S001849,26.123758,91.743178,18/10/2026 20:38:21,205.77,mph,speed spike,2026-10-18 20:38:21,331.15
+D1385,S000152,26.139633,91.697179,17/10/2026 15:21:31,121.69,mph,speed spike,2026-10-17 15:21:31,195.84
+D1508,S001195,26.135999,91.740317,01/11/2026 11:29:45,111.9,mph,speed spike,2026-11-01 11:29:45,180.09
+D0082,S000366,26.153759,91.750367,2026-10-22 09:37:49,257.61,kmh,speed spike,2026-10-22 09:37:49,257.61
+D0328,S001420,26.129803,91.732596,2026-11-01 16:16:40,150.38,kmh,speed spike,2026-11-01 16:16:40,150.38
+D0769,S000524,26.165159,91.762887,2026-10-28 15:47:11,220.21,kmh,speed spike,2026-10-28 15:47:11,220.21
+D1104,S003643,26.135753,91.735351,1793169239,91.49,m/s,speed spike,2026-10-28 12:03:59,329.36
+D1282,S003649,26.141072,91.721826,2026-10-26 11:21:49,271.86,kmh,speed spike,2026-10-26 11:21:49,271.86
+D0183,S001385,26.147748,91.724378,1792654600,54.13,m/s,speed spike,2026-10-22 13:06:40,194.87
+D0708,S000704,26.141525,91.712234,1793195648,79.42,m/s,speed spike,2026-10-28 19:24:08,285.91
+D0089,S003661,26.124288,91.7162,20/10/2026 08:38:48,121.35,mph,speed spike,2026-10-20 08:38:48,195.29
+D0348,S000518,26.136576,91.752537,1792322482,68.31,m/s,speed spike,2026-10-18 16:51:22,245.92
+D0567,S001952,26.150298,91.718012,1793347986,62.96,m/s,speed spike,2026-10-30 13:43:06,226.66
+D0648,S001114,26.146789,91.730664,1792308957,84.86,m/s,speed spike,2026-10-18 13:05:57,305.5
+D1707,S001827,26.146572,91.731961,1791336229,59.58,m/s,speed spike,2026-10-07 06:53:49,214.49
+D0416,S001844,26.125659,91.701465,21/10/2026 13:14:20,141.81,mph,speed spike,2026-10-21 13:14:20,228.22
+D1504,S002282,26.152322,91.720755,2026-10-26 15:24:07,216.49,kmh,speed spike,2026-10-26 15:24:07,216.49
+D1001,S000656,26.11063,91.735414,25/10/2026 19:36:51,166.64,mph,speed spike,2026-10-25 19:36:51,268.18
+D0945,S002039,26.144589,91.759216,1793460749,59.86,m/s,speed spike,2026-10-31 21:02:29,215.5
+D1741,S001794,26.152741,91.746326,2026-10-06 20:14:43,298.34,kmh,speed spike,2026-10-06 20:14:43,298.34
+D0903,S000249,26.119826,91.695807,1792701166,76.16,m/s,speed spike,2026-10-23 02:02:46,274.18
+D1175,S000839,26.184157,91.747337,17/10/2026 22:15:55,224.72,mph,speed spike,2026-10-17 22:15:55,361.65
+D1767,S001059,26.129482,91.766071,1791625499,79.51,m/s,speed spike,2026-10-10 15:14:59,286.24
+D1677,S001302,26.132284,91.728455,1793177288,88.99,m/s,speed spike,2026-10-28 14:18:08,320.36
+D1111,S002794,26.115107,91.725412,2026-10-08 18:50:35,205.56,kmh,speed spike,2026-10-08 18:50:35,205.56
+D1040,S001560,26.162282,91.780626,29/10/2026 16:17:05,146.5,mph,speed spike,2026-10-29 16:17:05,235.77
+D0174,S001569,26.151101,91.730473,1791268498,41.9,m/s,speed spike,2026-10-06 12:04:58,150.84
+D1037,S003069,26.131037,91.754052,15/10/2026 20:03:37,99.16,mph,speed spike,2026-10-15 20:03:37,159.58
+D1480,S002654,26.14372,91.73293,2026-10-15 17:28:13,218.75,kmh,speed spike,2026-10-15 17:28:13,218.75
+D0733,S003455,26.16822,91.756571,2026-10-24 15:02:11,219.24,kmh,speed spike,2026-10-24 15:02:11,219.24
+D1599,S001568,26.166651,91.742586,1792319863,62.15,m/s,speed spike,2026-10-18 16:07:43,223.74
+D0673,S000172,26.147739,91.730452,2026-10-08 19:04:41,222.22,kmh,speed spike,2026-10-08 19:04:41,222.22
+D1214,S002066,26.131942,91.747049,10/10/2026 16:35:30,98.36,mph,speed spike,2026-10-10 16:35:30,158.3
+D1669,S002225,26.13115,91.730594,2026-10-25 06:19:03,263.36,kmh,speed spike,2026-10-25 06:19:03,263.36
+D1595,S002656,26.145218,91.75668,19/10/2026 17:42:45,102.61,mph,speed spike,2026-10-19 17:42:45,165.13
+D0985,S002637,26.152532,91.721191,2026-10-10 07:32:50,210.67,kmh,speed spike,2026-10-10 07:32:50,210.67
+D1388,S001065,26.13875,91.728806,21/10/2026 17:27:01,161.72,mph,speed spike,2026-10-21 17:27:01,260.26
+D0748,S002313,26.164418,91.757598,2026-10-22 23:58:30,279.43,kmh,speed spike,2026-10-22 23:58:30,279.43
+D0283,S001455,26.161871,91.724954,2026-10-25 06:11:54,202.37,kmh,speed spike,2026-10-25 06:11:54,202.37
+D1349,S002738,26.129261,91.735439,18/10/2026 09:02:57,149.26,mph,speed spike,2026-10-18 09:02:57,240.21
+D1203,S001091,26.140066,91.733313,1793262465,44.75,m/s,speed spike,2026-10-29 13:57:45,161.1
+D0334,S000575,26.114906,91.733836,2026-10-11 16:20:50,181.77,kmh,speed spike,2026-10-11 16:20:50,181.77
+D0569,S002428,26.126395,91.745866,11/10/2026 12:42:07,127.37,mph,speed spike,2026-10-11 12:42:07,204.98
+D0585,S001407,26.1409,91.724785,1792505836,66.77,m/s,speed spike,2026-10-20 19:47:16,240.37
+D0455,S001276,26.132621,91.770399,10/10/2026 11:03:07,153.73,mph,speed spike,2026-10-10 11:03:07,247.4
+D0525,S000785,26.131795,91.776456,1792413105,55.08,m/s,speed spike,2026-10-19 18:01:45,198.29
+D0666,S003136,26.147176,91.739061,1793369520,58.67,m/s,speed spike,2026-10-30 19:42:00,211.21
+D1645,S001445,26.136857,91.741306,2026-10-16 12:41:04,158.94,kmh,speed spike,2026-10-16 12:41:04,158.94
+D1622,S000954,26.144621,91.758512,10/10/2026 09:11:14,121.06,mph,speed spike,2026-10-10 09:11:14,194.83
+D0601,S000863,26.167424,91.756582,2026-10-21 17:12:35,168.89,kmh,speed spike,2026-10-21 17:12:35,168.89
+D0475,S000079,26.137528,91.78501,2026-10-31 23:04:06,222.11,kmh,speed spike,2026-10-31 23:04:06,222.11
+D0969,S003228,26.144931,91.725716,1793068378,46.05,m/s,speed spike,2026-10-27 08:02:58,165.78
+D1028,S001803,26.157572,91.730859,30/10/2026 11:18:14,0.54,mph,duplicate ping,2026-10-30 11:18:14,0.87
+D0031,S003191,26.138422,91.7298,2026-10-20 08:46:28,0.61,kmh,duplicate ping,2026-10-20 08:46:28,0.61
+D0103,S003793,26.150687,91.734833,2026-10-13 13:40:22,0.31,kmh,duplicate ping,2026-10-13 13:40:22,0.31
+D0140,S002370,26.15039,91.73505,06/10/2026 17:58:16,0.08,mph,duplicate ping,2026-10-06 17:58:16,0.13
+D0814,S002963,26.151388,91.740677,2026-10-16 08:08:34,3.83,kmh,duplicate ping,2026-10-16 08:08:34,3.83
+D0098,S003054,26.154315,91.728905,23/10/2026 13:24:57,0.49,mph,duplicate ping,2026-10-23 13:24:57,0.79
+D0456,S002160,26.136049,91.781134,1791185361,1.15,m/s,duplicate ping,2026-10-05 12:59:21,4.14
+D1671,S003590,26.147014,91.754003,1792681328,12.59,m/s,duplicate ping,2026-10-22 20:32:08,45.32
+D0060,S002124,26.126101,91.752992,1792243352,1.1,m/s,duplicate ping,2026-10-17 18:52:32,3.96
+D0345,S000271,26.152408,91.744984,1791369915,1.07,m/s,duplicate ping,2026-10-07 16:15:15,3.85
+D0169,S002209,26.159409,91.730075,2026-10-27 19:11:44,0.48,kmh,duplicate ping,2026-10-27 19:11:44,0.48
+D0586,S003675,26.138596,91.688158,2026-10-21 21:01:14,5.68,kmh,duplicate ping,2026-10-21 21:01:14,5.68
+D0222,S002981,26.137657,91.724163,1791548706,0.13,m/s,duplicate ping,2026-10-09 17:55:06,0.47
+D1580,S002292,26.129525,91.728966,09/10/2026 19:42:15,14.04,mph,duplicate ping,2026-10-09 19:42:15,22.6
+D0730,S000812,26.138032,91.730439,2026-10-19 17:55:35,1.12,kmh,duplicate ping,2026-10-19 17:55:35,1.12
+D0222,S002981,26.137373,91.724139,1791548654,0.19,m/s,duplicate ping,2026-10-09 17:54:14,0.68
+D0812,S000008,26.159226,91.730701,24/10/2026 20:28:50,0.24,mph,duplicate ping,2026-10-24 20:28:50,0.39
+D1025,S002241,26.176068,91.725624,31/10/2026 16:31:16,3.37,mph,duplicate ping,2026-10-31 16:31:16,5.42
+D0569,S000624,26.10365,91.750352,25/10/2026 11:30:44,3.46,mph,duplicate ping,2026-10-25 11:30:44,5.57
+D0557,S000586,26.150493,91.735016,31/10/2026 20:24:49,0.08,mph,duplicate ping,2026-10-31 20:24:49,0.13
+D0971,S000081,26.100349,91.773417,25/10/2026 15:26:30,2.4,mph,duplicate ping,2026-10-25 15:26:30,3.86
+D1549,S001340,26.133778,91.750008,2026-10-19 17:39:37,5.49,kmh,duplicate ping,2026-10-19 17:39:37,5.49
+D0273,S003150,26.162264,91.743988,1792935323,1.67,m/s,duplicate ping,2026-10-25 19:05:23,6.01
+D0552,S000610,26.105403,91.734221,1791962543,1.25,m/s,duplicate ping,2026-10-14 12:52:23,4.5
+D1704,S000130,26.13851,91.729938,1792239644,0.01,m/s,duplicate ping,2026-10-17 17:50:44,0.04
+D1700,S000278,26.157789,91.730854,14/10/2026 15:30:49,0.11,mph,duplicate ping,2026-10-14 15:30:49,0.18
+D0458,S001171,26.13436,91.749205,31/10/2026 17:52:25,0.6,mph,duplicate ping,2026-10-31 17:52:25,0.97
+D0080,S001086,26.143841,91.740672,27/10/2026 19:15:08,19.8,mph,duplicate ping,2026-10-27 19:15:08,31.87
+D0847,S001650,26.143908,91.767983,2026-10-07 19:16:15,15.45,kmh,duplicate ping,2026-10-07 19:16:15,15.45
+D0495,S001748,26.132849,91.728025,1792376247,10.1,m/s,duplicate ping,2026-10-19 07:47:27,36.36
+D1622,S001465,26.149412,91.744606,22/10/2026 10:57:53,8.26,mph,duplicate ping,2026-10-22 10:57:53,13.29
+D0273,S001090,26.165537,91.756338,1792457834,9.88,m/s,duplicate ping,2026-10-20 06:27:14,35.57
+D0422,S001386,26.143575,91.737547,31/10/2026 20:21:04,0.85,mph,duplicate ping,2026-10-31 20:21:04,1.37
+D1700,S000231,26.161066,91.741348,16/10/2026 14:18:23,3.18,mph,duplicate ping,2026-10-16 14:18:23,5.12
+D1130,S001390,26.145862,91.733411,07/10/2026 07:00:41,0.32,mph,duplicate ping,2026-10-07 07:00:41,0.51
+D0450,S003542,26.140093,91.713569,1792862915,1.5,m/s,duplicate ping,2026-10-24 22:58:35,5.4
+D0840,S001028,26.129799,91.742182,1791965716,4.11,m/s,duplicate ping,2026-10-14 13:45:16,14.8
+D1038,S003105,26.145948,91.743942,1792390347,0.37,m/s,duplicate ping,2026-10-19 11:42:27,1.33
+D0035,S000965,26.149297,91.74315,11/10/2026 16:09:15,2.9,mph,duplicate ping,2026-10-11 16:09:15,4.67
+D0190,S002641,26.148733,91.730664,2026-10-05 20:03:35,4.92,kmh,duplicate ping,2026-10-05 20:03:35,4.92
+D0531,S000154,26.137605,91.74345,1791553475,10.33,m/s,duplicate ping,2026-10-09 19:14:35,37.19
+D1268,S001620,26.120494,91.761143,18/10/2026 08:27:05,3.48,mph,duplicate ping,2026-10-18 08:27:05,5.6
+D0647,S002468,26.146075,91.733707,19/10/2026 12:53:36,0.15,mph,duplicate ping,2026-10-19 12:53:36,0.24
+D1765,S000937,26.157843,91.73065,2026-10-29 12:13:43,0.77,kmh,duplicate ping,2026-10-29 12:13:43,0.77
+D1770,S002083,26.126509,91.701212,1793000832,1.09,m/s,duplicate ping,2026-10-26 13:17:12,3.92
+D0605,S001072,26.150826,91.74694,18/10/2026 11:51:09,0.49,mph,duplicate ping,2026-10-18 11:51:09,0.79
+D0518,S001162,26.145878,91.744146,23/10/2026 17:43:15,0.11,mph,duplicate ping,2026-10-23 17:43:15,0.18
+D0219,S002725,26.1344,91.749009,1791287376,0.15,m/s,duplicate ping,2026-10-06 17:19:36,0.54
+D0605,S000388,26.153257,91.736489,18/10/2026 11:31:14,8.74,mph,duplicate ping,2026-10-18 11:31:14,14.07
+D1027,S003030,26.136053,91.798942,2026-10-22 13:02:10,7.12,kmh,duplicate ping,2026-10-22 13:02:10,7.12
+D0758,S003196,26.125953,91.750505,15/10/2026 19:06:53,0.21,mph,duplicate ping,2026-10-15 19:06:53,0.34
+D0601,S000863,26.134634,91.749027,2026-10-21 17:21:21,0.81,kmh,duplicate ping,2026-10-21 17:21:21,0.81
+D1644,S003327,26.135878,91.746342,1792949025,7.63,m/s,duplicate ping,2026-10-25 22:53:45,27.47
+D1368,S003303,26.138295,91.730094,1791353524,0.16,m/s,duplicate ping,2026-10-07 11:42:04,0.58
+D1008,S000415,26.137401,91.724241,1792836894,0.35,m/s,duplicate ping,2026-10-24 15:44:54,1.26
+D0320,S003376,26.144657,91.73583,31/10/2026 18:39:41,0.23,mph,duplicate ping,2026-10-31 18:39:41,0.37
+D0256,S003756,26.126068,91.750151,2026-10-29 14:41:05,0.2,kmh,duplicate ping,2026-10-29 14:41:05,0.2
+D1010,S002819,26.159445,91.730809,26/10/2026 17:51:22,0.08,mph,duplicate ping,2026-10-26 17:51:22,0.13
+D0279,S001666,26.144492,91.756787,1793239914,2.94,m/s,duplicate ping,2026-10-29 07:41:54,10.58
+D0393,S001708,26.145671,91.744221,1791808974,0.14,m/s,duplicate ping,2026-10-12 18:12:54,0.5
+D0339,S002990,26.146522,91.736524,1792487998,1.13,m/s,duplicate ping,2026-10-20 14:49:58,4.07
+D1229,S000752,26.122545,91.735368,22/10/2026 11:27:54,18.91,mph,duplicate ping,2026-10-22 11:27:54,30.43
+D1563,S002834,26.129158,91.752076,1793086207,0.01,m/s,duplicate ping,2026-10-27 13:00:07,0.04
+D1381,S000305,26.135928,91.730759,2026-10-23 17:31:10,0.81,kmh,duplicate ping,2026-10-23 17:31:10,0.81
+D1672,S000745,26.145773,91.733669,2026-10-25 13:30:17,0.88,kmh,duplicate ping,2026-10-25 13:30:17,0.88
+D0834,S000959,26.145419,91.733689,1792067894,0.37,m/s,duplicate ping,2026-10-15 18:08:14,1.33
+D0628,S001764,26.148877,91.714988,2026-10-17 16:41:21,4.52,kmh,duplicate ping,2026-10-17 16:41:21,4.52
+D0492,S001366,26.124602,91.732123,1792038022,2.98,m/s,duplicate ping,2026-10-15 09:50:22,10.73
+D0989,S000135,26.129093,91.752274,30/10/2026 16:30:06,0.53,mph,duplicate ping,2026-10-30 16:30:06,0.85
+D0638,S001373,26.140365,91.748159,18/10/2026 07:29:55,24.63,mph,duplicate ping,2026-10-18 07:29:55,39.64
+D1069,S000621,26.15754,91.730926,2026-10-31 15:13:17,0.09,kmh,duplicate ping,2026-10-31 15:13:17,0.09
+D0564,S000003,26.159308,91.730676,1792404239,0.05,m/s,duplicate ping,2026-10-19 15:33:59,0.18
+D1390,S001461,26.145957,91.733795,2026-10-17 20:24:29,0.3,kmh,duplicate ping,2026-10-17 20:24:29,0.3
+D1449,S001510,26.159638,91.730096,1792318807,0.25,m/s,duplicate ping,2026-10-18 15:50:07,0.9
+D0758,S003196,26.126417,91.750267,15/10/2026 18:53:25,0.3,mph,duplicate ping,2026-10-15 18:53:25,0.48
+D1114,S002161,26.154605,91.728401,2026-10-29 16:31:45,12.83,kmh,duplicate ping,2026-10-29 16:31:45,12.83
+D0361,S001573,26.135794,91.730785,2026-10-11 06:15:22,0.31,kmh,duplicate ping,2026-10-11 06:15:22,0.31
+D1676,S003511,26.139735,91.729915,01/11/2026 22:44:23,0.31,mph,duplicate ping,2026-11-01 22:44:23,0.5
+D0298,S001717,26.158468,91.709045,2026-10-11 14:19:14,46.89,kmh,duplicate ping,2026-10-11 14:19:14,46.89
+D1124,S000157,26.128927,91.752506,05/10/2026 12:20:19,0.83,mph,duplicate ping,2026-10-05 12:20:19,1.34
+D0352,S003806,26.169135,91.76298,2026-10-25 20:18:35,5.39,kmh,duplicate ping,2026-10-25 20:18:35,5.39
+D1527,S002441,26.184121,91.758163,1791275101,10.68,m/s,duplicate ping,2026-10-06 13:55:01,38.45
+D1146,S002709,26.143092,91.729057,1793339615,4.79,m/s,duplicate ping,2026-10-30 11:23:35,17.24
+D0438,S001755,26.157655,91.730776,1792213207,0.35,m/s,duplicate ping,2026-10-17 10:30:07,1.26
+D0739,S001788,26.135548,91.730841,2026-10-28 17:15:33,0.97,kmh,duplicate ping,2026-10-28 17:15:33,0.97
+D1483,S002569,26.131101,91.753169,2026-10-10 09:35:41,17.98,kmh,duplicate ping,2026-10-10 09:35:41,17.98
+D0504,S002308,26.149793,91.742486,1791712945,0.26,m/s,duplicate ping,2026-10-11 15:32:25,0.94
+D0616,S002366,26.144761,91.738024,2026-10-30 17:44:52,3.86,kmh,duplicate ping,2026-10-30 17:44:52,3.86
+D1519,S003031,26.159108,91.729723,2026-10-12 15:36:22,1.21,kmh,duplicate ping,2026-10-12 15:36:22,1.21
+D0929,S002841,26.138381,91.729937,28/10/2026 17:25:49,0.47,mph,duplicate ping,2026-10-28 17:25:49,0.76
+D0365,S001087,26.15064,91.747292,18/10/2026 13:19:34,0.75,mph,duplicate ping,2026-10-18 13:19:34,1.21
+D1244,S002090,26.125983,91.750178,17/10/2026 16:56:30,0.46,mph,duplicate ping,2026-10-17 16:56:30,0.74
+D0716,S002737,26.155762,91.709758,10/10/2026 14:30:16,3.07,mph,duplicate ping,2026-10-10 14:30:16,4.94
+D0206,S002899,26.15058,91.747045,22/10/2026 17:59:15,0.16,mph,duplicate ping,2026-10-22 17:59:15,0.26
+D1623,S000169,26.13782,91.752844,1792647290,6.77,m/s,duplicate ping,2026-10-22 11:04:50,24.37
+D0078,S003807,26.181132,91.731368,1793340181,3.09,m/s,duplicate ping,2026-10-30 11:33:01,11.12
+D0213,S001032,26.126886,91.720545,1792563183,2.98,m/s,duplicate ping,2026-10-21 11:43:03,10.73
+D0847,S001650,26.149675,91.74266,2026-10-07 19:28:56,0.3,kmh,duplicate ping,2026-10-07 19:28:56,0.3
+D0936,S000287,26.139749,91.73,1792139210,0.41,m/s,duplicate ping,2026-10-16 13:56:50,1.48
+D0714,S000897,26.145762,91.733622,1791258299,0.02,m/s,duplicate ping,2026-10-06 09:14:59,0.07
+D0738,S002477,26.138381,91.729963,1791865113,0.08,m/s,duplicate ping,2026-10-13 09:48:33,0.29
+D1518,S000519,26.143532,91.737701,1793451491,0.16,m/s,duplicate ping,2026-10-31 18:28:11,0.58
+D0109,S000064,26.139555,91.730315,2026-10-07 12:09:15,0.83,kmh,duplicate ping,2026-10-07 12:09:15,0.83
+D0462,S002914,26.136094,91.720328,1792418495,4.7,m/s,duplicate ping,2026-10-19 19:31:35,16.92
+D1214,S002066,26.129404,91.748811,10/10/2026 16:34:45,20.81,mph,duplicate ping,2026-10-10 16:34:45,33.49
+D0580,S002061,26.146172,91.705495,2026-10-08 12:32:12,36.99,kmh,duplicate ping,2026-10-08 12:32:12,36.99
+D0829,S000866,26.15246,91.727284,2026-10-16 18:46:16,35.21,kmh,duplicate ping,2026-10-16 18:46:16,35.21
+D0290,S001665,26.138484,91.730024,19/10/2026 20:14:28,0.49,mph,duplicate ping,2026-10-19 20:14:28,0.79
+D1474,S000318,26.125916,91.750452,2026-11-01 12:59:48,0.69,kmh,duplicate ping,2026-11-01 12:59:48,0.69
+D1375,S000981,26.145369,91.733709,2026-10-25 09:10:42,0.46,kmh,duplicate ping,2026-10-25 09:10:42,0.46
+D1094,S002118,26.144404,91.735604,08/10/2026 17:29:29,0.23,mph,duplicate ping,2026-10-08 17:29:29,0.37
+D0970,S000430,26.134587,91.749018,2026-10-16 01:30:06,0.13,kmh,duplicate ping,2026-10-16 01:30:06,0.13
+D0998,S003541,26.139304,91.757754,25/10/2026 15:59:03,5.91,mph,duplicate ping,2026-10-25 15:59:03,9.51
+D0234,S000392,26.14353,91.738027,1793341513,0.09,m/s,duplicate ping,2026-10-30 11:55:13,0.32
+D0661,S000214,26.159266,91.730402,2026-10-05 12:54:43,0.15,kmh,duplicate ping,2026-10-05 12:54:43,0.15
+D1689,S000437,26.143179,91.737664,1791169007,0.01,m/s,duplicate ping,2026-10-05 08:26:47,0.04
+D1329,S003278,26.125954,91.746156,1792425276,1.12,m/s,duplicate ping,2026-10-19 21:24:36,4.03
+D1545,S003543,26.158906,91.729826,1792493725,0.24,m/s,duplicate ping,2026-10-20 16:25:25,0.86
+D1776,S001019,26.134828,91.716424,1793424304,3.9,m/s,duplicate ping,2026-10-31 10:55:04,14.04
+D0573,S001176,26.151478,91.742987,1791651483,0.16,m/s,duplicate ping,2026-10-10 22:28:03,0.58
+D1648,S001074,26.14458,91.736027,2026-10-12 12:55:35,0.6,kmh,duplicate ping,2026-10-12 12:55:35,0.6
+D0444,S003039,26.12918,91.752545,1791809243,0.14,m/s,duplicate ping,2026-10-12 18:17:23,0.5
+D0586,S000222,26.13501,91.714393,2026-10-19 18:56:42,21.4,kmh,duplicate ping,2026-10-19 18:56:42,21.4
+D1265,S001578,26.144569,91.75467,24/10/2026 19:00:47,8.51,mph,duplicate ping,2026-10-24 19:00:47,13.7
+D1069,S000621,26.157687,91.730894,2026-10-31 15:10:13,0.69,kmh,duplicate ping,2026-10-31 15:10:13,0.69
+D0506,S003596,26.149524,91.742737,08/10/2026 12:29:53,0.46,mph,duplicate ping,2026-10-08 12:29:53,0.74
+D0548,S003295,26.145784,91.733713,31/10/2026 16:59:03,0.11,mph,duplicate ping,2026-10-31 16:59:03,0.18
+D0482,S001494,26.139097,91.725398,30/10/2026 18:27:39,3.32,mph,duplicate ping,2026-10-30 18:27:39,5.34
+D0927,S003775,26.154271,91.737985,1793355481,1.4,m/s,duplicate ping,2026-10-30 15:48:01,5.04
+D0025,S000095,26.145635,91.73913,2026-10-05 09:51:40,42.89,kmh,duplicate ping,2026-10-05 09:51:40,42.89
+D0015,S003574,26.159414,91.729746,1792677796,0.13,m/s,duplicate ping,2026-10-22 19:33:16,0.47
+D0641,S003406,26.138235,91.759391,22/10/2026 18:22:10,3.13,mph,duplicate ping,2026-10-22 18:22:10,5.04
+D0720,S000888,26.157725,91.730809,1792835244,0.14,m/s,duplicate ping,2026-10-24 15:17:24,0.5
+D0633,S003745,26.149414,91.742374,1791372417,0.02,m/s,duplicate ping,2026-10-07 16:56:57,0.07
+D1040,S001560,26.149658,91.74541,29/10/2026 16:24:04,20.2,mph,duplicate ping,2026-10-29 16:24:04,32.51
+D0985,S003818,26.12918,91.75254,2026-10-31 18:59:39,0.18,kmh,duplicate ping,2026-10-31 18:59:39,0.18
+D1187,S002846,26.139807,91.730346,26/10/2026 13:52:19,0.3,mph,duplicate ping,2026-10-26 13:52:19,0.48
+D1041,S001536,26.145686,91.733608,1791551135,0.02,m/s,duplicate ping,2026-10-09 18:35:35,0.07
+D1358,S000241,26.128951,91.752423,21/10/2026 14:45:12,0.39,mph,duplicate ping,2026-10-21 14:45:12,0.63
+D0567,S001952,26.145485,91.733458,1793348567,0.03,m/s,duplicate ping,2026-10-30 13:52:47,0.11
+D0577,S001381,26.160468,91.780067,2026-10-14 18:29:46,34.08,kmh,duplicate ping,2026-10-14 18:29:46,34.08
+D1572,S001401,26.150642,91.734964,1791780471,0.01,m/s,duplicate ping,2026-10-12 10:17:51,0.04
+D1321,S000238,26.139869,91.730138,2026-10-21 14:30:03,1.33,kmh,duplicate ping,2026-10-21 14:30:03,1.33
+D0711,S000929,26.143232,91.737906,1791902322,0.09,m/s,duplicate ping,2026-10-13 20:08:42,0.32
+D1141,S001173,26.128981,91.752159,2026-10-19 20:22:47,0.41,kmh,duplicate ping,2026-10-19 20:22:47,0.41
+D1151,S000374,26.140177,91.730252,18/10/2026 15:25:27,0.34,mph,duplicate ping,2026-10-18 15:25:27,0.55
+D0384,S000510,26.138042,91.720379,1792675832,1.43,m/s,duplicate ping,2026-10-22 19:00:32,5.15
+D0018,S003730,26.137055,91.724025,1791183917,1.01,m/s,duplicate ping,2026-10-05 12:35:17,3.64
+D0263,S002883,26.123336,91.755205,16/10/2026 17:17:23,13.29,mph,duplicate ping,2026-10-16 17:17:23,21.39
+D0441,S002749,26.127403,91.751831,1791168238,3.9,m/s,duplicate ping,2026-10-05 08:13:58,14.04
+D0345,S002802,26.156242,91.748139,1792227213,0.72,m/s,duplicate ping,2026-10-17 14:23:33,2.59
+D0012,S002332,26.140913,91.735203,1791783651,1.06,m/s,duplicate ping,2026-10-12 11:10:51,3.82
+D1251,S000770,26.157662,91.730405,1792163132,0.12,m/s,duplicate ping,2026-10-16 20:35:32,0.43
+D1643,S000468,26.139894,91.724229,05/10/2026 15:45:40,3.25,mph,duplicate ping,2026-10-05 15:45:40,5.23
+D1214,S003212,26.14325,91.73765,26/10/2026 16:52:21,0.22,mph,duplicate ping,2026-10-26 16:52:21,0.35
+D0527,S003627,26.126446,91.688967,17/10/2026 19:16:56,14.71,mph,duplicate ping,2026-10-17 19:16:56,23.67
+D1277,S003858,26.14341,91.737708,20/10/2026 20:35:27,0.14,mph,duplicate ping,2026-10-20 20:35:27,0.23
+D0867,S001632,26.136098,91.735457,1791732884,0.76,m/s,duplicate ping,2026-10-11 21:04:44,2.74
+D1359,S002351,26.153804,91.739039,1793018985,7.57,m/s,duplicate ping,2026-10-26 18:19:45,27.25
+D0587,S003049,26.160813,91.749832,28/10/2026 23:24:34,2.52,mph,duplicate ping,2026-10-28 23:24:34,4.06
+D0573,S003495,26.134635,91.749174,1793361680,0.18,m/s,duplicate ping,2026-10-30 17:31:20,0.65
+D0883,S003601,26.173392,91.735786,2026-10-28 12:49:10,31.87,kmh,duplicate ping,2026-10-28 12:49:10,31.87
+D0169,S002994,26.148568,91.754698,2026-10-21 16:49:13,14.27,kmh,duplicate ping,2026-10-21 16:49:13,14.27
+D1582,S000301,26.134113,91.749329,2026-10-25 10:45:29,0.4,kmh,duplicate ping,2026-10-25 10:45:29,0.4
+D1508,S002558,26.128857,91.764301,01/11/2026 12:28:56,2.39,mph,duplicate ping,2026-11-01 12:28:56,3.85
+D1548,S002392,26.135522,91.730822,1792679143,0.11,m/s,duplicate ping,2026-10-22 19:55:43,0.4
+D1528,S003274,26.128749,91.752398,2026-10-09 19:46:53,0.1,kmh,duplicate ping,2026-10-09 19:46:53,0.1
+D0394,S002573,26.138594,91.73018,2026-10-17 22:13:27,0.44,kmh,duplicate ping,2026-10-17 22:13:27,0.44
+D1058,S002667,26.153168,91.724925,31/10/2026 12:26:56,3.07,mph,duplicate ping,2026-10-31 12:26:56,4.94
+D1480,S002315,26.138223,91.730301,2026-11-01 19:12:34,0.24,kmh,duplicate ping,2026-11-01 19:12:34,0.24
+D1141,S002817,26.135374,91.753238,2026-10-22 15:25:09,8.61,kmh,duplicate ping,2026-10-22 15:25:09,8.61
+D1751,S002505,26.137402,91.724313,07/10/2026 07:27:16,0.29,mph,duplicate ping,2026-10-07 07:27:16,0.47
+D0537,S000996,26.149385,91.742527,1791269070,0.08,m/s,duplicate ping,2026-10-06 12:14:30,0.29
+D0504,S001239,26.139565,91.7305,1791529640,0.17,m/s,duplicate ping,2026-10-09 12:37:20,0.61
+D0324,S001123,26.129805,91.756234,1793341018,1.17,m/s,duplicate ping,2026-10-30 11:46:58,4.21
+D0257,S002964,26.150598,91.734623,31/10/2026 17:58:47,0.11,mph,duplicate ping,2026-10-31 17:58:47,0.18
+D0545,S001700,26.144305,91.735901,08/10/2026 08:29:47,0.27,mph,duplicate ping,2026-10-08 08:29:47,0.43
+D1530,S000298,26.127718,91.73781,1792402148,1.29,m/s,duplicate ping,2026-10-19 14:59:08,4.64
+D0465,S003728,26.135278,91.730772,1792231252,0.19,m/s,duplicate ping,2026-10-17 15:30:52,0.68
+D0383,S003491,26.145988,91.733775,07/10/2026 17:16:40,0.16,mph,duplicate ping,2026-10-07 17:16:40,0.26
+D0013,S003647,26.149904,91.742705,2026-10-06 10:02:35,0.57,kmh,duplicate ping,2026-10-06 10:02:35,0.57
+D1620,S001585,26.11807,91.741034,1791960637,7.53,m/s,duplicate ping,2026-10-14 12:20:37,27.11
+D1659,S001674,26.142658,91.756253,1791570481,1.49,m/s,duplicate ping,2026-10-09 23:58:01,5.36
+D1221,S002703,26.151335,91.743144,1793103003,0.08,m/s,duplicate ping,2026-10-27 17:40:03,0.29
+D0256,S003857,26.145973,91.74405,2026-10-06 09:34:51,0.13,kmh,duplicate ping,2026-10-06 09:34:51,0.13
+D0690,S000459,26.137569,91.724168,1791286860,0.02,m/s,duplicate ping,2026-10-06 17:11:00,0.07
+D0595,S003161,26.113613,91.721494,2026-10-07 09:20:45,28.46,kmh,duplicate ping,2026-10-07 09:20:45,28.46
+D0013,S003647,26.149717,91.742492,2026-10-06 10:04:56,0.12,kmh,duplicate ping,2026-10-06 10:04:56,0.12
+D1212,S003280,26.149479,91.725103,1792581894,3.65,m/s,duplicate ping,2026-10-21 16:54:54,13.14
+D0922,S000272,26.15098,91.740094,2026-10-22 17:49:17,10.55,kmh,duplicate ping,2026-10-22 17:49:17,10.55
+D0543,S001713,26.150102,91.734701,1791878854,0.1,m/s,duplicate ping,2026-10-13 13:37:34,0.36
+D0965,S001551,26.154361,91.729022,18/10/2026 19:12:38,0.49,mph,duplicate ping,2026-10-18 19:12:38,0.79
+D0190,S002641,26.156043,91.730655,2026-10-05 20:13:48,4.32,kmh,duplicate ping,2026-10-05 20:13:48,4.32
+D0082,S002000,26.150287,91.735086,2026-10-21 21:32:43,0.37,kmh,duplicate ping,2026-10-21 21:32:43,0.37
+D0040,S001351,26.138166,91.730151,2026-10-14 11:39:15,0.26,kmh,duplicate ping,2026-10-14 11:39:15,0.26
+D1066,S003614,26.14542,91.743111,2026-10-21 16:54:07,5.69,kmh,duplicate ping,2026-10-21 16:54:07,5.69
+D0137,S000905,26.159415,91.730692,14/10/2026 17:05:43,0.14,mph,duplicate ping,2026-10-14 17:05:43,0.23
+D1353,S000559,26.146088,91.73358,1792388133,0.06,m/s,duplicate ping,2026-10-19 11:05:33,0.22
+D1359,S000851,26.154445,91.730987,1792734715,6.71,m/s,duplicate ping,2026-10-23 11:21:55,24.16
+D0482,S003674,26.145854,91.733717,21/10/2026 17:20:36,0.41,mph,duplicate ping,2026-10-21 17:20:36,0.66
+D0612,S002049,26.137836,91.724332,1791378334,0.06,m/s,duplicate ping,2026-10-07 18:35:34,0.22
+D1402,S001067,26.154278,91.728954,2026-10-26 14:42:05,0.63,kmh,duplicate ping,2026-10-26 14:42:05,0.63
+D1535,S001026,26.129062,91.752161,27/10/2026 09:12:20,0.54,mph,duplicate ping,2026-10-27 09:12:20,0.87
+D0103,S003793,26.180338,91.735551,2026-10-13 13:33:35,39.87,kmh,duplicate ping,2026-10-13 13:33:35,39.87
+D1069,S001775,26.162367,91.737768,2026-10-07 18:33:13,32.16,kmh,duplicate ping,2026-10-07 18:33:13,32.16
+D1655,S003147,26.129329,91.751943,29/10/2026 07:47:14,0.71,mph,duplicate ping,2026-10-29 07:47:14,1.14
+D1247,S000247,26.167353,91.763088,25/10/2026 17:45:23,16.63,mph,duplicate ping,2026-10-25 17:45:23,26.76
+D1506,S000268,26.138677,91.729943,1792056650,0.06,m/s,duplicate ping,2026-10-15 15:00:50,0.22
+D0697,S002544,26.138574,91.732367,2026-10-24 07:50:21,2.98,kmh,duplicate ping,2026-10-24 07:50:21,2.98
+D0080,S000416,26.143339,91.737925,15/10/2026 10:49:29,0.13,mph,duplicate ping,2026-10-15 10:49:29,0.21
+D0833,S000074,26.139832,91.730159,22/10/2026 21:23:07,0.12,mph,duplicate ping,2026-10-22 21:23:07,0.19
+D1069,S002243,26.162232,91.731609,2026-10-21 17:17:39,5.75,kmh,duplicate ping,2026-10-21 17:17:39,5.75
+D0180,S000382,26.150539,91.735165,1792506666,0.15,m/s,duplicate ping,2026-10-20 20:01:06,0.54
+D0916,S002867,26.134277,91.749004,2026-10-28 17:57:21,0.2,kmh,duplicate ping,2026-10-28 17:57:21,0.2
+D0082,S002000,26.16226,91.748078,2026-10-21 21:12:26,7.28,kmh,duplicate ping,2026-10-21 21:12:26,7.28
+D1200,S001861,26.135474,91.730992,1791456549,0.19,m/s,duplicate ping,2026-10-08 16:19:09,0.68
+D1104,S002009,26.138157,91.729914,1792563504,0.15,m/s,duplicate ping,2026-10-21 11:48:24,0.54
+D0909,S000470,26.158975,91.74366,1792045516,5.03,m/s,duplicate ping,2026-10-15 11:55:16,18.11
+D1324,S001438,26.138027,91.72914,2026-10-07 06:16:08,5.93,kmh,duplicate ping,2026-10-07 06:16:08,5.93
+D0486,S001715,26.133173,91.761917,1793054172,1.17,m/s,duplicate ping,2026-10-27 04:06:12,4.21
+D1242,S000571,26.128813,91.752716,1792642761,0.14,m/s,duplicate ping,2026-10-22 09:49:21,0.5
+D1406,S000258,26.143818,91.744491,10/10/2026 19:44:11,8.69,mph,duplicate ping,2026-10-10 19:44:11,13.99
+D0249,S000709,26.161526,91.72616,1791798317,1.83,m/s,duplicate ping,2026-10-12 15:15:17,6.59
+D0438,S001755,26.157667,91.730762,1792212889,0.34,m/s,duplicate ping,2026-10-17 10:24:49,1.22
+D1392,S000299,26.130339,91.741181,1793431008,1.35,m/s,duplicate ping,2026-10-31 12:46:48,4.86
+D0209,S003305,26.135566,91.732198,01/11/2026 20:08:21,9.44,mph,duplicate ping,2026-11-01 20:08:21,15.19
+D1201,S002046,26.1259,91.750415,2026-10-23 21:06:25,0.16,kmh,duplicate ping,2026-10-23 21:06:25,0.16
+D1324,S002777,26.139485,91.729788,2026-11-01 20:10:23,0.92,kmh,duplicate ping,2026-11-01 20:10:23,0.92
+D1354,S001318,26.145432,91.75598,2026-10-18 16:47:18,32.78,kmh,duplicate ping,2026-10-18 16:47:18,32.78
+D1548,S000733,26.143599,91.737477,1791650371,0.23,m/s,duplicate ping,2026-10-10 22:09:31,0.83
+D0549,S000354,26.1457,91.733492,1792671404,0.38,m/s,duplicate ping,2026-10-22 17:46:44,1.37
+D0119,S003452,26.133651,91.751399,14/10/2026 08:33:24,2.32,mph,duplicate ping,2026-10-14 08:33:24,3.73
+D1201,S000059,26.139629,91.730022,2026-10-08 09:14:53,0.99,kmh,duplicate ping,2026-10-08 09:14:53,0.99
+D1426,S000311,26.154563,91.723737,2026-10-20 15:04:50,5.73,kmh,duplicate ping,2026-10-20 15:04:50,5.73
+D0798,S002349,26.15079,91.746875,1791874834,0.11,m/s,duplicate ping,2026-10-13 12:30:34,0.4
+D0450,S003542,26.14206,91.700068,1792861837,1.34,m/s,duplicate ping,2026-10-24 22:40:37,4.82
+D1379,S003286,26.138746,91.730278,11/10/2026 19:23:47,0.26,mph,duplicate ping,2026-10-11 19:23:47,0.42
+D1589,S003567,26.1384,91.729921,25/10/2026 19:21:03,0.12,mph,duplicate ping,2026-10-25 19:21:03,0.19
+D1531,S001867,26.132704,91.755936,2026-10-10 19:22:13,20.73,kmh,duplicate ping,2026-10-10 19:22:13,20.73
+D1530,S001898,26.143426,91.737653,1793438732,0.17,m/s,duplicate ping,2026-10-31 14:55:32,0.61
+D1414,S000581,26.144209,91.736657,2026-10-30 17:34:26,4.95,kmh,duplicate ping,2026-10-30 17:34:26,4.95
+D1053,S002792,26.16018,91.728044,1791637165,1.57,m/s,duplicate ping,2026-10-10 18:29:25,5.65
+D1726,S002239,26.139224,91.730488,2026-10-12 17:18:57,29.44,kmh,duplicate ping,2026-10-12 17:18:57,29.44
+D1169,S000990,26.141755,91.743774,16/10/2026 11:52:43,7.26,mph,duplicate ping,2026-10-16 11:52:43,11.68
+D0440,S003066,26.132936,91.722122,05/10/2026 09:48:04,9.36,mph,duplicate ping,2026-10-05 09:48:04,15.06
+D1458,S000232,26.138656,91.763652,1793239339,1.12,m/s,duplicate ping,2026-10-29 07:32:19,4.03
+D0610,S002416,26.143808,91.737572,2026-10-12 17:38:31,0.93,kmh,duplicate ping,2026-10-12 17:38:31,0.93
+D0557,S001218,26.153288,91.725747,11/10/2026 15:01:52,12.1,mph,duplicate ping,2026-10-11 15:01:52,19.47
+D1748,S002640,26.141103,91.741045,19/10/2026 22:43:42,2.25,mph,duplicate ping,2026-10-19 22:43:42,3.62
+D1580,S003688,26.138565,91.730125,16/10/2026 18:56:01,0.19,mph,duplicate ping,2026-10-16 18:56:01,0.31
+D0715,S000893,26.14588,91.733431,2026-10-18 12:36:32,0.84,kmh,duplicate ping,2026-10-18 12:36:32,0.84
+D0169,S002209,26.159401,91.729977,2026-10-27 19:25:21,0.02,kmh,duplicate ping,2026-10-27 19:25:21,0.02
+D0037,S002815,26.144218,91.735318,2026-10-19 16:08:49,1.01,kmh,duplicate ping,2026-10-19 16:08:49,1.01
+D0154,S002658,26.139533,91.730313,2026-10-25 07:54:25,1.18,kmh,duplicate ping,2026-10-25 07:54:25,1.18
+D1718,S002665,26.129079,91.75211,16/10/2026 20:38:55,0.09,mph,duplicate ping,2026-10-16 20:38:55,0.14
+D1031,S001832,26.145676,91.746702,23/10/2026 13:50:11,2.31,mph,duplicate ping,2026-10-23 13:50:11,3.72
+D1580,S003688,26.135162,91.724254,16/10/2026 18:48:16,4.16,mph,duplicate ping,2026-10-16 18:48:16,6.69
+D1563,S002834,26.127562,91.75197,1793086157,3.59,m/s,duplicate ping,2026-10-27 12:59:17,12.92
+D1302,S002910,26.138739,91.725657,1791796780,1.26,m/s,duplicate ping,2026-10-12 14:49:40,4.54
+D0568,S002753,26.121098,91.751885,2026-10-31 19:50:38,5.87,kmh,duplicate ping,2026-10-31 19:50:38,5.87
+D1058,S002667,26.138625,91.729993,31/10/2026 12:52:13,0.12,mph,duplicate ping,2026-10-31 12:52:13,0.19
+D0175,S002133,26.118225,91.727022,2026-10-25 07:59:42,23.77,kmh,duplicate ping,2026-10-25 07:59:42,23.77
+D0103,S001472,26.150725,91.746658,2026-10-23 13:55:36,0.36,kmh,duplicate ping,2026-10-23 13:55:36,0.36
+D0904,S002285,26.134592,91.74916,2026-10-05 19:44:54,1.96,kmh,duplicate ping,2026-10-05 19:44:54,1.96
+D1715,S001737,26.154334,91.728845,19/10/2026 17:25:03,0.29,mph,duplicate ping,2026-10-19 17:25:03,0.47
+D0105,S001333,26.148699,91.716161,1792319053,11.57,m/s,duplicate ping,2026-10-18 15:54:13,41.65
+D0965,S001551,26.154309,91.729067,18/10/2026 19:26:47,0.26,mph,duplicate ping,2026-10-18 19:26:47,0.42
+D0094,S003253,26.145916,91.744168,2026-10-10 12:18:40,0.31,kmh,duplicate ping,2026-10-10 12:18:40,0.31
+D1755,S000361,26.12839,91.756071,1791175455,7.22,m/s,duplicate ping,2026-10-05 10:14:15,25.99
+D0746,S001430,26.160344,91.743226,18/10/2026 11:21:33,10.69,mph,duplicate ping,2026-10-18 11:21:33,17.2
+D0834,S000746,26.145962,91.720294,1792155864,7.08,m/s,duplicate ping,2026-10-16 18:34:24,25.49
+D1437,S002707,26.134549,91.749343,1792650572,0.1,m/s,duplicate ping,2026-10-22 11:59:32,0.36
+D1352,S002679,26.150173,91.734706,10/10/2026 17:36:41,0.08,mph,duplicate ping,2026-10-10 17:36:41,0.13
+D1305,S002458,26.145801,91.733397,1791893589,0.02,m/s,duplicate ping,2026-10-13 17:43:09,0.07
+D0089,S002552,26.135437,91.731032,09/10/2026 11:21:27,0.24,mph,duplicate ping,2026-10-09 11:21:27,0.39
+D1535,S003285,26.138417,91.730128,15/10/2026 11:00:56,0.47,mph,duplicate ping,2026-10-15 11:00:56,0.76
+D1274,S000591,26.139694,91.729986,24/10/2026 08:33:07,0.78,mph,duplicate ping,2026-10-24 08:33:07,1.26
+D0949,S002806,26.132535,91.737058,2026-10-26 12:35:50,38.68,kmh,duplicate ping,2026-10-26 12:35:50,38.68
+D0043,S003117,26.151439,91.742981,2026-10-13 11:39:40,0.19,kmh,duplicate ping,2026-10-13 11:39:40,0.19
+D1748,S002640,26.143041,91.738705,19/10/2026 22:48:23,2.24,mph,duplicate ping,2026-10-19 22:48:23,3.6
+D1736,S002426,26.151782,91.735777,31/10/2026 13:57:34,13.54,mph,duplicate ping,2026-10-31 13:57:34,21.79
+D0523,S003813,26.121384,91.724732,2026-10-11 11:00:41,38.61,kmh,duplicate ping,2026-10-11 11:00:41,38.61
+D0984,S002344,26.157358,91.705461,1791784177,4.23,m/s,duplicate ping,2026-10-12 11:19:37,15.23
+D1365,S000643,26.128649,91.75068,1793251439,1.3,m/s,duplicate ping,2026-10-29 10:53:59,4.68
+D0369,S000547,26.129121,91.752576,1791192154,0.08,m/s,duplicate ping,2026-10-05 14:52:34,0.29
+D0401,S002744,26.159447,91.729675,31/10/2026 19:16:49,0.4,mph,duplicate ping,2026-10-31 19:16:49,0.64
+D1753,S001967,26.150296,91.747198,2026-10-08 17:25:01,1.07,kmh,duplicate ping,2026-10-08 17:25:01,1.07
+D0895,S001368,26.139697,91.729884,2026-10-25 12:42:54,0.91,kmh,duplicate ping,2026-10-25 12:42:54,0.91
+D1459,S001283,26.154275,91.749512,2026-10-24 10:06:25,19.01,kmh,duplicate ping,2026-10-24 10:06:25,19.01
+D1537,S000686,26.149846,91.744747,2026-10-22 09:38:14,15.4,kmh,duplicate ping,2026-10-22 09:38:14,15.4
+D0471,S002938,26.161854,91.754209,1792289912,0.87,m/s,duplicate ping,2026-10-18 07:48:32,3.13
+D1054,S003481,26.135328,91.730777,2026-10-19 09:50:46,0.77,kmh,duplicate ping,2026-10-19 09:50:46,0.77
+D1676,S002681,26.14849,91.757788,22/10/2026 14:26:40,11.55,mph,duplicate ping,2026-10-22 14:26:40,18.59
+D0332,S001956,26.146462,91.728362,17/10/2026 08:04:25,8.91,mph,duplicate ping,2026-10-17 08:04:25,14.34
+D1195,S003463,26.150625,91.746981,2026-10-26 08:52:27,0.23,kmh,duplicate ping,2026-10-26 08:52:27,0.23
+D1408,S000055,26.115661,91.721187,2026-10-17 10:57:03,14.62,kmh,duplicate ping,2026-10-17 10:57:03,14.62
+D0064,S002565,26.138191,91.730017,2026-10-13 17:40:07,0.64,kmh,duplicate ping,2026-10-13 17:40:07,0.64
+D1188,S001757,26.145643,91.73376,1791164195,0.02,m/s,duplicate ping,2026-10-05 07:06:35,0.07
+D0289,S002053,26.148404,91.74911,2026-10-06 10:24:50,6.39,kmh,duplicate ping,2026-10-06 10:24:50,6.39
+D0321,S000960,26.14342,91.737489,1791966248,0.0,m/s,duplicate ping,2026-10-14 13:54:08,0.0
+D1530,S000298,26.129063,91.752399,1792403345,0.09,m/s,duplicate ping,2026-10-19 15:19:05,0.32
+D1012,S000022,26.135412,91.730908,2026-10-17 13:43:31,0.58,kmh,duplicate ping,2026-10-17 13:43:31,0.58
+D0982,S000444,26.13817,91.730203,2026-10-07 12:43:10,0.95,kmh,duplicate ping,2026-10-07 12:43:10,0.95
+D0407,S002624,26.150431,91.735313,14/10/2026 15:27:31,0.34,mph,duplicate ping,2026-10-14 15:27:31,0.55
+D1696,S001185,26.144532,91.735816,2026-11-01 15:06:03,0.51,kmh,duplicate ping,2026-11-01 15:06:03,0.51
+D0892,S003201,26.145945,91.743874,2026-10-16 18:25:44,0.59,kmh,duplicate ping,2026-10-16 18:25:44,0.59
+D0356,S000256,26.137765,91.724341,27/10/2026 22:02:15,0.16,mph,duplicate ping,2026-10-27 22:02:15,0.26
+D0415,S002711,26.176143,91.733121,2026-10-27 15:14:41,35.28,kmh,duplicate ping,2026-10-27 15:14:41,35.28
+D0202,S002463,26.156724,91.732127,2026-10-14 20:01:05,27.91,kmh,duplicate ping,2026-10-14 20:01:05,27.91
+D0674,S000576,26.143247,91.737645,15/10/2026 17:32:12,0.25,mph,duplicate ping,2026-10-15 17:32:12,0.4
+D1346,S001615,26.139551,91.73037,18/10/2026 21:48:24,0.28,mph,duplicate ping,2026-10-18 21:48:24,0.45
+D1483,S001606,26.137312,91.723843,2026-11-01 20:59:19,0.82,kmh,duplicate ping,2026-11-01 20:59:19,0.82
+D1135,S003407,26.138294,91.73012,2026-10-16 23:30:05,0.54,kmh,duplicate ping,2026-10-16 23:30:05,0.54
+D0529,S001754,26.150452,91.746976,2026-10-15 14:23:00,0.31,kmh,duplicate ping,2026-10-15 14:23:00,0.31
+D0161,S001359,26.155555,91.786049,07/10/2026 20:31:18,4.7,mph,duplicate ping,2026-10-07 20:31:18,7.56
+D0060,S001723,26.157994,91.73045,1793102613,0.01,m/s,duplicate ping,2026-10-27 17:33:33,0.04
+D0118,S001397,26.143476,91.737908,2026-10-31 19:59:31,0.37,kmh,duplicate ping,2026-10-31 19:59:31,0.37
+D0730,S000812,26.151673,91.745084,2026-10-19 17:44:19,19.81,kmh,duplicate ping,2026-10-19 17:44:19,19.81
+D0031,S000539,26.160866,91.731778,2026-10-21 20:16:24,6.44,kmh,duplicate ping,2026-10-21 20:16:24,6.44
+D0048,S003369,26.136176,91.758421,1791794550,1.24,m/s,duplicate ping,2026-10-12 14:12:30,4.46
+D0368,S000989,26.134423,91.749196,12/10/2026 13:17:54,0.57,mph,duplicate ping,2026-10-12 13:17:54,0.92
+D1141,S001173,26.129137,91.752397,2026-10-19 20:27:55,0.38,kmh,duplicate ping,2026-10-19 20:27:55,0.38
+D0256,S003857,26.152945,91.744828,2026-10-06 08:43:59,3.77,kmh,duplicate ping,2026-10-06 08:43:59,3.77
+D0466,S001030,26.136546,91.708852,2026-10-10 11:56:38,11.2,kmh,duplicate ping,2026-10-10 11:56:38,11.2
+D0757,S000404,26.159047,91.733673,2026-10-23 14:46:49,4.05,kmh,duplicate ping,2026-10-23 14:46:49,4.05
+D0092,S001184,26.144441,91.735676,05/10/2026 10:37:57,0.2,mph,duplicate ping,2026-10-05 10:37:57,0.32
+D1305,S003020,26.159395,91.730389,1792744947,0.18,m/s,duplicate ping,2026-10-23 14:12:27,0.65
+D0082,S000031,26.125731,91.750285,2026-10-14 18:40:03,0.23,kmh,duplicate ping,2026-10-14 18:40:03,0.23
+D1130,S003782,26.138157,91.730124,07/10/2026 08:47:08,0.11,mph,duplicate ping,2026-10-07 08:47:08,0.18
+D1662,S003266,26.127607,91.722258,1792383194,1.19,m/s,duplicate ping,2026-10-19 09:43:14,4.28
+D0909,S002051,26.169146,91.745623,1791530110,4.68,m/s,duplicate ping,2026-10-09 12:45:10,16.85
+D1334,S001950,26.138358,91.797705,28/10/2026 18:30:38,2.62,mph,duplicate ping,2026-10-28 18:30:38,4.22
+D1014,S002271,26.144709,91.707132,1791779489,7.27,m/s,duplicate ping,2026-10-12 10:01:29,26.17
+D1715,S002603,26.152173,91.744239,27/10/2026 21:17:18,3.22,mph,duplicate ping,2026-10-27 21:17:18,5.18
+D1479,S002993,26.138287,91.730379,1793518944,1.09,m/s,duplicate ping,2026-11-01 13:12:24,3.92
+D0491,S002115,26.150188,91.735058,19/10/2026 07:38:10,0.32,mph,duplicate ping,2026-10-19 07:38:10,0.51
+D0027,S003077,26.139709,91.730115,1791947226,0.01,m/s,duplicate ping,2026-10-14 08:37:06,0.04
+D0303,S003001,26.150101,91.734958,1791724710,0.14,m/s,duplicate ping,2026-10-11 18:48:30,0.5
+D1501,S003043,26.143529,91.737774,2026-10-06 15:37:59,1.43,kmh,duplicate ping,2026-10-06 15:37:59,1.43
+D0700,S000252,26.138127,91.728756,2026-10-23 13:03:31,41.44,kmh,duplicate ping,2026-10-23 13:03:31,41.44
+D0225,S000218,26.13277,91.742591,1792408934,11.99,m/s,duplicate ping,2026-10-19 16:52:14,43.16
+D0013,S003138,26.139961,91.745069,2026-10-27 13:58:56,10.29,kmh,duplicate ping,2026-10-27 13:58:56,10.29
+D0362,S000425,26.150645,91.747116,31/10/2026 14:56:32,0.68,mph,duplicate ping,2026-10-31 14:56:32,1.09
+D0193,S002319,26.129087,91.752777,2026-10-08 19:52:06,0.02,kmh,duplicate ping,2026-10-08 19:52:06,0.02
+D0850,S001337,26.137655,91.724044,2026-10-30 20:04:15,1.05,kmh,duplicate ping,2026-10-30 20:04:15,1.05
+D0029,S003052,26.12891,91.752641,24/10/2026 18:50:47,0.04,mph,duplicate ping,2026-10-24 18:50:47,0.06
+D1429,S000368,26.143718,91.737663,2026-10-26 13:29:31,0.55,kmh,duplicate ping,2026-10-26 13:29:31,0.55
+D0045,S002770,26.134098,91.751833,1791702305,6.35,m/s,duplicate ping,2026-10-11 12:35:05,22.86
+D0808,S001052,26.12589,91.750375,2026-10-13 20:08:29,1.18,kmh,duplicate ping,2026-10-13 20:08:29,1.18
+D1169,S000990,26.13944,91.730328,16/10/2026 12:14:20,0.53,mph,duplicate ping,2026-10-16 12:14:20,0.85
+D0325,S003235,26.150618,91.746967,2026-10-27 10:35:39,0.54,kmh,duplicate ping,2026-10-27 10:35:39,0.54
+D1653,S001504,26.155987,91.754432,1792808766,2.29,m/s,duplicate ping,2026-10-24 07:56:06,8.24
+D0287,S000940,26.139835,91.729851,29/10/2026 17:12:41,0.56,mph,duplicate ping,2026-10-29 17:12:41,0.9
+D1687,S002680,26.153798,91.76937,2026-10-07 17:57:40,39.5,kmh,duplicate ping,2026-10-07 17:57:40,39.5
+D1572,S001401,26.151894,91.734561,1791779812,1.73,m/s,duplicate ping,2026-10-12 10:06:52,6.23
+D0677,S000552,26.161979,91.728595,12/10/2026 13:35:08,2.28,mph,duplicate ping,2026-10-12 13:35:08,3.67
+D0042,S000551,26.154561,91.741293,1792814170,7.76,m/s,duplicate ping,2026-10-24 09:26:10,27.94
+D1623,S002880,26.150065,91.738698,1791732221,1.2,m/s,duplicate ping,2026-10-11 20:53:41,4.32
+D0732,S000123,26.143615,91.743067,1791772740,15.0,m/s,duplicate ping,2026-10-12 08:09:00,54.0
+D1178,S001920,26.165711,91.775736,28/10/2026 12:41:55,2.92,mph,duplicate ping,2026-10-28 12:41:55,4.7
+D0263,S003533,26.14451,91.750095,31/10/2026 21:44:02,2.1,mph,duplicate ping,2026-10-31 21:44:02,3.38
+D1358,S000241,26.107614,91.730331,21/10/2026 14:25:16,13.76,mph,duplicate ping,2026-10-21 14:25:16,22.14
+D0590,S002264,26.166639,91.747805,08/10/2026 08:30:26,3.51,mph,duplicate ping,2026-10-08 08:30:26,5.65
+D0533,S000801,26.143635,91.737913,23/10/2026 06:20:53,0.17,mph,duplicate ping,2026-10-23 06:20:53,0.27
+D0769,S003525,26.159639,91.730131,2026-10-17 12:51:38,0.72,kmh,duplicate ping,2026-10-17 12:51:38,0.72
+D1355,S003613,26.149638,91.742755,29/10/2026 16:11:00,0.14,mph,duplicate ping,2026-10-29 16:11:00,0.23
+D1299,S001990,26.117181,91.721476,1791715548,4.51,m/s,duplicate ping,2026-10-11 16:15:48,16.24
+D1442,S002253,26.142921,91.740487,11/10/2026 16:15:33,22.13,mph,duplicate ping,2026-10-11 16:15:33,35.61
+D1238,S000362,26.150318,91.746923,08/10/2026 15:37:48,0.19,mph,duplicate ping,2026-10-08 15:37:48,0.31
+D0681,S000843,26.136986,91.720427,1791439269,6.8,m/s,duplicate ping,2026-10-08 11:31:09,24.48
+D0633,S003745,26.149069,91.742811,1791372047,1.02,m/s,duplicate ping,2026-10-07 16:50:47,3.67
+D1321,S000238,26.139417,91.730089,2026-10-21 14:26:13,0.59,kmh,duplicate ping,2026-10-21 14:26:13,0.59
+D1010,S002819,26.159351,91.730585,26/10/2026 18:12:12,0.05,mph,duplicate ping,2026-10-26 18:12:12,0.08
+D1362,S000070,26.147353,91.705827,1792498067,3.01,m/s,duplicate ping,2026-10-20 17:37:47,10.84
+D0730,S000812,26.138246,91.7302,2026-10-19 17:59:08,0.56,kmh,duplicate ping,2026-10-19 17:59:08,0.56
+D1243,S001767,26.159782,91.729711,2026-10-23 18:15:02,5.97,kmh,duplicate ping,2026-10-23 18:15:02,5.97
+D1038,S003105,26.146251,91.74385,1792389980,0.23,m/s,duplicate ping,2026-10-19 11:36:20,0.83
+D1091,S002324,26.146027,91.751407,05/10/2026 19:43:59,2.08,mph,duplicate ping,2026-10-05 19:43:59,3.35
+D1343,S002331,26.138968,91.730363,22/10/2026 23:49:31,0.35,mph,duplicate ping,2026-10-22 23:49:31,0.56
+D0710,S002646,26.147066,91.751836,06/10/2026 18:53:50,7.32,mph,duplicate ping,2026-10-06 18:53:50,11.78
+D1582,S000301,26.134433,91.749511,2026-10-25 10:44:43,0.12,kmh,duplicate ping,2026-10-25 10:44:43,0.12
+D1101,S001210,26.176162,91.746412,1792990790,8.3,m/s,duplicate ping,2026-10-26 10:29:50,29.88
+D1291,S002372,26.133234,91.717945,2026-10-21 15:35:06,26.43,kmh,duplicate ping,2026-10-21 15:35:06,26.43
+D1587,S002874,26.159349,91.729857,1791167713,0.13,m/s,duplicate ping,2026-10-05 08:05:13,0.47
+D0587,S003049,26.161397,91.752864,28/10/2026 23:19:53,3.24,mph,duplicate ping,2026-10-28 23:19:53,5.21
+D0427,S002717,26.159204,91.72997,2026-10-25 19:05:26,0.23,kmh,duplicate ping,2026-10-25 19:05:26,0.23
+D1457,S002489,26.139571,91.73,17/10/2026 13:09:42,0.11,mph,duplicate ping,2026-10-17 13:09:42,0.18
+D1059,S002662,26.150932,91.746821,1792045314,0.82,m/s,duplicate ping,2026-10-15 11:51:54,2.95
+D0483,S000640,26.129979,91.724206,1793514835,9.5,m/s,duplicate ping,2026-11-01 12:03:55,34.2
+D1699,S001154,26.138401,91.730271,2026-10-12 18:27:44,0.21,kmh,duplicate ping,2026-10-12 18:27:44,0.21
+D0365,S001087,26.158426,91.737672,18/10/2026 13:00:54,2.56,mph,duplicate ping,2026-10-18 13:00:54,4.12
+D0347,S000945,26.134382,91.757656,28/10/2026 20:29:49,1.93,mph,duplicate ping,2026-10-28 20:29:49,3.11
+D1379,S001878,26.157359,91.729635,18/10/2026 09:38:27,4.16,mph,duplicate ping,2026-10-18 09:38:27,6.69
+D0973,S001148,26.144515,91.735881,2026-10-07 10:18:04,0.14,kmh,duplicate ping,2026-10-07 10:18:04,0.14
+D0608,S000148,26.150555,91.747003,11/10/2026 16:51:18,0.12,mph,duplicate ping,2026-10-11 16:51:18,0.19
+D0628,S003130,26.151318,91.724696,2026-10-29 14:05:34,32.44,kmh,duplicate ping,2026-10-29 14:05:34,32.44
+D1261,S000291,26.151465,91.743077,2026-10-10 18:17:11,0.01,kmh,duplicate ping,2026-10-10 18:17:11,0.01
+D0105,S003770,26.150291,91.735138,1791881581,0.01,m/s,duplicate ping,2026-10-13 14:23:01,0.04
+D0250,S002258,26.150064,91.738239,2026-10-16 13:58:07,4.3,kmh,duplicate ping,2026-10-16 13:58:07,4.3
+D1038,S003105,26.14598,91.74394,1792390613,0.3,m/s,duplicate ping,2026-10-19 11:46:53,1.08
