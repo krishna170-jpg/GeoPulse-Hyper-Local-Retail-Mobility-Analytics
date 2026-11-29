@@ -1,0 +1,17 @@
+check_name,failed_rows,result
+ping_coordinates_in_guwahati,0,PASS
+ping_speed_not_above_150_kmh,0,PASS
+ping_key_columns_not_empty,0,PASS
+ping_no_duplicates,0,PASS
+ping_inside_study_window,0,PASS
+sales_store_exists,0,PASS
+sales_no_negative_values,0,PASS
+sales_price_per_unit_plausible,0,PASS
+sales_no_duplicates,0,PASS
+survey_store_exists,0,PASS
+survey_age_13_to_100,0,PASS
+survey_gender_standard_values,0,PASS
+store_category_standard_values,0,PASS
+store_area_positive,0,PASS
+every_store_has_pings_in_catchment,0,PASS
+every_store_has_sales,0,PASS

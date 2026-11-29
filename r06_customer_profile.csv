@@ -1,0 +1,25 @@
+gender,age_band,respondents,avg_monthly_spend_inr
+Female,18-24,181,3891.0
+Male,18-24,151,5670.0
+Other,18-24,10,4985.0
+Unknown,18-24,9,5532.0
+Female,25-34,335,4314.0
+Male,25-34,333,5036.0
+Other,25-34,20,4582.0
+Unknown,25-34,22,4461.0
+Female,35-44,272,4238.0
+Male,35-44,209,4904.0
+Other,35-44,13,3846.0
+Unknown,35-44,16,5086.0
+Female,45-54,109,3426.0
+Male,45-54,86,3644.0
+Other,45-54,4,1912.0
+Unknown,45-54,10,4439.0
+Female,55+,15,3297.0
+Male,55+,8,3342.0
+Other,55+,2,3511.0
+Unknown,55+,1,1510.0
+Female,Under 18,97,4534.0
+Male,Under 18,67,4530.0
+Other,Under 18,3,5307.0
+Unknown,Under 18,7,3407.0

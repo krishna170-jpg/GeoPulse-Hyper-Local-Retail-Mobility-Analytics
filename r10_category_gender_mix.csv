@@ -1,0 +1,17 @@
+store_category,gender,respondents,share_pct
+Electronics,Female,151,35.4
+Electronics,Male,248,58.2
+Electronics,Other,12,2.8
+Electronics,Unknown,15,3.5
+Fashion,Female,372,60.9
+Fashion,Male,199,32.6
+Fashion,Other,18,2.9
+Fashion,Unknown,22,3.6
+Food & Beverage,Female,230,48.3
+Food & Beverage,Male,222,46.6
+Food & Beverage,Other,10,2.1
+Food & Beverage,Unknown,14,2.9
+Grocery,Female,256,54.8
+Grocery,Male,185,39.6
+Grocery,Other,12,2.6
+Grocery,Unknown,14,3.0

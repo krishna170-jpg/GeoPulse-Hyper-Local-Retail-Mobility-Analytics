@@ -1,0 +1,21 @@
+store_id,store_name,zone,category,floor_area_sqm,unique_devices,sessions,engaged_sessions,revenue_inr,units,revenue_per_engaged_visit,revenue_per_sqm,footfall_rank,revenue_rank,conversion_rank
+ST012,Fashion Hub 12,Zone C,Fashion,161.0,701,968,729,610856.0,792,838.0,3794.0,4,1,4
+ST002,Fashion Hub 2,Zone A,Fashion,230.3,771,1052,735,492262.0,702,670.0,2137.0,1,2,7
+ST003,Electronics Hub 3,Zone A,Electronics,174.0,761,1025,727,467598.0,724,643.0,2687.0,5,3,8
+ST018,Fashion Hub 18,Zone E,Fashion,138.0,467,656,544,450664.0,487,828.0,3266.0,8,4,5
+ST020,Grocery Hub 20,Zone E,Grocery,364.6,416,520,262,408316.0,1772,1558.0,1120.0,19,5,1
+ST010,Grocery Hub 10,Zone C,Grocery,366.1,706,982,731,386334.0,1392,529.0,1055.0,3,6,14
+ST004,Food Hub 4,Zone A,Food & Beverage,112.0,499,680,273,369220.0,1412,1352.0,3297.0,17,7,2
+ST019,Fashion Hub 19,Zone E,Fashion,148.3,455,631,539,336649.0,453,625.0,2270.0,10,8,10
+ST006,Electronics Hub 6,Zone B,Electronics,140.8,568,818,534,325443.0,361,609.0,2311.0,11,9,12
+ST007,Electronics Hub 7,Zone B,Electronics,164.9,543,779,523,324681.0,678,621.0,1969.0,12,10,11
+ST001,Food Hub 1,Zone A,Food & Beverage,121.2,786,1082,735,312974.0,1167,426.0,2582.0,1,11,17
+ST017,Fashion Hub 17,Zone E,Fashion,248.0,468,659,544,285334.0,630,525.0,1151.0,8,12,15
+ST014,Electronics Hub 14,Zone D,Electronics,168.8,391,546,387,283771.0,308,733.0,1681.0,14,13,6
+ST009,Food Hub 9,Zone C,Food & Beverage,74.0,692,945,718,282196.0,937,393.0,3813.0,6,14,19
+ST005,Grocery Hub 5,Zone B,Grocery,266.4,650,941,661,278921.0,1006,422.0,1047.0,7,15,18
+ST011,Grocery Hub 11,Zone C,Grocery,272.1,369,515,248,269188.0,1148,1085.0,989.0,20,16,3
+ST008,Food Hub 8,Zone B,Food & Beverage,110.7,545,754,356,227975.0,764,640.0,2059.0,16,17,9
+ST013,Food Hub 13,Zone D,Food & Beverage,94.0,394,541,387,178253.0,589,461.0,1896.0,14,18,16
+ST016,Grocery Hub 16,Zone D,Grocery,244.0,381,521,264,157669.0,715,597.0,646.0,18,19,13
+ST015,Electronics Hub 15,Zone D,Electronics,142.0,445,628,476,131452.0,287,276.0,926.0,13,20,20

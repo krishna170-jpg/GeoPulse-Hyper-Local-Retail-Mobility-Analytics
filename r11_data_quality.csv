@@ -1,0 +1,29 @@
+source,rule_id,rule,rows_checked,rows_affected,pct_affected,action
+stores,ST01,"Duplicate StoreID, keep first",21,1,4.76,removed
+stores,ST02,"Latitude and longitude swapped, fixed by swapping back",20,1,5.0,fixed
+stores,ST03,Category spelling standardised to 4 categories,20,14,70.0,fixed
+stores,ST04,Floor area converted from sq ft / m2 to sq m,20,11,55.0,fixed
+stores,ST05,"Opened date missing, kept and left blank",20,1,5.0,flagged
+gps_pings,GP01,DeviceID or SessionID missing,100400,201,0.2,removed
+gps_pings,GP02,Timestamp missing or unreadable,100199,299,0.3,removed
+gps_pings,GP03,"Timestamps in 3 formats (ISO, dd/mm/yyyy, epoch) converted to IST ISO",99900,99900,100.0,standardised
+gps_pings,GP04,Timestamp outside the study window,99900,8,0.01,removed
+gps_pings,GP05,"Latitude and longitude swapped, fixed by swapping back",99892,600,0.6,fixed
+gps_pings,GP06,"Coordinates outside Guwahati (for example 0,0)",99892,400,0.4,removed
+gps_pings,GP07,Speed converted from mph and m/s to km/h,99492,67625,67.97,standardised
+gps_pings,GP08,Speed above 150 km/h (GPS spike),99492,63,0.06,removed
+gps_pings,GP09,"Duplicate ping (same device, session and time)",99429,400,0.4,removed
+customer_survey,SV01,Duplicate respondent,2015,15,0.74,removed
+customer_survey,SV02,StoreID not found in store list (broken link),2000,8,0.4,removed
+customer_survey,SV03,"Gender standardised (M, male, Man, f, Woman ... to Male/Female/Other/Unknown)",1992,1658,83.23,standardised
+customer_survey,SV04,Visit date missing or unreadable,1992,0,0.0,removed
+customer_survey,SV05,Age outside 13-100 or birth date unreadable,1992,12,0.6,removed
+customer_survey,SV06,"Spend text (rupee sign, Rs, INR, K) converted to numbers",1980,1980,100.0,standardised
+customer_survey,SV07,Distance converted from km and miles to metres,1980,983,49.65,standardised
+sales_pos,SA01,Sale date missing or unreadable,1695,0,0.0,removed
+sales_pos,SA02,Product category spelling standardised,1695,1375,81.12,fixed
+sales_pos,SA03,StoreID not found in store list (broken link),1695,3,0.18,removed
+sales_pos,SA04,"Revenue text (rupee sign, Rs., INR, commas) converted to numbers",1692,1692,100.0,standardised
+sales_pos,SA05,Revenue or units missing or negative,1692,12,0.71,removed
+sales_pos,SA05b,"Revenue per unit outside 20 to 50,000 rupees (probable parsing or entry error)",1680,0,0.0,removed
+sales_pos,SA06,"Duplicate row (same store, day and category)",1680,15,0.89,removed

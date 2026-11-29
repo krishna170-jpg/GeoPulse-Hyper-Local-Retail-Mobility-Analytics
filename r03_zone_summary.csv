@@ -1,0 +1,6 @@
+zone,stores,unique_devices,engaged_sessions,revenue_inr,revenue_per_engaged_visit,revenue_per_sqm
+Zone A,4,2817,2470,1642054.0,665.0,2576.0
+Zone C,4,2468,2426,1548574.0,638.0,1773.0
+Zone E,4,1806,1889,1480963.0,784.0,1648.0
+Zone B,4,2306,2074,1157020.0,558.0,1695.0
+Zone D,4,1611,1514,751145.0,496.0,1158.0
