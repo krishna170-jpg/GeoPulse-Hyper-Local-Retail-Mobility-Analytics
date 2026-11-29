@@ -1,75 +1,63 @@
-# GeoPulse — Guwahati Retail Analytics
+# GeoPulse Analytics: data pipeline, SQL reports and findings
 
-A Streamlit retail-location intelligence application upgraded with data quality checks, PostgreSQL persistence, SQL analytical views, and PDF/CSV/Excel management reporting.
+An end-to-end analytics project for the GeoPulse retail dashboard: collect data from four sources, clean and standardise it, validate it, load it into a SQL database, build views and automated SQL reports, then draw the charts and write the report.
 
-## Features
-- Existing GeoPulse overview, maps, zone comparison, location recommendations and weekly forecasting.
-- Multiple source support: demo data, CSV uploads, OpenStreetMap, and optional Google Places API.
-- Standardization and validation of area, store, weekly and hourly datasets.
-- Data quality issue table (duplicates, invalid coordinates, negative measures, malformed dates and invalid references).
-- Reports & Insights page with executive findings, zone ranking, category mix and report dataset previews.
-- Exportable PDF management report, Excel workbook and ZIP of CSV reporting datasets.
-- PostgreSQL warehouse sync and four SQL views:
-  - `vw_area_performance`
-  - `vw_category_competition`
-  - `vw_weekly_trend`
-  - `vw_hourly_demand`\n  - `vw_product_performance`
+**Start here:** open `reports/GeoPulse_Report.html` in a browser (print to PDF if you need a PDF).
 
-## Run locally
+> The data in this repository is **simulated sample data** made by `src/01_generate_sources.py`. Put your real exports in `data/raw/` (same file and column names) and run the pipeline again: the cleaning, SQL, charts and report all rebuild from the new data.
 
-Python 3.10–3.12 recommended.
+## Run it
 
 ```bash
-python -m venv .venv
-# macOS/Linux
-source .venv/bin/activate
-# Windows PowerShell: .venv\\Scripts\\Activate.ps1
-
 pip install -r requirements.txt
-streamlit run app.py
+python run_pipeline.py                 # uses data/raw if present, otherwise creates sample data
+python run_pipeline.py --regenerate    # force new sample data
 ```
 
-The app works in demo mode without PostgreSQL. Demo visits, rent and time-series values are simulated and are clearly identified in the reporting page.
+The whole run takes about 20 seconds.
 
-## Configure PostgreSQL
+## What happens, step by step
 
-Create a PostgreSQL database, then set `DATABASE_URL`.
+| Step | File | What it does |
+|---|---|---|
+| 1 | `src/01_generate_sources.py` | Creates four messy sample sources: GPS pings, stores, customer survey, till sales |
+| 2 | `src/02_clean_validate.py` | Standardises dates, gender, measurements, money and categories; validates; saves rejected rows with the reason |
+| 3 | `src/03_build_database.py` | Loads SQLite, creates views, runs the SQL reports and 16 SQL validation checks |
+| 4 | `src/04_analyse_report.py` | Reads the SQL results, draws 10 charts and writes the HTML report |
 
-macOS/Linux:
-```bash
-export DATABASE_URL="postgresql+psycopg2://USERNAME:PASSWORD@HOST:5432/DATABASE"
+## Folder guide
+
+```
+docs/        client needs, plan of action, stakeholder update, data dictionary
+data/raw/        sample sources exactly as "received"
+data/clean/      cleaned tables ready to load
+data/rejected/   rows that failed a rule, each with a reason
+sql/             schema, views, automated reports, validation checks
+sql/snowflake/   the same views and reports for Snowflake, plus a weekly task
+src/             pipeline scripts
+reports/         HTML report, charts/, and tables/ (one CSV per SQL report)
+.github/workflows/weekly_report.yml   re-runs everything every Monday
 ```
 
-Windows PowerShell:
-```powershell
-$env:DATABASE_URL="postgresql+psycopg2://USERNAME:PASSWORD@HOST:5432/DATABASE"
+## Use the data in other tools
+
+**Python (pandas):**
+```python
+import sqlite3, pandas as pd
+conn = sqlite3.connect("data/geopulse.db")          # created by step 3
+df = pd.read_sql_query("SELECT * FROM v_store_summary", conn)
 ```
+**Power BI, Tableau or Looker Studio:** load the Snowflake scripts in `sql/snowflake/` and connect to the `ANALYTICS` schema views (`RPT_STORE_RANKING`, `RPT_PEAK_HOURS`, `RPT_CATEGORY_PERFORMANCE`). `src/05_connect_snowflake_example.py` shows the Python connection.
 
-Or create `.streamlit/secrets.toml`:
-```toml
-DATABASE_URL = "postgresql+psycopg2://USERNAME:PASSWORD@HOST:5432/DATABASE"
+## Add a new report
+Add a block to `sql/03_reports.sql`:
+```sql
+-- name: r12_my_new_report
+SELECT ... FROM v_store_summary WHERE zone = 'Zone C';
 ```
+Run `python run_pipeline.py`; it appears as `reports/tables/r12_my_new_report.csv`.
 
-Never commit a real password or API key. Add `.streamlit/secrets.toml` to `.gitignore`.
-
-Open **Reports & Insights → PostgreSQL data warehouse → Sync current filtered data and refresh SQL views**. The app creates the four source tables and SQL views automatically. Sync replaces the current contents of those tables with the selected/filtered dataset, so use a dedicated GeoPulse database/schema.
-
-## Optional Google Places
-Set `GOOGLE_PLACES_API_KEY` in Streamlit secrets. Google Places requires an eligible API key and billing; requests may incur charges. OpenStreetMap remains the free real-store source.
-
-## Input CSV templates
-Use **Data → Templates** in the app. Existing supported files:
-- Areas: `Area, Latitude, Longitude, Visits` (optional `Retail Stores, Opportunity Score, Rent Index`)
-- Stores: `Store, Category, Latitude, Longitude` (optional `Area`)
-- Weekly: `Area, Week, Visits`
-- Hourly: `Area, Day, Hour, Visits`\n- Transactions: `Date, Area, Product, Category, Units, Revenue` (optional `Gender`)
-
-## Important analytical limitations
-- OpenStreetMap and Google Places supply mapped place listings, not verified footfall, revenue or customer purchases.
-- Demo visit, rent and time-series fields are simulated.
-- Product analytics uses transaction rows when uploaded. Without client transactions, the built-in product transactions are simulated examples. Profit margin and basket size require additional cost and transaction/customer identifiers.
-- Gender normalization helper is included for future optional demographic datasets, but no gender dataset is currently ingested or displayed.
-- Site scores are screening indicators, not guarantees. Validate with field visits and verified commercial data.
-
-## GitHub
-Upload the project folder contents, including `app.py`, `requirements.txt`, `README.md`, and `.gitignore`. Do not upload secrets.
+## Limits to know
+- GPS devices are a sample of visitors. Compare stores with each other; do not read counts as total customers.
+- Presence within 500 m of a store is an estimate of a visit, not proof.
+- The Snowflake scripts mirror the tested SQLite versions but have not been run on a live Snowflake account.
