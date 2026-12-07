@@ -1,0 +1,2376 @@
+import hmac
+import html
+import json
+import re
+from urllib.parse import quote
+
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import plotly.io as pio
+import plotly.graph_objects as go
+import requests
+import streamlit as st
+from sklearn.linear_model import Ridge
+import streamlit.components.v1 as components
+
+try:
+    import mobility as mb  # GPS analytics module (upload mobility.py next to app.py)
+except ImportError:
+    st.error("mobility.py is missing. Upload it to the same folder as app.py.")
+    st.stop()
+
+st.set_page_config(page_title="GeoPulse | Retail Location Intelligence", page_icon="🌍", layout="wide", initial_sidebar_state="expanded")
+
+# =====================================================================
+# DESIGN TOKENS — clean light analytics theme (validated palette)
+# =====================================================================
+# Categorical palette (colorblind-safe, validated: adjacent CVD DeltaE >= 8)
+SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]  # blue, orange, aqua, yellow, magenta
+# Sequential (blue, single hue light->dark)
+SEQ_BLUE = ["#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced", "#338ced", "#257de0", "#2370cd", "#1b64be", "#1757ac", "#0f4a96", "#0e3d7e"]
+# Status (semantic, never reused for series)
+STATUS_GOOD = "#0aac23"
+STATUS_WARN = "#fbb315"
+STATUS_SERIOUS = "#f18a59"
+STATUS_CRIT = "#dc3c3d"
+
+# UI tokens
+INK = "#101828"
+MIST = "#F6F8FB"
+PAPER = "#FFFFFF"
+LINE = "#E4E8EF"
+TEXT = "#101828"
+MUTED = "#667085"
+RIVER = SERIES[0]
+TEA = SERIES[2]
+GOLD = SERIES[3]
+PLUM = SERIES[4]
+GAMOSA = SERIES[1]
+
+CATS = {"Grocery": SERIES[2], "Fashion": SERIES[4], "Electronics": SERIES[0], "Food & Beverage": SERIES[3], "Health & Beauty": SERIES[1], "Home & Furniture": "#6a4ce2", "Other retail": "#64748B"}
+EXTRA_COLORS = ["#64748B", "#A16207", "#0F766E", "#BE185D", "#65A30D"]
+DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+AREA_COLS = ["Area", "Latitude", "Longitude", "Visits", "Retail Stores", "Opportunity Score", "Rent Index"]
+STORE_COLS = ["Store", "Area", "Category", "Latitude", "Longitude"]
+
+# Streamlit 1.50+ replaced use_container_width with width="stretch".
+_ver = tuple(int(p) for p in st.__version__.split(".")[:2] if p.isdigit())
+STRETCH = {"width": "stretch"} if _ver >= (1, 50) else {"use_container_width": True}
+
+pio.templates["geopulse"] = go.layout.Template(layout=dict(
+    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", colorway=SERIES,
+    font=dict(family="Inter, sans-serif", color=TEXT),
+    hoverlabel=dict(bgcolor="#FFFFFF", bordercolor=LINE, font=dict(family="Inter, sans-serif", color=TEXT, size=12)),
+    legend=dict(font=dict(size=12, color=MUTED)),
+    xaxis=dict(gridcolor="#EEF1F6", zeroline=False, linecolor=LINE),
+    yaxis=dict(gridcolor="#EEF1F6", zeroline=False, linecolor=LINE)))
+pio.templates.default = "plotly_white+geopulse"
+
+CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+html, body, .stApp, .stApp p, .stApp label, .stApp li, .stApp button, .stApp input, .stApp textarea { font-family: 'Inter', sans-serif; }
+#MainMenu, footer, .stDeployButton { visibility: hidden; }
+html { scroll-behavior: smooth; }
+.stApp { background: #F6F8FB; color: #101828; }
+[data-testid="stHeader"] { background: rgba(255,255,255,.92) !important; backdrop-filter: blur(8px); border-bottom: 1px solid #E4E8EF; }
+[data-testid="stHeader"] a, [data-testid="stHeader"] button p, [data-testid="stHeader"] span { color: #344054 !important; }
+.block-container { padding-top: 1.4rem; padding-bottom: 3rem; max-width: 1500px; }
+.stApp h1 { font-weight: 700; font-size: clamp(1.7rem, 2.6vw, 2.2rem); letter-spacing: -0.03em; color: #101828; }
+.stApp h2, .stApp h3 { font-weight: 650; letter-spacing: -0.02em; color: #101828; }
+.stApp [data-testid="stMarkdownContainer"] p, .stApp [data-testid="stMarkdownContainer"] li, .stApp [data-testid="stWidgetLabel"] p { color: #344054; }
+.stApp [data-testid="stCaptionContainer"], .stApp [data-testid="stCaptionContainer"] p { color: #667085 !important; }
+:focus-visible { outline: 2px solid #2563EB !important; outline-offset: 2px; border-radius: 6px; }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: #D0D5DD; border-radius: 8px; } ::-webkit-scrollbar-track { background: transparent; }
+/* Sidebar: white, quiet, with a clear active page */
+[data-testid="stSidebar"] { background: #FFFFFF; border-right: 1px solid #E4E8EF; }
+[data-testid="stSidebar"] * { color: #344054; }
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding-top: 1.1rem; }
+[data-testid="stSidebar"] hr { border-color: #E4E8EF; }
+[data-testid="stSidebar"] [data-baseweb="select"] > div, [data-testid="stSidebar"] [data-baseweb="input"] > div { background: #F9FAFB; border: 1px solid #D0D5DD; }
+[data-testid="stSidebarNav"] { padding: .35rem .55rem .75rem; }
+[data-testid="stSidebarNav"] a { border: 1px solid transparent !important; border-radius: 10px !important; padding: .5rem .7rem !important; margin: .1rem 0 !important; transition: background .15s ease; }
+[data-testid="stSidebarNav"] a:hover { background: #F2F4F7 !important; }
+[data-testid="stSidebarNav"] a[aria-current="page"] { background: #EFF4FF !important; box-shadow: inset 3px 0 0 #2563EB; }
+[data-testid="stSidebarNav"] a[aria-current="page"] span, [data-testid="stSidebarNav"] a[aria-current="page"] p { color: #1D4ED8 !important; }
+[data-testid="stSidebarNav"] span, [data-testid="stSidebarNav"] p { font-weight: 550 !important; }
+/* Cards */
+[data-testid="stMetric"] { background: #FFFFFF; padding: 1rem 1.15rem; border-radius: 14px; border: 1px solid #E4E8EF; box-shadow: 0 1px 2px rgba(16,24,40,.05); min-height: 108px; }
+[data-testid="stMetricLabel"] p { color: #667085 !important; font-weight: 550; }
+[data-testid="stMetricValue"] { color: #101828; font-weight: 700; font-variant-numeric: tabular-nums; font-size: clamp(1.5rem, 2.2vw, 2rem); }
+[data-testid="stMetricDelta"] { color: #12B76A !important; }
+[class*="st-key-panel_"] { background: #FFFFFF; border: 1px solid #E4E8EF !important; border-radius: 14px !important; padding: 1.05rem 1.2rem !important; box-shadow: 0 1px 2px rgba(16,24,40,.05); }
+.gp-panel-title { color: #101828; font-size: 1rem; font-weight: 650; margin: 0 0 .7rem; }
+[data-testid="stAlert"] { background: #EFF4FF; border: 1px solid #C7D7FE; border-radius: 12px; }
+[data-testid="stAlert"] * { color: #1D3A8A !important; }
+[data-testid="stExpander"] { background: #FFFFFF; border: 1px solid #E4E8EF; border-radius: 12px; }
+[data-testid="stExpander"] summary p { color: #101828 !important; font-weight: 600; }
+[data-testid="stDataFrame"] { border: 1px solid #E4E8EF; border-radius: 12px; overflow: hidden; }
+/* Controls */
+.stMain .stButton button, .stMain .stDownloadButton button { background: #2563EB; color: #FFFFFF; border: 0; border-radius: 10px; font-weight: 600; box-shadow: 0 1px 2px rgba(16,24,40,.1); transition: background .15s ease; }
+.stMain .stButton button:hover, .stMain .stDownloadButton button:hover { background: #1D4ED8; color: #FFFFFF; }
+.stMain .stButton button p, .stMain .stDownloadButton button p { color: #FFFFFF !important; }
+[data-testid="stSidebar"] .stButton button { background: #FFFFFF; border: 1px solid #D0D5DD; }
+[data-baseweb="tab-list"] { gap: .25rem; border-bottom: 1px solid #E4E8EF; }
+button[data-baseweb="tab"] { background: transparent; border-radius: 8px 8px 0 0; }
+button[data-baseweb="tab"] p { color: #667085 !important; font-weight: 600; }
+button[data-baseweb="tab"][aria-selected="true"] { background: #EFF4FF; }
+button[data-baseweb="tab"][aria-selected="true"] p { color: #1D4ED8 !important; }
+.gp-takeaway { background: #EFF4FF; border: 1px solid #C7D7FE; border-radius: 12px; padding: .7rem 1rem; margin: .4rem 0 .9rem; color: #1D3A8A; font-size: .95rem; font-weight: 500; }
+.gp-guide-title { color: #101828; font-weight: 650; margin: .2rem 0 .4rem; }
+[data-testid="stPageLink"] a { background: #FFFFFF; border: 1px solid #E4E8EF; border-radius: 12px; padding: .8rem 1rem; box-shadow: 0 1px 2px rgba(16,24,40,.05); transition: border-color .15s ease, background .15s ease; }
+[data-testid="stPageLink"] a:hover { border-color: #2563EB; background: #EFF4FF; }
+.st-key-gp_nav [data-testid="stPageLink"] a { padding: .38rem .5rem; border-radius: 10px; box-shadow: none; min-height: 0; justify-content: center; gap: .3rem; }
+.st-key-gp_nav [data-testid="stPageLink"] a p { font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-key-gp_nav [data-testid="stPageLink"] a[aria-current="page"] { background: #EFF4FF; border-color: #2563EB; }
+.st-key-gp_nav [data-testid="stCaptionContainer"] p { font-size: .72rem; margin: 0; white-space: nowrap; }
+.gp-kpi.compact { flex-direction: column; align-items: flex-start; gap: .1rem; padding: .7rem .85rem .6rem; }
+.gp-kpi.compact .gp-kpi-l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.gp-kpi.compact .gp-kpi-v { font-size: 1.4rem; white-space: nowrap; }
+[class*="st-key-mobkpi"] [data-testid="stPageLink"] a { border: 0; background: transparent; box-shadow: none; padding: .1rem .15rem; min-height: 0; }
+[class*="st-key-mobkpi"] [data-testid="stPageLink"] a p { font-size: .76rem; }
+[data-testid="stPageLink"] a p { color: #1D4ED8 !important; font-weight: 600; }
+/* Brand, hero, badges */
+.gp-brand { text-align: left; padding: .3rem .6rem 1rem; }
+.gp-logo { font-size: 1.8rem; line-height: 1; }
+.gp-brand-name { color: #101828; font-size: 1.35rem; font-weight: 700; letter-spacing: -.03em; margin-top: .3rem; }
+.gp-brand-sub { color: #667085; font-size: .78rem; line-height: 1.35; margin-top: .2rem; }
+.gp-hero-wrap { padding: .2rem 0 1rem; }
+.gp-hero { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.15; color: #101828; margin: 0 0 .4rem; }
+.gp-hero span { color: var(--gp-blue); }
+.gp-sub { color: #667085; font-size: 1rem; margin: 0; }
+.gp-badges { margin: .6rem 0 .25rem; }
+.gp-badge { display: inline-block; padding: .2rem .65rem; margin: 0 .35rem .25rem 0; border: 1px solid #E4E8EF; border-radius: 999px; font-size: .75rem; color: #475467; background: #FFFFFF; }
+.gp-badge.live { border-color: #A6F4C5; color: #067647; background: #ECFDF3; }
+.gp-insight { color: #475467; font-size: .9rem; line-height: 1.5; margin: .4rem 0; }
+.gp-insight strong { color: var(--gp-blue); }
+.gp-kpi-icon { display: inline-flex; width: 2.6rem; height: 2.6rem; align-items: center; justify-content: center; border-radius: 12px; background: #EFF4FF; color: var(--gp-blue); font-size: 1.4rem; margin-right: .65rem; }
+.gp-map-note { color: #667085; font-size: .75rem; margin-top: .3rem; }
+
+/* ---- v2 polish ---- */
+:root { --gp-blue:#257de0; --gp-line:#E4E8EF; --gp-shadow:0 1px 2px rgba(16,24,40,.05), 0 4px 12px rgba(16,24,40,.04); }
+.stApp h1 { margin-bottom: .1rem; }
+/* Brand mark */
+.gp-brand { display:flex; align-items:center; gap:.7rem; padding:.2rem .6rem 1rem; }
+.gp-mark { width:2.5rem; height:2.5rem; border-radius:12px; background:linear-gradient(135deg,#257de0,#00b894); display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(37,125,224,.28); flex:none; }
+.gp-mark svg { width:1.35rem; height:1.35rem; }
+.gp-brand-name { margin-top:0; line-height:1.1; }
+.gp-brand-sub { margin-top:.15rem; }
+/* Sidebar section labels */
+[data-testid="stSidebar"] h3 { font-size:.72rem !important; text-transform:uppercase; letter-spacing:.08em; color:#667085 !important; font-weight:650; margin-top:.2rem; }
+[data-testid="stSidebarNav"] [data-testid="stNavSectionHeader"], [data-testid="stSidebarNav"] header { text-transform:uppercase; letter-spacing:.08em; font-size:.7rem; }
+/* Hero */
+.gp-hero-wrap { background:linear-gradient(135deg,#EFF4FF 0%,#E6FAF7 100%); border:1px solid #C7D7FE; border-radius:16px; padding:1.25rem 1.5rem; margin:.2rem 0 1rem; }
+/* Metrics: lift on hover, tidy label */
+[data-testid="stMetric"] { transition: box-shadow .15s ease, border-color .15s ease; }
+[data-testid="stMetric"]:hover { border-color:#C7D7FE; box-shadow:var(--gp-shadow); }
+[data-testid="stMetricLabel"] p { font-size:.82rem; text-transform:none; }
+[data-testid="stMetricValue"] { font-variant-numeric: proportional-nums; } /* hero numbers use proportional figures */
+/* Where-to-open recommendation cards (were unstyled before) */
+.gp-pick { background:#FFFFFF; border:1px solid #E4E8EF; border-radius:14px; padding:1rem 1.15rem 1.05rem; box-shadow:0 1px 2px rgba(16,24,40,.05); height:100%; position:relative; transition: box-shadow .15s ease, transform .15s ease; }
+.gp-pick:hover { box-shadow:var(--gp-shadow); transform:translateY(-1px); }
+.gp-pick.first { border-color:#2563EB; background:linear-gradient(180deg,#F5F8FF 0%,#FFFFFF 70%); box-shadow:0 0 0 3px rgba(37,99,235,.10); }
+.gp-pick-top { display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#475467; background:#F2F4F7; border-radius:999px; padding:.15rem .6rem; }
+.gp-pick.first .gp-pick-top { color:#FFFFFF; background:#2563EB; }
+.gp-name { font-size:1.2rem; font-weight:700; letter-spacing:-.02em; color:#101828; margin:.55rem 0 .1rem; }
+.gp-score { font-size:2.1rem; font-weight:750; letter-spacing:-.03em; color:#101828; line-height:1.1; font-variant-numeric:tabular-nums; }
+.gp-score span { font-size:.9rem; font-weight:600; color:#667085; margin-left:.2rem; }
+.gp-why { color:#475467; font-size:.88rem; line-height:1.5; margin-top:.5rem; }
+/* Empty state */
+.gp-empty { text-align:center; padding:2rem 1rem; border:1.5px dashed #D0D5DD; border-radius:14px; background:#FFFFFF; }
+.gp-empty .ico { font-size:1.8rem; }
+.gp-empty .t { font-weight:650; color:#101828; margin:.35rem 0 .15rem; }
+.gp-empty .d { color:#667085; font-size:.92rem; }
+/* Filter summary chip in sidebar */
+.gp-filter-chip { background:#EFF4FF; color:#1D4ED8 !important; border:1px solid #C7D7FE; border-radius:10px; padding:.45rem .7rem; font-size:.8rem; font-weight:550; margin:.2rem 0 .5rem; }
+/* Footer */
+.gp-footer { margin-top:2rem; padding-top:1rem; border-top:1px solid #E4E8EF; color:#667085; font-size:.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.4rem; }
+/* Inputs */
+[data-baseweb="select"] > div, [data-baseweb="input"] > div { border-radius:10px !important; }
+[data-testid="stRadio"] [role="radiogroup"] { gap:.4rem; }
+/* Download buttons: secondary look so the primary action stands out */
+.stMain .stDownloadButton button { background:#FFFFFF; color:#1D4ED8; border:1px solid #C7D7FE; }
+.stMain .stDownloadButton button:hover { background:#EFF4FF; color:#1D4ED8; }
+.stMain .stDownloadButton button p { color:#1D4ED8 !important; }
+/* Medium screens: let columns wrap instead of squeezing charts */
+@media(max-width:1100px){ [data-testid="stHorizontalBlock"] { flex-wrap:wrap; } [data-testid="stColumn"] { min-width:260px; } }
+@media(max-width:800px){ .block-container{ padding-top: 1.2rem; } .stApp h1{ font-size: 1.6rem; } }
+@media (prefers-reduced-motion: reduce){ * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---- focused layout: one screen per view, minimal scrolling ---- */
+.block-container { padding-top: 4rem !important; padding-bottom: .8rem !important; max-width: 1600px; }
+[data-testid="stMainBlockContainer"] { padding-top: 4rem !important; padding-bottom: .8rem !important; }
+.stMain [data-testid="stVerticalBlock"] { gap: .7rem; }
+.gp-head { display:flex; justify-content:space-between; align-items:flex-end; gap:.6rem 1rem; flex-wrap:wrap; margin:0 0 .1rem; }
+.gp-h1 { font-size:1.5rem; font-weight:700; letter-spacing:-.03em; color:#101828; line-height:1.15; }
+.gp-sub2 { color:#667085; font-size:.9rem; margin-top:.15rem; }
+.gp-head .gp-badges { margin:0; }
+[data-testid="stMetric"] { padding:.6rem .95rem; min-height:0; }
+[data-testid="stMetricValue"] { font-size: clamp(1.2rem, 1.7vw, 1.55rem); }
+[class*="st-key-panel_"] { padding:.7rem .95rem !important; }
+.gp-panel-title { margin:0 0 .4rem; font-size:.92rem; }
+.gp-pick { padding:.75rem 1rem .85rem; }
+.gp-name { font-size:1.1rem; margin:.4rem 0 .05rem; }
+.gp-score { font-size:1.7rem; }
+.gp-why { font-size:.82rem; margin-top:.3rem; line-height:1.4; }
+.gp-takeaway { margin:.2rem 0 .2rem; padding:.55rem .85rem; font-size:.9rem; }
+.gp-side-label { font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:#667085; font-weight:650; margin:.1rem 0 .3rem; }
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding-top:.5rem; }
+[data-testid="stSidebar"] [data-baseweb="select"] > div:first-child { max-height:6.2rem; overflow-y:auto; }
+[data-testid="stSidebar"] [data-testid="stExpander"] { border-radius:10px; }
+/* View switcher (segmented control) in the app's blue */
+button[kind="segmented_controlActive"], [data-testid="stBaseButton-segmented_controlActive"] { background:#EFF4FF !important; color:#1D4ED8 !important; border-color:#C7D7FE !important; }
+button[kind="segmented_controlActive"] p, [data-testid="stBaseButton-segmented_controlActive"] p { color:#1D4ED8 !important; }
+[data-testid="stBaseButton-segmented_control"] p { color:#475467 !important; }
+
+/* KPI cards */
+.gp-kpi { display:flex; align-items:center; gap:.8rem; background:#fff; border:1px solid #E4E8EF; border-radius:16px; padding:.85rem 1rem; box-shadow:0 1px 2px rgba(16,24,40,.05); position:relative; overflow:hidden; height:100%; transition: box-shadow .15s ease, transform .15s ease; }
+.gp-kpi:hover { box-shadow:0 6px 16px rgba(16,24,40,.08); transform:translateY(-1px); }
+.gp-kpi:before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--c); }
+.gp-kpi.blue { --c:#257de0; --bg:#EFF4FF; } .gp-kpi.teal { --c:#00b894; --bg:#E6FAF7; } .gp-kpi.amber { --c:#f2a600; --bg:#FFF6E0; } .gp-kpi.plum { --c:#ee7fac; --bg:#F3EEFF; }
+.gp-kpi-ic { width:2.7rem; height:2.7rem; border-radius:13px; background:var(--bg); display:flex; align-items:center; justify-content:center; font-size:1.35rem; flex:none; }
+.gp-kpi-l { font-size:.78rem; color:#667085; font-weight:600; }
+.gp-kpi-v { font-size:1.6rem; font-weight:750; letter-spacing:-.03em; color:#101828; line-height:1.15; font-variant-numeric:proportional-nums; }
+.gp-kpi-s { font-size:.74rem; color:#667085; margin-top:.05rem; }
+.gp-kpi.hero { background:linear-gradient(135deg,#257de0 0%,#00b894 100%); border:0; box-shadow:0 8px 20px rgba(37,125,224,.28); }
+.gp-kpi.hero:before { display:none; }
+.gp-kpi.hero .gp-kpi-ic { background:rgba(255,255,255,.22); }
+.gp-kpi.hero .gp-kpi-l, .gp-kpi.hero .gp-kpi-s { color:rgba(255,255,255,.88); }
+.gp-kpi.hero .gp-kpi-v { color:#fff; font-variant-numeric:proportional-nums; }
+[data-baseweb="tab-highlight"] { background-color:#257de0 !important; }
+
+</style>
+"""
+st.markdown(CSS, unsafe_allow_html=True)
+
+
+# =====================================================================
+# HELPERS
+# =====================================================================
+def norm(s) -> pd.Series:
+    s = pd.Series(s, dtype=float)
+    span = s.max() - s.min()
+    return (s - s.min()) / span if span > 0 else s * 0 + 0.5
+
+
+def haversine_km(lat1, lon1, lat2, lon2):
+    p = np.pi / 180
+    a = np.sin((lat2 - lat1) * p / 2) ** 2 + np.cos(lat1 * p) * np.cos(lat2 * p) * np.sin((lon2 - lon1) * p / 2) ** 2
+    return 12742 * np.arcsin(np.sqrt(a))
+
+
+def cat_colors(cats) -> dict:
+    out, extra = {}, iter(EXTRA_COLORS * 3)
+    for c in cats:
+        out[c] = CATS.get(c) or next(extra)
+    return out
+
+
+def style(fig, height=360):
+    fig.update_layout(
+        template="plotly_white",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Inter, sans-serif", color=TEXT),
+        margin=dict(l=10, r=10, t=48, b=12),
+        height=height,
+        title_font=dict(size=15),
+        colorway=SERIES,
+    )
+    fig.update_xaxes(gridcolor="#EEF1F6", zeroline=False, color=MUTED)
+    fig.update_yaxes(gridcolor="#EEF1F6", zeroline=False, color=MUTED)
+    return fig
+
+
+def bar_chart(df, x, y, title):
+    top = df[y].max()
+    fig = px.bar(df, x=x, y=y, title=title)
+    fig.update_traces(marker_color=[RIVER if v == top else "#BFD3FB" for v in df[y]])
+    fig.update_xaxes(title=None)
+    return style(fig)
+
+
+def show(fig) -> None:
+    st.plotly_chart(fig, theme=None, **STRETCH)
+
+
+def empty_state(icon: str, title: str, text: str) -> None:
+    """Friendly placeholder instead of a bare info box."""
+    st.markdown(
+        f'<div class="gp-empty"><div class="ico">{icon}</div><div class="t">{html.escape(title)}</div>'
+        f'<div class="d">{html.escape(text)}</div></div>', unsafe_allow_html=True)
+
+
+MAP_HTML = """<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+html,body,#map{height:100%;width:100%;margin:0;padding:0;background:#EEF1F6}
+body{font-family:Inter,system-ui,-apple-system,sans-serif}
+.gp-osm{filter:grayscale(.45) saturate(.85) brightness(1.04) contrast(.95)}
+.rank{width:28px;height:28px;border-radius:50%;color:#fff;font:700 12px/24px Inter,system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 5px rgba(16,24,40,.35)}
+.legend{background:rgba(255,255,255,.95);padding:8px 10px;border-radius:10px;font-size:11px;color:#344054;box-shadow:0 1px 5px rgba(16,24,40,.2);line-height:1.55}
+.legend b{color:#101828}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.legend .bar{height:8px;width:130px;border-radius:4px;margin:5px 0 2px;background:linear-gradient(90deg,#93C5FD,#2563EB,#F59E0B,#EF4444)}
+.legend .ends{display:flex;justify-content:space-between;color:#667085}
+.leaflet-control-layers{border-radius:10px!important;border:0!important;box-shadow:0 1px 5px rgba(16,24,40,.25)!important;font-weight:600}
+.leaflet-tooltip{border-radius:8px;border:0;box-shadow:0 2px 8px rgba(16,24,40,.2);font-weight:600;color:#101828}
+</style></head><body><div id="map"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+var D = __DATA__;
+var map = L.map('map', {preferCanvas: true}).setView(D.center, D.zoom);
+var street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors', className: 'gp-osm'}).addTo(map);
+var imagery = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics'});
+var places = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19, attribution: 'Labels &copy; Esri'});
+var satellite = L.layerGroup([imagery, places]);
+L.control.layers({'Map': street, 'Satellite': satellite}, null, {position: 'topright', collapsed: true}).addTo(map);
+
+var STOPS = [[0, [147,197,253]], [0.4, [37,99,235]], [0.7, [245,158,11]], [1, [239,68,68]]];
+function heatColor(w) {
+  w = Math.max(0, Math.min(1, w));
+  for (var i = 1; i < STOPS.length; i++) {
+    if (w <= STOPS[i][0]) {
+      var a = STOPS[i-1], b = STOPS[i], t = (w - a[0]) / ((b[0] - a[0]) || 1);
+      var c = [0,1,2].map(function(k) { return Math.round(a[1][k] + (b[1][k] - a[1][k]) * t); });
+      return 'rgb(' + c.join(',') + ')';
+    }
+  }
+  return 'rgb(239,68,68)';
+}
+D.heat.forEach(function(p) {
+  var col = heatColor(p[2]);
+  [1, 0.72, 0.46, 0.24].forEach(function(k, i) {
+    L.circleMarker([p[0], p[1]], {radius: p[3] * k, stroke: false, fillColor: col, fillOpacity: 0.10 + 0.07 * i, interactive: false}).addTo(map);
+  });
+});
+D.dots.forEach(function(p) {
+  var m = L.circleMarker([p.lat, p.lon], {radius: p.r || 5, color: '#fff', weight: 1, fillColor: p.color, fillOpacity: 0.9});
+  if (p.tip) m.bindTooltip(p.tip);
+  m.addTo(map);
+});
+D.pins.forEach(function(p) {
+  var layer;
+  if (p.label) {
+    var icon = L.divIcon({className: '', html: '<div class="rank" style="background:' + p.color + '">' + p.label + '</div>', iconSize: [28, 28], iconAnchor: [14, 14]});
+    layer = L.marker([p.lat, p.lon], {icon: icon});
+  } else {
+    layer = L.circleMarker([p.lat, p.lon], {radius: p.r || 7, color: '#fff', weight: 2, fillColor: p.color || '#2563EB', fillOpacity: 1});
+  }
+  if (p.tip) layer.bindTooltip(p.tip);
+  if (p.popup) layer.bindPopup(p.popup);
+  layer.addTo(map);
+});
+var pts = [].concat(D.heat, D.pins, D.dots).map(function(p) { return Array.isArray(p) ? [p[0], p[1]] : [p.lat, p.lon]; });
+if (pts.length > 1) {
+  var bounds = L.latLngBounds(pts);
+  if (bounds.isValid() && !bounds.getSouthWest().equals(bounds.getNorthEast())) map.fitBounds(bounds, {padding: [60, 60], maxZoom: D.zoom});
+}
+if (D.legend) {
+  var lg = L.control({position: 'bottomleft'});
+  lg.onAdd = function() {
+    var d = L.DomUtil.create('div', 'legend');
+    var h = '<b>' + D.legend.title + '</b>';
+    if (D.legend.gradient) {
+      h += '<div class="bar"></div><div class="ends"><span>Low</span><span>High</span></div>';
+    } else {
+      D.legend.items.forEach(function(it) { h += '<div><i style="background:' + it[0] + '"></i>' + it[1] + '</div>'; });
+    }
+    d.innerHTML = h;
+    return d;
+  };
+  lg.addTo(map);
+}
+</script></body></html>"""
+
+
+def draw_map(center, height: int = 450, zoom: int = 14, heat=None, pins=None, dots=None, legend=None) -> None:
+    """Plain Leaflet map in an iframe of an exact height: street/satellite switch, heat blobs, pins, dots and a legend.
+    Text passed in (tip, popup, legend) must already be HTML-escaped."""
+    data = {"center": [float(center[0]), float(center[1])], "zoom": zoom, "heat": heat or [], "pins": pins or [], "dots": dots or [], "legend": legend}
+    payload = json.dumps(data, default=lambda o: o.item() if hasattr(o, "item") else str(o)).replace("</", "<\\/")
+    components.html(MAP_HTML.replace("__DATA__", payload), height=height)
+
+
+def heat_points(areas: pd.DataFrame, weights, radius: float) -> list:
+    """Heat blobs for each area: colour and size grow with the weight (0 to 1)."""
+    return [[float(la), float(lo), float(w), float(radius) * (0.7 + 0.5 * float(w))]
+            for la, lo, w in zip(areas["Latitude"], areas["Longitude"], weights)]
+
+
+def area_pins(areas: pd.DataFrame) -> list:
+    return [{"lat": float(r["Latitude"]), "lon": float(r["Longitude"]), "color": RIVER, "r": 7, "tip": html.escape(str(r["Area"])),
+             "popup": (f"<b>{html.escape(str(r['Area']))}</b><br>Visits: {float(r['Visits']):,.0f}<br>Stores: {int(r['Retail Stores'])}"
+                       f"<br>Opportunity: {float(r['Opportunity Score']):.0f}/100")} for _, r in areas.iterrows()]
+
+
+def store_dots(stores: pd.DataFrame, colors: dict, r: int = 5) -> list:
+    return [{"lat": float(x.Latitude), "lon": float(x.Longitude), "color": colors[x.Category], "r": r,
+             "tip": html.escape(f"{x.Store} ({x.Category})")} for x in sample_stores(stores).itertuples()]
+
+
+def category_legend(colors: dict, title: str = "Store category") -> dict:
+    return {"title": html.escape(title), "items": [[c, html.escape(str(k))] for k, c in list(colors.items())[:8]]}
+
+
+def panel(title: str):
+    """A bordered card that really wraps the widgets drawn inside it."""
+    key = "panel_" + re.sub(r"\W+", "_", title.lower()).strip("_")
+    try:
+        box = st.container(border=True, key=key)
+    except TypeError:  # older Streamlit without container keys
+        box = st.container(border=True)
+    box.markdown(f'<div class="gp-panel-title">{html.escape(title)}</div>', unsafe_allow_html=True)
+    return box
+
+
+
+
+def card(key: str):
+    """Bordered card without a title (styled by the panel_ key prefix)."""
+    try:
+        return st.container(border=True, key="panel_" + key)
+    except TypeError:
+        return st.container(border=True)
+
+
+def switch(options: list, key: str) -> str:
+    """Compact view switcher. Only the chosen view is drawn, which keeps pages light and short."""
+    if hasattr(st, "segmented_control"):
+        v = st.segmented_control("View", options, selection_mode="single", default=options[0], key=key, label_visibility="collapsed")
+    else:
+        v = st.radio("View", options, horizontal=True, key=key, label_visibility="collapsed")
+    return v if v in options else options[0]
+
+
+def page_header(title: str, sub: str = "") -> None:
+    """One slim row: title and one-line summary on the left, data badges on the right."""
+    mode = CTX["mode"]
+    live = "live" if mode == "Your data" else ""
+    tip = ' title="Visits, rent and trends are simulated. Upload your own files on the Data page."' if mode == "Demo data" else ""
+    badges = (f'<span class="gp-badge {live}"{tip}>{html.escape(mode)}</span>'
+              f'<span class="gp-badge">Stores: {html.escape(CTX["store_src"])}</span>'
+              f'<span class="gp-badge">{len(CTX["areas"])} areas</span>')
+    st.markdown(f'<div class="gp-head"><div><div class="gp-h1">{html.escape(title)}</div>'
+                f'<div class="gp-sub2">{html.escape(sub)}</div></div><div class="gp-badges">{badges}</div></div>',
+                unsafe_allow_html=True)
+
+
+def takeaway(text: str) -> None:
+    """One plain-language sentence. Pass text that is already HTML-escaped."""
+    st.markdown(f'<div class="gp-takeaway">💡 {text}</div>', unsafe_allow_html=True)
+
+
+def sample_stores(df: pd.DataFrame, cap: int = 1500) -> pd.DataFrame:
+    """Keep maps fast when a source returns thousands of shops."""
+    return df if len(df) <= cap else df.sample(cap, random_state=1)
+
+# =====================================================================
+# DATA LAYER
+# =====================================================================
+@st.cache_data
+def demo_areas() -> pd.DataFrame:
+    return pd.DataFrame(
+        {
+            "Area": ["Zone A", "Zone B", "Zone C", "Zone D", "Zone E"],
+            "Latitude": [26.1445, 26.1500, 26.1380, 26.1580, 26.1300],
+            "Longitude": [91.7362, 91.7450, 91.7280, 91.7320, 91.7500],
+            "Visits": [1250, 980, 1560, 740, 1120],
+            "Retail Stores": [12, 9, 15, 6, 11],
+            "Opportunity Score": [78, 65, 89, 54, 73],
+        }
+    )
+
+
+def prepare_areas(df: pd.DataFrame) -> pd.DataFrame:
+    d = df.copy()
+    for c in ["Latitude", "Longitude", "Visits"]:
+        d[c] = pd.to_numeric(d[c], errors="coerce")
+    d = d.dropna(subset=["Area", "Latitude", "Longitude", "Visits"]).drop_duplicates("Area").reset_index(drop=True)
+    d["Area"] = d["Area"].astype(str)
+    if "Retail Stores" not in d.columns:
+        d["Retail Stores"] = (d["Visits"] / 110).round()
+    d["Retail Stores"] = pd.to_numeric(d["Retail Stores"], errors="coerce").fillna(0).astype(int)
+    per_store = d["Visits"] / d["Retail Stores"].clip(lower=1)
+    if "Opportunity Score" not in d.columns:
+        d["Opportunity Score"] = (100 * (0.6 * norm(d["Visits"]) + 0.4 * norm(per_store))).round()
+    d["Opportunity Score"] = pd.to_numeric(d["Opportunity Score"], errors="coerce").fillna(50).round().astype(int)
+    if "Rent Index" not in d.columns:
+        d["Rent Index"] = (30 + 60 * norm(d["Visits"])).round()
+    d["Rent Index"] = pd.to_numeric(d["Rent Index"], errors="coerce").fillna(50).round().astype(int)
+    return d[AREA_COLS]
+
+
+@st.cache_data
+def make_hourly(areas: pd.DataFrame) -> pd.DataFrame:
+    """Simulated visits per area, day of week and hour."""
+    rng = np.random.default_rng(7)
+    hours = np.arange(24)
+
+    def profile(lunch, evening):
+        p = 0.7 * np.exp(-((hours - lunch) ** 2) / 10) + np.exp(-((hours - evening) ** 2) / 6)
+        p = np.where((hours >= 8) & (hours <= 22), p, p * 0.05)
+        return p / p.sum()
+
+    weekday, weekend = profile(12.5, 18), profile(14.5, 19)
+    day_factor = [0.9, 0.85, 0.9, 0.95, 1.1, 1.3, 1.2]
+    rows = []
+    for _, a in areas.iterrows():
+        for i, (day, f) in enumerate(zip(DAYS, day_factor)):
+            p = weekday if i < 5 else weekend
+            v = a["Visits"] * f * p * rng.normal(1, 0.06, 24)
+            rows += [(a["Area"], day, int(h), float(v[h])) for h in hours]
+    return pd.DataFrame(rows, columns=["Area", "Day", "Hour", "Visits"])
+
+
+@st.cache_data
+def make_weekly(areas: pd.DataFrame) -> pd.DataFrame:
+    """Simulated weekly visits for the last 52 weeks, with trend and yearly seasonality."""
+    rng = np.random.default_rng(11)
+    weeks = pd.date_range(end=pd.Timestamp.today().normalize(), periods=52, freq="W-MON")
+    t = np.arange(len(weeks))
+    growth = {"Zone A": 0.004, "Zone B": 0.0015, "Zone C": 0.006, "Zone D": -0.001, "Zone E": 0.003}
+    frames = []
+    for _, a in areas.iterrows():
+        g = growth.get(a["Area"], rng.uniform(-0.001, 0.006))
+        phase = rng.uniform(0, 2 * np.pi)
+        vals = a["Visits"] * 7 * 0.85 * (1 + g * t) * (1 + 0.10 * np.sin(2 * np.pi * t / 52 + phase))
+        vals = vals * rng.normal(1, 0.035, len(t))
+        frames.append(pd.DataFrame({"Area": a["Area"], "Week": weeks, "Visits": vals}))
+    return pd.concat(frames, ignore_index=True)
+
+
+@st.cache_data
+def make_stores(areas: pd.DataFrame) -> pd.DataFrame:
+    """Simulated store locations that match each area's store count."""
+    rng = np.random.default_rng(21)
+    cats = list(CATS)
+    rows = []
+    for _, a in areas.iterrows():
+        for i in range(int(a["Retail Stores"])):
+            rows.append(
+                {
+                    "Store": f'{a["Area"]} store {i + 1}',
+                    "Area": a["Area"],
+                    "Category": str(rng.choice(cats)),
+                    "Latitude": a["Latitude"] + rng.normal(0, 0.004),
+                    "Longitude": a["Longitude"] + rng.normal(0, 0.004),
+                }
+            )
+    return pd.DataFrame(rows, columns=STORE_COLS)
+
+
+def assign_area(stores: pd.DataFrame, areas: pd.DataFrame, max_km: float = 3.0) -> pd.DataFrame:
+    """Give each store the nearest area; drop stores farther than max_km from every area."""
+    if stores.empty:
+        return stores.assign(Area=pd.Series(dtype=str))[STORE_COLS]
+    d = haversine_km(
+        stores["Latitude"].to_numpy()[:, None], stores["Longitude"].to_numpy()[:, None],
+        areas["Latitude"].to_numpy()[None, :], areas["Longitude"].to_numpy()[None, :],
+    )
+    out = stores.copy()
+    out["Area"] = areas["Area"].to_numpy()[d.argmin(axis=1)]
+    return out[d.min(axis=1) <= max_km][STORE_COLS].reset_index(drop=True)
+
+
+def osm_category(tags: dict):
+    shop, amenity = tags.get("shop"), tags.get("amenity")
+    if amenity in {"cafe", "restaurant", "fast_food", "ice_cream"}:
+        return "Food & Beverage"
+    if amenity == "pharmacy" or shop in {"chemist", "pharmacy", "medical_supply", "optician", "beauty", "hairdresser", "cosmetics", "perfumery"}:
+        return "Health & Beauty"
+    if shop in {"supermarket", "convenience", "greengrocer", "grocery", "bakery", "butcher", "department_store", "kiosk", "general", "wholesale", "mall", "confectionery", "dairy"}:
+        return "Grocery"
+    if shop in {"clothes", "shoes", "boutique", "jewelry", "fashion_accessories", "bag", "tailor", "watches", "fabric"}:
+        return "Fashion"
+    if shop in {"electronics", "mobile_phone", "computer", "hifi", "electrical", "appliance", "telecommunication"}:
+        return "Electronics"
+    if shop in {"furniture", "hardware", "doityourself", "houseware", "kitchen", "interior_decoration", "bed", "carpet", "curtain", "paint"}:
+        return "Home & Furniture"
+    if shop:
+        return "Other retail"
+    return None
+
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def fetch_osm(south: float, west: float, north: float, east: float) -> pd.DataFrame:
+    """Every shop and eatery OpenStreetMap has in the box. Raises on failure so errors are not cached."""
+    bbox = f"{south},{west},{north},{east}"
+    query = (
+        f'[out:json][timeout:60];(nwr["shop"]({bbox});'
+        f'nwr["amenity"~"^(cafe|restaurant|fast_food|ice_cream|pharmacy)$"]({bbox}););out center 8000;'
+    )
+    r, last = None, None
+    for url in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"):
+        try:
+            r = requests.post(url, data={"data": query}, timeout=75,
+                              headers={"User-Agent": "GeoPulse/1.0 (retail analytics demo)"})
+            r.raise_for_status()
+            break
+        except Exception as exc:
+            r, last = None, exc
+    if r is None:
+        raise last
+    rows = []
+    for el in r.json().get("elements", []):
+        tags = el.get("tags", {})
+        cat = osm_category(tags)
+        lat = el.get("lat", (el.get("center") or {}).get("lat"))
+        lon = el.get("lon", (el.get("center") or {}).get("lon"))
+        if cat and lat is not None and lon is not None:
+            rows.append({"Store": tags.get("name") or f"{cat} store", "Category": cat, "Latitude": lat, "Longitude": lon})
+    if not rows:
+        raise ValueError("No stores returned for this area")
+    return pd.DataFrame(rows, columns=["Store", "Category", "Latitude", "Longitude"]).drop_duplicates(["Store", "Latitude", "Longitude"])
+
+
+GUWAHATI_BBOX = (26.05, 91.58, 26.25, 91.92)  # south, west, north, east
+
+
+def label_area(stores: pd.DataFrame, areas: pd.DataFrame, max_km: float = 3.0) -> pd.DataFrame:
+    """Keep every retailer. Name its nearest study area, or 'Outside study areas' if none is within max_km."""
+    if stores.empty:
+        return stores.assign(Area=pd.Series(dtype=str))[STORE_COLS]
+    d = haversine_km(
+        stores["Latitude"].to_numpy()[:, None], stores["Longitude"].to_numpy()[:, None],
+        areas["Latitude"].to_numpy()[None, :], areas["Longitude"].to_numpy()[None, :],
+    )
+    out = stores.copy()
+    out["Area"] = np.where(d.min(axis=1) <= max_km, areas["Area"].to_numpy()[d.argmin(axis=1)], "Outside study areas")
+    return out[STORE_COLS].reset_index(drop=True)
+
+
+# Google Places (New) Text Search. Needs a key with billing enabled; every request is billed by Google.
+GOOGLE_URL = "https://places.googleapis.com/v1/places:searchText"
+GOOGLE_QUERIES = {
+    "Grocery": ["supermarket", "grocery store", "convenience store"],
+    "Fashion": ["clothing store", "shoe store", "jewelry store"],
+    "Electronics": ["electronics store", "mobile phone shop"],
+    "Food & Beverage": ["restaurant", "cafe"],
+    "Health & Beauty": ["pharmacy", "beauty salon"],
+    "Home & Furniture": ["furniture store", "hardware store"],
+}
+GOOGLE_PAGES = 3
+
+
+def google_request_estimate(n_areas: int) -> int:
+    return n_areas * sum(len(v) for v in GOOGLE_QUERIES.values()) * GOOGLE_PAGES
+
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def fetch_google_places(api_key: str, centers: tuple, radius_m: int = 3000) -> pd.DataFrame:
+    """Retailers around each area centre. The key is sent in a header, never in the URL."""
+    headers = {
+        "Content-Type": "application/json",
+        "X-Goog-Api-Key": api_key,
+        "X-Goog-FieldMask": "places.id,places.displayName,places.location,nextPageToken",
+    }
+    seen, rows = set(), []
+    for cat, terms in GOOGLE_QUERIES.items():
+        for term in terms:
+            for lat, lon in centers:
+                token = None
+                for _ in range(GOOGLE_PAGES):
+                    body = {"textQuery": term, "pageSize": 20,
+                            "locationBias": {"circle": {"center": {"latitude": lat, "longitude": lon}, "radius": float(radius_m)}}}
+                    if token:
+                        body["pageToken"] = token
+                    r = requests.post(GOOGLE_URL, json=body, headers=headers, timeout=20)
+                    if r.status_code != 200:
+                        try:
+                            msg = r.json().get("error", {}).get("message", r.reason)
+                        except Exception:
+                            msg = r.reason
+                        raise RuntimeError(f"Google returned {r.status_code}: {msg}")
+                    data = r.json()
+                    for pl in data.get("places", []):
+                        pid = pl.get("id")
+                        loc = pl.get("location") or {}
+                        if pid in seen or "latitude" not in loc:
+                            continue
+                        seen.add(pid)
+                        rows.append({"Store": (pl.get("displayName") or {}).get("text") or f"{cat} store", "Category": cat,
+                                     "Latitude": loc["latitude"], "Longitude": loc["longitude"]})
+                    token = data.get("nextPageToken")
+                    if not token:
+                        break
+    if not rows:
+        raise ValueError("Google returned no places for these areas")
+    return pd.DataFrame(rows, columns=["Store", "Category", "Latitude", "Longitude"])
+
+
+# ---- uploads ----
+ALIASES = {
+    "lat": "Latitude", "lng": "Longitude", "lon": "Longitude", "long": "Longitude",
+    "stores": "Retail Stores", "opportunity": "Opportunity Score", "rent": "Rent Index",
+}
+
+
+def canon_cols(df: pd.DataFrame, wanted: list) -> pd.DataFrame:
+    by_lower = {w.lower(): w for w in wanted}
+    ren = {}
+    for c in df.columns:
+        key = str(c).strip().lower().replace("_", " ")
+        target = by_lower.get(key) or ALIASES.get(key)
+        if target in wanted:
+            ren[c] = target
+    return df.rename(columns=ren)
+
+
+def read_upload(file, wanted, required):
+    """Return (DataFrame or None, error message or None)."""
+    try:
+        df = pd.read_csv(file)
+    except Exception as exc:
+        return None, f"Could not read {file.name}: {exc}"
+    df = canon_cols(df, wanted)
+    missing = [c for c in required if c not in df.columns]
+    if missing:
+        return None, f'{file.name} is missing column(s): {", ".join(missing)}. Found: {", ".join(map(str, df.columns))}.'
+    return df, None
+
+
+def normalize_stores(df: pd.DataFrame, areas: pd.DataFrame) -> pd.DataFrame:
+    d = df.copy()
+    for c in ["Latitude", "Longitude"]:
+        d[c] = pd.to_numeric(d[c], errors="coerce")
+    d = d.dropna(subset=["Latitude", "Longitude"]).reset_index(drop=True)
+    if "Store" not in d.columns:
+        d["Store"] = [f"Store {i + 1}" for i in range(len(d))]
+    d["Category"] = d["Category"].fillna("Other").astype(str)
+    if "Area" not in d.columns:
+        return assign_area(d, areas, max_km=50)
+    d["Area"] = d["Area"].astype(str)
+    return d[STORE_COLS]
+
+
+def prepare_weekly(df: pd.DataFrame) -> pd.DataFrame:
+    d = df.copy()
+    d["Week"] = pd.to_datetime(d["Week"], errors="coerce")
+    d["Visits"] = pd.to_numeric(d["Visits"], errors="coerce")
+    d["Area"] = d["Area"].astype(str)
+    return d.dropna(subset=["Week", "Visits"]).sort_values(["Area", "Week"]).reset_index(drop=True)
+
+
+def prepare_hourly(df: pd.DataFrame) -> pd.DataFrame:
+    d = df.copy()
+    d["Hour"] = pd.to_numeric(d["Hour"], errors="coerce")
+    d["Visits"] = pd.to_numeric(d["Visits"], errors="coerce")
+    d["Day"] = d["Day"].astype(str).str.strip().str[:3].str.title()
+    d["Area"] = d["Area"].astype(str)
+    d = d.dropna(subset=["Hour", "Visits"])
+    d["Hour"] = d["Hour"].astype(int)
+    return d[d["Day"].isin(DAYS) & d["Hour"].between(0, 23)].reset_index(drop=True)
+
+
+def load_data(source: str, api_key: str = "") -> dict:
+    up = st.session_state.get("upload", {})
+    notes = []
+    if "areas" in up:
+        areas, mode = prepare_areas(up["areas"]), "Your data"
+    else:
+        areas, mode = prepare_areas(demo_areas()), "Demo data"
+
+    all_stores = None
+    if "stores" in up:
+        stores, store_src = normalize_stores(up["stores"], areas), "Uploaded"
+    elif source.startswith("OpenStreetMap"):
+        try:
+            with st.spinner("Loading every Guwahati retailer from OpenStreetMap"):
+                if mode == "Demo data":
+                    bounds = GUWAHATI_BBOX
+                else:
+                    bounds = (round(areas["Latitude"].min() - 0.05, 4), round(areas["Longitude"].min() - 0.05, 4),
+                              round(areas["Latitude"].max() + 0.05, 4), round(areas["Longitude"].max() + 0.05, 4))
+                raw = fetch_osm(*bounds)
+                stores, all_stores = assign_area(raw, areas), label_area(raw, areas)
+            if all_stores.empty:
+                raise ValueError("no stores returned")
+            store_src = "OpenStreetMap"
+        except Exception as exc:
+            notes.append(f"Could not load OpenStreetMap retailers ({exc}). Showing simulated stores instead.")
+            stores, store_src, all_stores = make_stores(areas), "Simulated", None
+    elif source.startswith("Google"):
+        if not api_key:
+            notes.append("Add your Google Places API key under Data source in the sidebar to load retailers from Google. Showing simulated stores for now.")
+            stores, store_src = make_stores(areas), "Simulated"
+        else:
+            try:
+                with st.spinner("Loading retailers from Google Places (first load can take a minute)"):
+                    centers = tuple((round(float(a), 5), round(float(o), 5)) for a, o in zip(areas["Latitude"], areas["Longitude"]))
+                    raw = fetch_google_places(api_key, centers)
+                    stores, all_stores = assign_area(raw, areas), label_area(raw, areas)
+                if all_stores.empty:
+                    raise ValueError("no stores returned")
+                store_src = "Google Places"
+            except Exception as exc:
+                notes.append(f"Could not load Google Places retailers ({exc}). Showing simulated stores instead.")
+                stores, store_src, all_stores = make_stores(areas), "Simulated", None
+    else:
+        stores, store_src = make_stores(areas), "Simulated"
+    if all_stores is None:
+        all_stores = stores.copy()
+
+    counts = stores.groupby("Area").size()
+    areas = areas.copy()
+    areas["Retail Stores"] = areas["Area"].map(counts).fillna(0).astype(int)
+
+    weekly = prepare_weekly(up["weekly"]) if "weekly" in up else make_weekly(areas)
+    hourly = prepare_hourly(up["hourly"]) if "hourly" in up else make_hourly(areas)
+    return {"areas": areas, "stores": stores, "all_stores": all_stores, "weekly": weekly, "hourly": hourly,
+            "mode": mode, "store_src": store_src, "notes": notes}
+
+
+# =====================================================================
+# ANALYTICS
+# =====================================================================
+def score_areas(areas: pd.DataFrame, w_demand=40, w_gap=40, w_base=20) -> pd.DataFrame:
+    """Weighted site score: demand, under-served gap (visits per store) and baseline opportunity."""
+    d = areas.copy()
+    d["Visits per Store"] = d["Visits"] / d["Retail Stores"].clip(lower=1)
+    total = (w_demand + w_gap + w_base) or 1
+    d["Site Score"] = 100 * (
+        w_demand * norm(d["Visits"]) + w_gap * norm(d["Visits per Store"]) + w_base * norm(d["Opportunity Score"])
+    ) / total
+    d["Rank"] = d["Site Score"].rank(ascending=False, method="first").astype(int)
+    return d.sort_values("Rank").reset_index(drop=True)
+
+
+BUDGET_WEIGHTS = {"Low": (0.35, 0.35, 0.30), "Medium": (0.45, 0.40, 0.15), "High": (0.50, 0.50, 0.0)}
+
+
+def recommend(areas: pd.DataFrame, stores: pd.DataFrame, category: str, budget: str) -> pd.DataFrame:
+    """Rank areas for opening a store of one category: demand, category gap and rent."""
+    d = areas.copy()
+    n_cat = stores[stores["Category"] == category].groupby("Area").size()
+    d["Category Stores"] = d["Area"].map(n_cat).fillna(0).astype(int)
+    d["Visits per Category Store"] = d["Visits"] / (d["Category Stores"] + 1)
+    w_demand, w_gap, w_rent = BUDGET_WEIGHTS[budget]
+    d["Score"] = 100 * (
+        w_demand * norm(d["Visits"]) + w_gap * norm(d["Visits per Category Store"]) + w_rent * (1 - norm(d["Rent Index"]))
+    )
+    return d.sort_values("Score", ascending=False).reset_index(drop=True)
+
+
+def why_text(r: pd.Series, category: str, mean_rent: float) -> str:
+    n = int(r["Category Stores"])
+    existing = f"No {category} stores yet" if n == 0 else f'{n} {category} store{"s" if n != 1 else ""} today'
+    if r["Rent Index"] > 1.1 * mean_rent:
+        rent = "higher than average"
+    elif r["Rent Index"] < 0.9 * mean_rent:
+        rent = "lower than average"
+    else:
+        rent = "about average"
+    return f'{r["Visits"]:,.0f} visits on a typical day. {existing}, or {r["Visits per Category Store"]:,.0f} visits per store. Rent is {rent}.'
+
+
+def seasonal_feats(idx, seasonal: bool) -> np.ndarray:
+    t = np.asarray(idx, dtype=float)
+    cols = [t / 52.0]
+    if seasonal:
+        for k in (1, 2):
+            cols += [np.sin(2 * np.pi * k * t / 52), np.cos(2 * np.pi * k * t / 52)]
+    return np.column_stack(cols)
+
+
+def mape(actual, pred) -> float:
+    return float(np.mean(np.abs((actual - pred) / actual)) * 100)
+
+
+def evaluate_models(y: np.ndarray):
+    """Hold out the last weeks, fit on the rest and compare error (MAPE) across models."""
+    n = len(y)
+    hold = max(2, min(8, n // 4))
+    train, test = y[:-hold], y[-hold:]
+    future = np.arange(len(train), n)
+    scores = {"Last value (baseline)": mape(test, np.repeat(train[-1], hold))}
+    lin = Ridge(alpha=0.1).fit(seasonal_feats(np.arange(len(train)), False), train)
+    scores["Linear trend"] = mape(test, lin.predict(seasonal_feats(future, False)))
+    if n >= 40:
+        sea = Ridge(alpha=0.1).fit(seasonal_feats(np.arange(len(train)), True), train)
+        scores["Seasonal ridge"] = mape(test, sea.predict(seasonal_feats(future, True)))
+    return scores, hold
+
+
+def forecast(area: str, horizon: int, uplift: float = 0.0):
+    w = CTX["weekly"]
+    h = w[w["Area"] == area].sort_values("Week").reset_index(drop=True)
+    y = h["Visits"].to_numpy(dtype=float)
+    scores, hold = evaluate_models(y)
+    candidates = {k: v for k, v in scores.items() if not k.startswith("Last")}
+    chosen = min(candidates, key=candidates.get)
+    seasonal = chosen == "Seasonal ridge"
+    model = Ridge(alpha=0.1).fit(seasonal_feats(np.arange(len(y)), seasonal), y)
+    sigma = float(np.std(y - model.predict(seasonal_feats(np.arange(len(y)), seasonal))))
+    fx = np.arange(len(y), len(y) + horizon)
+    fy = model.predict(seasonal_feats(fx, seasonal)) * (1 + uplift)
+    dates = h["Week"].iloc[-1] + pd.to_timedelta(7 * np.arange(1, horizon + 1), unit="D")
+    fc = pd.DataFrame({"Week": dates, "Forecast": fy, "Low": fy - 1.28 * sigma, "High": fy + 1.28 * sigma})
+    return h, fc, scores, hold, chosen
+
+
+
+# =====================================================================
+# PAGES (focused set: five pages, each built to fit one screen)
+# =====================================================================
+def kpi_card(icon: str, label: str, value: str, sub: str, tone: str, hero: bool = False) -> None:
+    st.markdown(f'<div class="gp-kpi {tone}{" hero" if hero else ""}"><div class="gp-kpi-ic">{icon}</div><div>'
+                f'<div class="gp-kpi-l">{html.escape(label)}</div><div class="gp-kpi-v">{html.escape(value)}</div>'
+                f'<div class="gp-kpi-s">{html.escape(sub)}</div></div></div>', unsafe_allow_html=True)
+
+
+def page_overview():
+    areas, weekly, stores = CTX["areas"], CTX["weekly"], CTX["stores"]
+    scored = score_areas(areas)
+    lead = scored.iloc[0]
+    sub = f'{lead["Area"]} leads on site score ({lead["Site Score"]:.0f}/100).'
+    if not stores.empty:
+        sub += f' {stores["Category"].value_counts().idxmax()} is the most common store type.'
+    page_header("Overview", sub)
+
+    k = st.columns(4, gap="small")
+    with k[0]:
+        kpi_card("👣", "Daily visits", f'{areas["Visits"].sum():,.0f}', f"across {len(areas)} areas", "blue")
+    with k[1]:
+        kpi_card("🏪", "Retail stores", f'{int(areas["Retail Stores"].sum()):,}', f'{stores["Category"].nunique() if not stores.empty else 0} categories', "teal")
+    with k[2]:
+        kpi_card("🎯", "Average opportunity", f'{areas["Opportunity Score"].mean():.0f} / 100', f'best area scores {areas["Opportunity Score"].max():.0f}', "amber")
+    with k[3]:
+        kpi_card("🏆", "Top area", str(lead["Area"]), f'site score {lead["Site Score"]:.0f} / 100', "plum", hero=True)
+
+    left, right = st.columns([1.45, 1], gap="medium")
+    with left, panel("Where visits concentrate"):
+        top_v = max(float(areas["Visits"].max()), 1.0)
+        draw_map([areas["Latitude"].mean(), areas["Longitude"].mean()], height=440, zoom=14,
+                 heat=heat_points(areas, areas["Visits"] / top_v, 44), pins=area_pins(areas),
+                 legend={"title": "Daily visits", "gradient": True})
+
+    with right, card("overview_side"):
+        t1, t2, t3 = st.tabs(["Top areas", "Categories", "Weekly trend"])
+        with t1:
+            top = areas.sort_values("Visits", ascending=False).head(8).sort_values("Visits")
+            fig = px.bar(top, x="Visits", y="Area", orientation="h", text="Visits")
+            fig.update_traces(marker_color=[RIVER if v == top["Visits"].max() else "#A9C2F8" for v in top["Visits"]],
+                              texttemplate="%{text:,.0f}", textposition="outside", cliponaxis=False)
+            try:
+                fig.update_traces(marker_cornerradius=8)
+            except Exception:
+                pass
+            fig.update_layout(showlegend=False, xaxis_title=None, yaxis_title=None, bargap=.35)
+            fig.update_xaxes(showgrid=False, showticklabels=False)
+            show(style(fig, 395).update_layout(margin=dict(l=0, r=40, t=6, b=0)))
+        with t2:
+            if stores.empty:
+                st.caption("No store data for the current filters.")
+            else:
+                cat = stores.groupby("Category").size().reset_index(name="Stores").sort_values("Stores", ascending=False)
+                colors = cat_colors(list(cat["Category"]))
+                fig = px.pie(cat, names="Category", values="Stores", hole=.64, color="Category", color_discrete_map=colors)
+                fig.update_traces(textposition="inside", textinfo="percent", marker=dict(line=dict(color="#FFFFFF", width=3)))
+                fig.update_layout(legend=dict(orientation="h", x=.5, xanchor="center", y=-.02, font=dict(size=11)),
+                                  margin=dict(l=0, r=0, t=4, b=0), height=395,
+                                  annotations=[dict(text=f"<b>{len(stores):,}</b><br><sup>stores</sup>", x=.5, y=.5, showarrow=False, font=dict(size=24, color=TEXT))])
+                st.plotly_chart(fig, theme=None, **STRETCH)
+        with t3:
+            if weekly.empty:
+                st.caption("No weekly data for the current filters.")
+            else:
+                total = weekly.groupby("Week", as_index=False)["Visits"].sum()
+                fig = px.area(total, x="Week", y="Visits")
+                fig.update_traces(line=dict(color=RIVER, width=3, shape="spline"), fillcolor="rgba(37,99,235,.12)")
+                fig.update_xaxes(title=None)
+                fig.update_yaxes(title=None)
+                show(style(fig, 395).update_layout(margin=dict(l=0, r=0, t=6, b=0)))
+
+
+# ---------------------------------------------------------------- Explore
+def page_explore():
+    page_header("Explore", "The map, the busiest hours and the competition in the selected areas.")
+    view = switch(["Heatmap", "Peak hours", "Competitors"], "explore_view")
+    {"Heatmap": explore_heatmap, "Peak hours": explore_peak, "Competitors": explore_competitors}[view]()
+
+
+def explore_heatmap():
+    areas, stores = CTX["areas"], CTX["stores"]
+    left, right = st.columns([3.2, 1], gap="medium")
+    with right, card("heat_ctrl"):
+        metric = st.selectbox("Heat intensity", ["Visits", "Opportunity Score"])
+        radius = st.slider("Radius", 10, 60, 30)
+        show_areas = st.toggle("Area pins", value=True)
+        show_stores = st.toggle("Stores", value=False)
+        st.caption("Blue is lighter traffic. Amber and red are heavier.")
+    with left, card("heat_map"):
+        weights = areas[metric] / max(float(areas[metric].max()), 1.0)
+        dots, legend = [], {"title": html.escape(metric), "gradient": True}
+        if show_stores and not stores.empty:
+            colors = cat_colors(sorted(stores["Category"].unique()))
+            dots, legend = store_dots(stores, colors, 4), category_legend(colors)
+        draw_map([areas["Latitude"].mean(), areas["Longitude"].mean()], height=580, zoom=14,
+                 heat=heat_points(areas, weights, radius * 1.6), pins=area_pins(areas) if show_areas else [], dots=dots, legend=legend)
+
+
+def explore_peak():
+    h = CTX["hourly"]
+    h = h[h["Area"].isin(CTX["areas"]["Area"])]
+    if h.empty:
+        empty_state("🕒", "No hourly data for these areas", "Upload an hourly file on the Data page, or pick other areas in the sidebar.")
+        return
+    grid = h.pivot_table(index="Day", columns="Hour", values="Visits", aggfunc="sum").reindex(DAYS)
+    shown = grid[[c for c in grid.columns if 7 <= c <= 23]]  # hide the empty night hours
+    top = grid.stack().sort_values(ascending=False).head(3)
+    daily = h.groupby("Day")["Visits"].sum().reindex(DAYS).fillna(0)
+    wk = daily[DAYS[:5]].mean()
+    uplift = f"{daily[DAYS[5:]].mean() / wk - 1:+.0%}" if wk > 0 else "n/a"
+    weekday, weekend = shown.loc[DAYS[:5]].mean(), shown.loc[DAYS[5:]].mean()
+    peak_h = int(grid.sum().idxmax())
+    d0, h0 = top.index[0]
+
+    left, right = st.columns([2.4, 1], gap="medium")
+    with left:
+        with panel("A typical day: weekdays vs weekends"):
+            fig = go.Figure()
+            fig.add_trace(go.Scatter(x=shown.columns, y=weekday.values, name="Weekday", mode="lines", line=dict(color=RIVER, width=3, shape="spline"),
+                                     fill="tozeroy", fillcolor="rgba(37,99,235,.10)"))
+            fig.add_trace(go.Scatter(x=shown.columns, y=weekend.values, name="Weekend", mode="lines", line=dict(color=GOLD, width=3, shape="spline")))
+            fig.add_vline(x=peak_h, line_dash="dot", line_color=GAMOSA, annotation_text=f"Peak {peak_h:02d}:00", annotation_position="top")
+            fig.update_xaxes(dtick=1, title=None, tickformat="d")
+            fig.update_yaxes(title="Avg visits per hour")
+            fig.update_layout(legend=dict(orientation="h", y=1.14, x=0))
+            show(style(fig, 235).update_layout(margin=dict(l=0, r=0, t=26, b=0)))
+        with panel("Every day and hour"):
+            fig = px.imshow(shown, aspect="auto", color_continuous_scale=["#FFF7E6", GOLD, GAMOSA], labels=dict(x="Hour", y="", color="Visits"))
+            fig.update_xaxes(dtick=1, side="bottom")
+            fig.update_layout(coloraxis_showscale=False)
+            show(style(fig, 190).update_layout(margin=dict(l=0, r=0, t=4, b=0)))
+    with right:
+        st.metric("Busiest slot", f"{d0} {h0:02d}:00", help="Highest visits in any single day and hour")
+        st.metric("Busiest day", str(daily.idxmax()))
+        st.metric("Weekend vs weekday", uplift, help="Average weekend day compared with the average weekday")
+        with card("peak_top"):
+            st.markdown('<div class="gp-panel-title">Top 3 slots</div>', unsafe_allow_html=True)
+            for i, ((day, hour), v) in enumerate(top.items(), 1):
+                st.markdown(f"**{i}. {day} {hour:02d}:00**  \n<span style='color:#667085'>about {v:,.0f} visits</span>", unsafe_allow_html=True)
+
+
+def explore_competitors():
+    stores, areas = CTX["stores"], CTX["areas"]
+    view = stores[stores["Area"].isin(areas["Area"])]
+    if view.empty:
+        empty_state("🏪", "No stores match these filters", "Add a category or an area in the sidebar to see competitors.")
+        return
+    colors = cat_colors(sorted(view["Category"].unique()))
+    counts = view.groupby("Area").size().rename("Stores").reset_index()
+    crowded = counts.loc[counts["Stores"].idxmax()]
+
+    left, right = st.columns([1.5, 1], gap="medium")
+    with left, panel("Store locations by category"):
+        draw_map([view["Latitude"].mean(), view["Longitude"].mean()], height=470, zoom=15,
+                 dots=store_dots(view, colors, 6), legend=category_legend(colors))
+        if len(view) > 1500:
+            st.caption(f"Showing 1,500 of {len(view):,} stores to keep the map fast. Charts use all of them.")
+    with right:
+        k = st.columns(2)
+        k[0].metric("Stores", f"{len(view):,}")
+        k[1].metric("Most crowded", f'{crowded["Area"]}', help=f'{int(crowded["Stores"])} stores')
+        with panel("Stores by area"):
+            by_cat = view.groupby(["Area", "Category"]).size().rename("Stores").reset_index()
+            fig = px.bar(by_cat, x="Area", y="Stores", color="Category", color_discrete_map=colors)
+            fig.update_xaxes(title=None)
+            fig.update_layout(legend=dict(orientation="h", y=-0.25, x=0, title=None, font=dict(size=11)))
+            show(style(fig, 300).update_layout(margin=dict(l=0, r=0, t=6, b=0)))
+
+
+# ---------------------------------------------------------------- Where to open
+def page_where():
+    areas, stores = CTX["areas"], CTX["stores"]
+    cats = sorted(stores["Category"].unique()) or list(CATS)
+    page_header("Where to open", "Rank areas for a new store, then check whether it would pay.")
+    view = switch(["Best areas", "Profit check"], "where_view")
+    if view == "Best areas":
+        where_rank(areas, stores, cats)
+    else:
+        where_profit(areas, stores, cats)
+
+
+def where_rank(areas, stores, cats):
+    left, right = st.columns([1, 2.1], gap="medium")
+    with left, card("where_ctrl"):
+        category = st.selectbox("Business type", cats)
+        budget = st.radio("Rent budget", ["Low", "Medium", "High"], index=1, horizontal=True,
+                          help="Low budgets favor areas with lower rent. High budgets ignore rent.")
+    ranked = recommend(areas, stores, category, budget)
+    mean_rent = areas["Rent Index"].mean()
+    with left, panel("Fit score"):
+        fig = bar_chart(ranked.head(8), "Area", "Score", "").update_layout(title=None, margin=dict(l=0, r=0, t=6, b=0))
+        show(style(fig, 250).update_layout(margin=dict(l=0, r=0, t=6, b=0)))
+    with right:
+        labels = ["Best fit", "Second choice", "Third choice"]
+        for i, col in enumerate(st.columns(min(3, len(ranked)), gap="small")):
+            r = ranked.iloc[i]
+            col.markdown(
+                f'<div class="gp-pick{" first" if i == 0 else ""}"><div class="gp-pick-top">{labels[i]}</div>'
+                f'<div class="gp-name">{html.escape(r["Area"])}</div>'
+                f'<div class="gp-score">{r["Score"]:.0f}<span>/100</span></div>'
+                f'<div class="gp-why">{html.escape(why_text(r, category, mean_rent))}</div></div>', unsafe_allow_html=True)
+        with panel("Ranked areas on the map"):
+            pins = [{"lat": float(r["Latitude"]), "lon": float(r["Longitude"]), "label": str(i + 1), "color": RIVER if i < 3 else "#98A2B3",
+                     "tip": f'{i + 1}. {html.escape(str(r["Area"]))} · {r["Score"]:.0f}/100'} for i, r in ranked.iterrows()]
+            draw_map([ranked["Latitude"].mean(), ranked["Longitude"].mean()], height=300, zoom=14, pins=pins)
+
+
+def where_profit(areas, stores, cats):
+    a = areas.set_index("Area")
+    left, right = st.columns([1, 1.25], gap="medium")
+    with left, card("profit_in"):
+        c1, c2 = st.columns(2)
+        area = c1.selectbox("Area", list(a.index))
+        cat = c2.selectbox("Business type", cats)
+        conv = st.slider("Visitors who buy (%)", 1.0, 15.0, 4.0, 0.5)
+        s1, s2 = st.columns(2)
+        spend = s1.number_input("Average spend (₹)", 50, 5000, 350, 25)
+        cost = s2.number_input("Monthly running cost (₹)", 10000, 1000000, 120000, 5000)
+    n = int(((stores["Area"] == area) & (stores["Category"] == cat)).sum())
+    customers = a.loc[area, "Visits"] / (n + 1) * conv / 100
+    revenue = customers * spend * 30
+    profit = revenue - cost
+    breakeven = cost / (spend * 30)
+    with right:
+        r1 = st.columns(2)
+        r1[0].metric("Customers per day", f"{customers:,.0f}")
+        r1[1].metric("Break-even customers/day", f"{breakeven:,.0f}")
+        r2 = st.columns(2)
+        r2[0].metric("Monthly revenue", f"₹{revenue:,.0f}")
+        r2[1].metric("Monthly profit", f"₹{profit:,.0f}")
+        if profit >= 0:
+            st.success(f"At these assumptions a {cat} store in {area} covers its costs, with {n} similar store(s) nearby today.")
+        else:
+            st.warning(f"At these assumptions a {cat} store in {area} needs about {breakeven:,.0f} customers a day to break even.")
+        st.caption("Estimate only: the area's daily visits are shared equally between existing stores of that type and the new one.")
+
+
+# ---------------------------------------------------------------- Compare & forecast
+def page_compare():
+    page_header("Compare & forecast", "Put areas side by side, then see where weekly visits are heading.")
+    view = switch(["Compare areas", "Forecast"], "cmp_view")
+    compare_view() if view == "Compare areas" else forecast_view()
+
+
+def compare_view():
+    a = CTX["areas"].set_index("Area")
+    names = list(a.index)
+    if len(names) < 2:
+        st.info("Select at least two areas in the sidebar to compare them.")
+        return
+    pick = st.multiselect("Areas to compare (up to 3)", names, default=names[:3], max_selections=3)
+    if len(pick) < 2:
+        st.info("Pick at least two areas to compare.")
+        return
+    left, right = st.columns([1, 1.1], gap="medium")
+    with left, panel("Shape of each area (100 = highest)"):
+        metrics = ["Visits", "Retail Stores", "Opportunity Score", "Rent Index"]
+        scaled = a[metrics].apply(lambda s: 100 * s / max(s.max(), 1))
+        fig = go.Figure()
+        for i, n in enumerate(pick):
+            v = scaled.loc[n].tolist()
+            fig.add_trace(go.Scatterpolar(r=v + v[:1], theta=metrics + metrics[:1], name=n, fill="toself", line_color=SERIES[i], opacity=0.6))
+        fig.update_layout(height=340, margin=dict(l=40, r=40, t=14, b=34), legend=dict(orientation="h", y=-0.12))
+        st.plotly_chart(fig, theme=None, **STRETCH)
+    with right, panel("Side by side"):
+        rows = {"Daily visits": ("Visits", "{:,.0f}"), "Retail stores": ("Retail Stores", "{:,.0f}"),
+                "Opportunity (0-100)": ("Opportunity Score", "{:,.0f}"), "Rent index": ("Rent Index", "{:,.0f}")}
+        tbl = pd.DataFrame({n: [fmt.format(a.loc[n, col]) for col, fmt in rows.values()] for n in pick}, index=list(rows))
+        st.dataframe(tbl, **STRETCH)
+        best = a.loc[pick, "Opportunity Score"].idxmax()
+        cheap = a.loc[pick, "Rent Index"].idxmin()
+        takeaway(f"{html.escape(str(best))} has the highest opportunity score"
+                 + (f", and {html.escape(str(cheap))} has the lowest rent." if cheap != best else " and also the lowest rent."))
+
+
+def forecast_view():
+    c1, c2, c3 = st.columns([1.2, 1, 1])
+    area = c1.selectbox("Area", list(CTX["areas"]["Area"]))
+    horizon = c2.slider("Weeks to project", 2, 12, 4)
+    uplift = c3.slider("Scenario adjustment (%)", -20, 30, 0, help="Applies a flat increase or decrease to the projection.") / 100
+    w = CTX["weekly"]
+    if len(w[w["Area"] == area]) < 8:
+        st.info("This area has fewer than 8 weeks of history. Widen the time window in the sidebar or upload more weekly data.")
+        return
+    hist, fc, scores, hold, chosen = forecast(area, horizon, uplift)
+    left, right = st.columns([2.4, 1], gap="medium")
+    with left, panel(f"{area}: weekly visits and projection"):
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(x=list(fc["Week"]) + list(fc["Week"])[::-1], y=list(fc["High"]) + list(fc["Low"])[::-1],
+                                 fill="toself", fillcolor="rgba(20,184,166,0.16)", line=dict(width=0), hoverinfo="skip", name="80% range"))
+        fig.add_trace(go.Scatter(x=hist["Week"], y=hist["Visits"], mode="lines", name="Actual", line=dict(color=RIVER, width=2.5)))
+        fig.add_trace(go.Scatter(x=[hist["Week"].iloc[-1]] + list(fc["Week"]), y=[hist["Visits"].iloc[-1]] + list(fc["Forecast"]),
+                                 mode="lines+markers", name="Projection", line=dict(color=TEA, dash="dash", width=2.5)))
+        fig.update_layout(title=None, legend=dict(orientation="h", y=1.1, x=0))
+        fig.update_yaxes(title="Visits per week")
+        show(style(fig, 330).update_layout(margin=dict(l=0, r=0, t=30, b=0)))
+    recent, projected = hist["Visits"].tail(horizon).sum(), fc["Forecast"].sum()
+    with right:
+        st.metric(f"Last {horizon} weeks", f"{recent:,.0f}")
+        st.metric(f"Next {horizon} weeks", f"{projected:,.0f}")
+        st.metric("Change", f"{projected / recent - 1:+.1%}", delta=f"{projected - recent:+,.0f} visits")
+        st.caption(f"Model: {chosen}, the lowest error ({scores[chosen]:.1f}% MAPE) when tested on the last {hold} weeks.")
+
+
+# ---------------------------------------------------------------- Data
+def page_data():
+    up = st.session_state.get("upload", {})
+    page_header("Data", "Use your own files, grab templates, or read how the numbers are made.")
+    view = switch(["Upload", "Templates", "About the numbers"], "data_view")
+    if view == "Upload":
+        st.caption(("Using your uploaded files: " + ", ".join(up.keys()) + ".") if up else "Using the built-in demo data. Only the areas file is required. Retailer source is under Data source in the sidebar.")
+        c1, c2 = st.columns(2, gap="medium")
+        f_areas = c1.file_uploader("Areas (required)", type="csv", key="u_areas", help="Area, Latitude, Longitude, Visits. Optional: Retail Stores, Opportunity Score, Rent Index")
+        f_stores = c2.file_uploader("Stores", type="csv", key="u_stores", help="Store, Category, Latitude, Longitude. Optional: Area")
+        f_weekly = c1.file_uploader("Weekly visits", type="csv", key="u_weekly", help="Area, Week, Visits")
+        f_hourly = c2.file_uploader("Hourly visits", type="csv", key="u_hourly", help="Area, Day, Hour, Visits (Day is Mon to Sun)")
+        b1, b2, _ = st.columns([1, 1, 2])
+        if b1.button("Use these files", **STRETCH):
+            if f_areas is None:
+                st.error("Add the areas file first. It is the only required one.")
+            else:
+                new, errors = {}, []
+                specs = [("areas", f_areas, AREA_COLS, ["Area", "Latitude", "Longitude", "Visits"]),
+                         ("stores", f_stores, STORE_COLS, ["Category", "Latitude", "Longitude"]),
+                         ("weekly", f_weekly, ["Area", "Week", "Visits"], ["Area", "Week", "Visits"]),
+                         ("hourly", f_hourly, ["Area", "Day", "Hour", "Visits"], ["Area", "Day", "Hour", "Visits"])]
+                for key, f, wanted, required in specs:
+                    if f is None:
+                        continue
+                    df, err = read_upload(f, wanted, required)
+                    if err:
+                        errors.append(err)
+                    else:
+                        new[key] = df
+                if errors:
+                    for e in errors:
+                        st.error(e)
+                elif prepare_areas(new["areas"]).empty:
+                    st.error("The areas file has no usable rows. Check that Latitude, Longitude and Visits are numbers.")
+                else:
+                    st.session_state["upload"] = new
+                    st.rerun()
+        if b2.button("Back to demo data", **STRETCH):
+            st.session_state.pop("upload", None)
+            st.rerun()
+    elif view == "Templates":
+        st.caption("Download a template, replace the rows with your own, then upload it on the Upload view.")
+        demo = prepare_areas(demo_areas())
+        t = st.columns(4)
+        t[0].download_button("Areas template", demo.to_csv(index=False), file_name="areas_template.csv", mime="text/csv", **STRETCH)
+        t[1].download_button("Stores template", make_stores(demo).to_csv(index=False), file_name="stores_template.csv", mime="text/csv", **STRETCH)
+        t[2].download_button("Weekly template", make_weekly(demo).to_csv(index=False), file_name="weekly_template.csv", mime="text/csv", **STRETCH)
+        t[3].download_button("Hourly template", make_hourly(demo).round(1).to_csv(index=False), file_name="hourly_template.csv", mime="text/csv", **STRETCH)
+    else:
+        c1, c2 = st.columns(2, gap="large")
+        with c1:
+            st.markdown(
+                "**Where the data comes from**  \n"
+                "Demo visits, rent, weekly and hourly patterns are simulated. Upload CSVs to use your own. "
+                "Store locations can come from OpenStreetMap or Google Places (your API key) under Data source in the sidebar. "
+                "Map data © OpenStreetMap contributors (ODbL). OpenStreetMap has no foot traffic, so visits stay simulated until you upload them.")
+            st.markdown(
+                "**Site score**  \n"
+                "Demand (visits), under-served gap (visits per store) and baseline opportunity are each scaled 0 to 1 across the areas, then combined into a score out of 100.")
+        with c2:
+            st.markdown(
+                "**Where to open**  \n"
+                "For the chosen business type each area is scored on visits, the gap in stores of that type (visits divided by stores plus one) and rent. "
+                "Budget sets the weights: Low 35/35/30, Medium 45/40/15, High 50/50/0 for demand, gap and affordability. "
+                "A missing Rent Index is estimated from visits and is only a rough guide.")
+            st.markdown(
+                "**Forecast and limits**  \n"
+                "Ridge regression on a trend term, plus yearly seasonality with 40+ weeks of history. The last weeks are held out to pick the lowest-error model. "
+                "Distances are straight-line and projections assume recent patterns continue, so treat results as a starting point for site visits.")
+
+
+
+# ---------------------------------------------------------------- Help centre
+SUPPORT_EMAIL = "doleykrishna170@gmail.com"
+
+FAQS = [
+    ("Why do the numbers look the same every time?", "The built-in demo data is simulated so the app always works. Upload your own areas, weekly and hourly files on the Data page to see real numbers."),
+    ("How do I load real shops?", "Open Data source in the sidebar and choose OpenStreetMap (free) or Google Places (needs your own API key). Both are cached for 24 hours."),
+    ("What does the site score mean?", "It combines demand (visits), visits per store, and a baseline opportunity score, each scaled across your areas, into a number out of 100."),
+    ("How does Where to open pick areas?", "For your business type it scores each area on visits, the gap in stores of that type, and rent. The rent budget changes how much rent counts."),
+    ("Which file formats can I upload?", "CSV only. Only the areas file is required: Area, Latitude, Longitude, Visits. Download templates on the Data page to see the exact columns."),
+    ("The map or a chart is empty. Why?", "Check the sidebar filters. If every area or category is deselected, or the time window has no data, views have nothing to draw. Use Reset filters."),
+    ("How accurate is the forecast?", "It tests itself on the most recent weeks and shows the error next to the chart. It assumes recent patterns continue, so it cannot see new openings or events."),
+]
+
+
+def page_help():
+    page_header("Help centre", "Quick answers, and how to reach us.")
+    view = switch(["Quick start", "FAQ", "Contact"], "help_view")
+    if view == "Quick start":
+        steps = [("1", "Filter", "Pick areas, categories and a time window in the sidebar."),
+                 ("2", "Explore", "Check the heat map, peak hours and competitors."),
+                 ("3", "Decide", "Use Where to open to rank areas and test the profit."),
+                 ("4", "Use your data", "Upload CSVs on the Data page to replace the demo numbers.")]
+        for col, (n, t, d) in zip(st.columns(4, gap="small"), steps):
+            col.markdown(f'<div class="gp-pick"><div class="gp-pick-top">Step {n}</div><div class="gp-name">{t}</div>'
+                         f'<div class="gp-why">{html.escape(d)}</div></div>', unsafe_allow_html=True)
+    elif view == "FAQ":
+        c1, c2 = st.columns(2, gap="medium")
+        for i, (q, a) in enumerate(FAQS):
+            with (c1 if i % 2 == 0 else c2), st.expander(q):
+                st.write(a)
+    else:
+        left, right = st.columns([1, 1.2], gap="medium")
+        with left, panel("Email us"):
+            if SUPPORT_EMAIL:
+                link = f"mailto:{SUPPORT_EMAIL}?subject={quote('GeoPulse help')}&body={quote('What I was doing:' + chr(10) + chr(10) + 'What happened:' + chr(10) + chr(10) + 'Page:')}"
+                st.markdown(f"**{html.escape(SUPPORT_EMAIL)}**")
+                if hasattr(st, "link_button"):
+                    st.link_button("Write an email", link, **STRETCH)
+                else:
+                    st.markdown(f"[Write an email]({link})")
+            else:
+                st.info("No contact email is set yet. Add it to SUPPORT_EMAIL in app.py.")
+        with right, panel("For a faster answer, include"):
+            st.markdown("- The page and view you were on\n- What you expected and what happened\n"
+                        "- Whether you used demo data or your own files\n- The sidebar filters you had selected")
+
+
+# =====================================================================
+# MOBILITY MODULES: GPS pings, store catchments, overlap, simulator
+# =====================================================================
+MOB_TONES = ["blue", "teal", "amber", "plum", "blue", "teal"]
+ORANGE_HI = "#f47230"
+_MAPKEY = "map" if hasattr(go, "Scattermap") else "mapbox"
+
+
+@st.cache_data(show_spinner="Preparing simulated GPS data…", ttl=86400)
+def mob_demo():
+    stores = mb.make_stores()
+    return stores, mb.make_pings(stores)
+
+
+@st.cache_data(show_spinner="Validating GPS pings…")
+def mob_prepare(raw: pd.DataFrame):
+    return mb.validate_pings(raw)
+
+
+@st.cache_data(show_spinner="Calculating catchments…")
+def mob_analyze(pings: pd.DataFrame, stores: pd.DataFrame, radius: float, min_pings: int) -> dict:
+    return mb.analyze(pings, stores, radius, min_pings)
+
+
+def mob_reset() -> None:
+    for k in list(st.session_state.keys()):
+        if k.startswith(("mob_dates_", "mob_cats_")) or k in ("mob_hours", "mob_radius", "mob_minp"):
+            st.session_state.pop(k, None)
+
+
+def _mob_load_view(name: str, src: str, d0, d1, cat_opts: list) -> None:
+    v = st.session_state.get("mob_views", {}).get(name)
+    if not v or v.get("src") != src:
+        return
+    lo, hi = v["dates"]
+    st.session_state[f"mob_dates_{src}_{d0}_{d1}"] = (max(lo, d0), min(hi, d1))
+    st.session_state["mob_hours"] = tuple(v["hours"])
+    st.session_state[f"mob_cats_{src}"] = [c for c in v["cats"] if c in cat_opts] or cat_opts
+    st.session_state["mob_radius"] = int(v["radius"])
+    st.session_state["mob_minp"] = int(v["min"])
+
+
+def mob_context():
+    """Loads the GPS data, draws the mobility filters in the sidebar and returns the analysis (or None)."""
+    up = st.session_state.get("mob_upload")
+    if up:
+        stores_all, raw, src = up["stores"], up["pings"], "Uploaded"
+    else:
+        stores_all, raw = mob_demo()
+        src = "Simulated"
+    clean, report = mob_prepare(raw)
+    if clean.empty:
+        empty_state("📡", "No valid GPS pings", "Every row failed validation. Open Data quality to see why.")
+        return None
+    d0, d1 = clean["Date"].min().date(), clean["Date"].max().date()
+    cat_opts = sorted(stores_all["Category"].unique())
+    with st.sidebar.expander("Mobility filters", expanded=True):
+        dr = st.date_input("Date range", value=(d0, d1), min_value=d0, max_value=d1, key=f"mob_dates_{src}_{d0}_{d1}")
+        a, b = (dr[0], dr[-1]) if isinstance(dr, (tuple, list)) and len(dr) else (dr, dr)
+        h0, h1 = st.slider("Hours of day", 0, 23, (0, 23), key="mob_hours")
+        cats = st.multiselect("Store categories", cat_opts, default=cat_opts, key=f"mob_cats_{src}")
+        radius = st.slider("Catchment radius (m)", 100, 1000, 500, step=50, key="mob_radius",
+                           help="A ping is matched to a store when it is within this distance of it.")
+        min_p = st.slider("Pings to link a device to a store", 1, 15, 5, key="mob_minp",
+                          help="A device counts as associated with a store only after this many pings inside its catchment. Higher values ignore people just passing by.")
+        st.button("Reset mobility filters", on_click=mob_reset, key="mob_reset_btn", **STRETCH)
+        views = st.session_state.setdefault("mob_views", {})
+        vname = st.text_input("Save this view as", key="mob_view_name", placeholder="For example: Weekend evenings")
+        if st.button("Save view", key="mob_view_save", **STRETCH) and vname.strip():
+            views[vname.strip()] = {"dates": (a, b), "hours": (h0, h1), "cats": list(cats or cat_opts), "radius": radius, "min": min_p, "src": src}
+        mine = [n for n, v in views.items() if v.get("src") == src]
+        if mine:
+            vpick = st.selectbox("Saved views", mine, key="mob_view_pick")
+            st.button("Load view", key="mob_view_load", on_click=_mob_load_view, args=(vpick, src, d0, d1, cat_opts), **STRETCH)
+            st.caption("Saved views last for this browser session.")
+    keep = (clean["Date"] >= pd.Timestamp(a)) & (clean["Date"] <= pd.Timestamp(b)) & clean["Hour"].between(h0, h1)
+    pf = clean[keep]
+    sf = stores_all[stores_all["Category"].isin(cats or cat_opts)].reset_index(drop=True)
+    if pf.empty or sf.empty:
+        empty_state("🔍", "Nothing matches these filters", "Widen the date range, hours or store categories in the sidebar.")
+        return None
+    try:
+        res = mob_analyze(pf, sf, float(radius), int(min_p))
+    except Exception:
+        st.error("The catchments could not be calculated for this selection. Try different filters or check your uploaded files on the Data quality page.")
+        return None
+    return {"res": res, "clean": clean, "report": report, "stores_all": stores_all, "src": src,
+            "radius": float(radius), "min_pings": int(min_p), "a": a, "b": b, "d0": d0, "d1": d1}
+
+
+def mob_header(title: str, sub: str, M: dict) -> None:
+    badges = (f'<span class="gp-badge">{html.escape(M["src"])} GPS data</span>'
+              f'<span class="gp-badge">{M["a"]:%d %b} to {M["b"]:%d %b %Y}</span>'
+              f'<span class="gp-badge">{M["radius"]:.0f} m catchments</span>')
+    st.markdown(f'<div class="gp-head"><div><div class="gp-h1">{html.escape(title)}</div>'
+                f'<div class="gp-sub2">{html.escape(sub)}</div></div><div class="gp-badges">{badges}</div></div>', unsafe_allow_html=True)
+    if M["src"] == "Simulated":
+        st.markdown(f'<div style="color:{MUTED};font-size:.8rem;margin:.35rem 0 .6rem">⚠️ <b>Simulated data.</b> Devices are simulated, '
+                    'not real customers or verified visits. Use the Data quality page to load your own GPS files.</div>', unsafe_allow_html=True)
+
+
+def mob_kpi(icon, label, value, sub, tone, page, hero=False) -> None:
+    with st.container(key=f"mobkpi_{re.sub(r'[^a-z0-9]+', '_', label.lower())}"):
+        st.markdown(f'<div class="gp-kpi compact {tone}"><div class="gp-kpi-l">{icon} {html.escape(label)}</div>'
+                    f'<div class="gp-kpi-v">{html.escape(value)}</div><div class="gp-kpi-s">{html.escape(sub)}</div></div>', unsafe_allow_html=True)
+        st.page_link(page, label="Open analysis", icon=":material/arrow_forward:")
+
+
+# ---------------------------------------------------------------- map helpers
+def _scatter(**kw):
+    return (go.Scattermap if _MAPKEY == "map" else go.Scattermapbox)(**kw)
+
+
+def _density(**kw):
+    return (go.Densitymap if _MAPKEY == "map" else go.Densitymapbox)(**kw)
+
+
+def _zoom_for(lats, lons) -> float:
+    span = max(float(np.ptp(lats)), float(np.ptp(lons)) * 0.9, 0.01)
+    return float(np.clip(np.log2(560 / span) - 0.5, 9, 15.5))
+
+
+def circle_layers(stores: pd.DataFrame, radius: float, color: str, opacity: float = 0.13) -> list:
+    if stores.empty:
+        return []
+    fc = {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {}, "geometry": {"type": "Polygon", "coordinates": [mb.circle_polygon(r.Latitude, r.Longitude, radius)]}}
+        for r in stores.itertuples()]}
+    return [dict(sourcetype="geojson", source=fc, type="fill", color=color, opacity=opacity, below="traces"),
+            dict(sourcetype="geojson", source=fc, type="line", color=color, opacity=0.8, line=dict(width=1.3), below="traces")]
+
+
+def map_figure(traces: list, layers: list, lats, lons, height: int = 520, center=None, zoom=None):
+    fig = go.Figure(traces)
+    ctr = center or (float(np.mean(lats)), float(np.mean(lons)))
+    fig.update_layout(**{_MAPKEY: dict(style="carto-positron", center=dict(lat=ctr[0], lon=ctr[1]),
+                                       zoom=zoom or _zoom_for(lats, lons), layers=layers)},
+                      margin=dict(l=0, r=0, t=0, b=0), height=height, paper_bgcolor="rgba(0,0,0,0)", showlegend=True,
+                      legend=dict(orientation="h", y=0.01, x=0.01, bgcolor="rgba(255,255,255,.88)", font=dict(size=11)))
+    return fig
+
+
+def store_traces(S: pd.DataFrame, colors: dict, focus=None, labels: bool = True) -> list:
+    """One marker trace per category. With focus, every other store is dimmed."""
+    out = []
+    for cat, g in S.groupby("Category"):
+        op = [1.0 if (focus is None or i in focus) else 0.28 for i in g.index]
+        out.append(_scatter(
+            lat=g["Latitude"], lon=g["Longitude"], mode="markers+text" if labels else "markers", name=cat,
+            text=g["Store"] if labels else None, textposition="top center", textfont=dict(size=10, color=TEXT),
+            marker=dict(size=14, color=colors.get(cat, RIVER), opacity=op),
+            customdata=np.stack([g["Store"], g["Name"], g["Unique devices"], g["Matched pings"]], axis=1),
+            hovertemplate="<b>%{customdata[0]} · %{customdata[1]}</b><br>%{customdata[2]} devices · %{customdata[3]} pings<extra></extra>"))
+    return out
+
+
+def ping_trace(P: pd.DataFrame, cap: int = 12000, color=None, name="GPS pings", opacity=0.5):
+    d = P.sample(min(len(P), cap), random_state=1) if len(P) > cap else P
+    nearest = d["Nearest"].to_numpy()
+    return _scatter(
+        lat=d["Latitude"], lon=d["Longitude"], mode="markers", name=name,
+        marker=dict(size=4, opacity=opacity, color=color if color else np.where(d["Matched"], TEA, "#98A2B3")),
+        customdata=np.stack([d["DeviceID"], d["Timestamp"].dt.strftime("%d %b %H:%M"), np.round(d["NearestDist"].to_numpy(), 0)], axis=1),
+        hovertemplate="Device %{customdata[0]}<br>%{customdata[1]}<br>nearest store %{customdata[2]} m away<extra></extra>")
+
+
+def mob_csv(df: pd.DataFrame, name: str, key: str) -> None:
+    st.download_button("Download CSV", df.to_csv(index=False).encode("utf-8"), file_name=name, mime="text/csv", key=key, **STRETCH)
+
+
+def fmt_hour(h) -> str:
+    return "n/a" if h is None or h < 0 else f"{int(h):02d}:00"
+
+
+# ---------------------------------------------------------------- 1. Executive overview
+def page_mob_overview():
+    M = mob_context()
+    if M is None:
+        return
+    res = M["res"]
+    k, S, P = res["kpi"], res["stores"], res["pings"]
+    notes = mb.build_insights(res)
+    mob_header("Executive overview", "How people move around your stores, from valid GPS pings.", M)
+    if notes:
+        takeaway(html.escape(notes[0]))
+    cols = st.columns(6, gap="small")
+    items = [
+        ("📡", "Total GPS pings", f'{k["total_pings"]:,}', "valid, after cleaning", P_MOB["explorer"]),
+        ("📱", "Unique devices", f'{k["unique_devices"]:,}', "simulated devices" if M["src"] == "Simulated" else "distinct, anonymised", P_MOB["time"]),
+        ("🏪", "Active stores", f'{k["active_stores"]} of {k["stores"]}', "with linked devices", P_MOB["stores"]),
+        ("🎯", "Matched pings", f'{k["matched_pings"]:,}', f'inside a {M["radius"]:.0f} m catchment', P_MOB["catchment"]),
+        ("🔗", "Multi-store devices", f'{k["devices_multi"]:,}', f'{k["overlap_rate"]:.0f}% of linked devices', P_MOB["cannibal"]),
+        ("✅", "Data match rate", f'{k["match_rate"]:.1f}%', "matched ÷ valid pings", P_MOB["quality"]),
+    ]
+    for i, (c, (ic, lab, val, sub, pg_)) in enumerate(zip(cols, items)):
+        with c:
+            mob_kpi(ic, lab, val, sub, MOB_TONES[i], pg_)
+
+    left, right = st.columns([1.5, 1], gap="medium")
+    with left, card("mob_ov_left"):
+        t1, t2, t3 = st.tabs(["GPS activity", "Hourly traffic", "Coverage map"])
+        with t1:
+            daily = P.groupby("Date").agg(Pings=("DeviceID", "size"), Matched=("Matched", "sum")).reset_index()
+            fig = px.area(daily, x="Date", y=["Pings", "Matched"], color_discrete_sequence=[RIVER, TEA])
+            fig.update_layout(legend_title_text="", xaxis_title=None, yaxis_title=None, legend=dict(orientation="h", y=1.08, x=0))
+            show(style(fig, 340).update_layout(margin=dict(l=0, r=0, t=10, b=0)))
+        with t2:
+            hr = P.groupby("Hour").agg(Pings=("DeviceID", "size"), Matched=("Matched", "sum")).reindex(range(24), fill_value=0).reset_index()
+            fig = px.bar(hr, x="Hour", y="Pings", color_discrete_sequence=["#BFD3FB"])
+            fig.add_scatter(x=hr["Hour"], y=hr["Matched"], mode="lines+markers", name="Matched", line=dict(color=TEA, width=3))
+            fig.update_layout(showlegend=False, xaxis=dict(dtick=2, title=None), yaxis_title=None)
+            show(style(fig, 340).update_layout(margin=dict(l=0, r=0, t=10, b=0)))
+        with t3:
+            colors = cat_colors(list(S["Category"].unique()))
+            show(map_figure([ping_trace(P, 6000, opacity=0.35)] + store_traces(S, colors), circle_layers(S, M["radius"], RIVER),
+                            S["Latitude"], S["Longitude"], height=340))
+    with right, card("mob_ov_right"):
+        r1, r2, r3 = st.tabs(["Top 5 stores", "Categories", "Single vs multi"])
+        with r1:
+            top = S.sort_values("Unique devices", ascending=False).head(5).sort_values("Unique devices")
+            top = top.assign(Label=top["Store"] + " · " + top["Name"])
+            fig = px.bar(top, x="Unique devices", y="Label", orientation="h", text="Unique devices")
+            fig.update_traces(marker_color=[RIVER if v == top["Unique devices"].max() else "#A9C2F8" for v in top["Unique devices"]],
+                              texttemplate="%{text:,.0f}", textposition="outside", cliponaxis=False)
+            fig.update_layout(showlegend=False, xaxis_title=None, yaxis_title=None, bargap=.35)
+            fig.update_xaxes(showgrid=False, showticklabels=False)
+            show(style(fig, 340).update_layout(margin=dict(l=0, r=40, t=6, b=0)))
+        with r2:
+            cat = S.groupby("Category").size().reset_index(name="Stores")
+            fig = px.pie(cat, names="Category", values="Stores", hole=.62, color="Category", color_discrete_map=cat_colors(list(cat["Category"])))
+            fig.update_traces(textinfo="percent", marker=dict(line=dict(color="#FFFFFF", width=3)))
+            fig.update_layout(legend=dict(orientation="h", x=.5, xanchor="center", y=-.02, font=dict(size=11)), margin=dict(l=0, r=0, t=4, b=0), height=340,
+                              annotations=[dict(text=f"<b>{len(S)}</b><br><sup>stores</sup>", x=.5, y=.5, showarrow=False, font=dict(size=24, color=TEXT))])
+            st.plotly_chart(fig, theme=None, **STRETCH)
+        with r3:
+            one = k["devices_one"] - k["devices_multi"]
+            fig = px.pie(names=["One store", "Two or more stores"], values=[one, k["devices_multi"]], hole=.62,
+                         color=["One store", "Two or more stores"], color_discrete_map={"One store": RIVER, "Two or more stores": GAMOSA})
+            fig.update_traces(textinfo="percent", marker=dict(line=dict(color="#FFFFFF", width=3)))
+            fig.update_layout(legend=dict(orientation="h", x=.5, xanchor="center", y=-.02), margin=dict(l=0, r=0, t=4, b=0), height=340,
+                              annotations=[dict(text=f'<b>{k["devices_one"]:,}</b><br><sup>linked devices</sup>', x=.5, y=.5, showarrow=False, font=dict(size=20, color=TEXT))])
+            st.plotly_chart(fig, theme=None, **STRETCH)
+    cap, dl = st.columns([4, 1], gap="small")
+    cap.caption(f'Data period {M["d0"]:%d %b %Y} to {M["d1"]:%d %b %Y}. {"Simulated, anonymised pings." if M["src"] == "Simulated" else "Your uploaded pings."} '
+                "Each KPI links to the page that explains it, and your filters carry over.")
+    try:
+        pdf = mb.build_report_pdf(res, {"source": M["src"], "period": f'{M["a"]:%d %b} to {M["b"]:%d %b %Y}', "radius": M["radius"], "min_pings": M["min_pings"]}, M["report"])
+        dl.download_button("Download PDF report", pdf, file_name="geopulse_report.pdf", mime="application/pdf", key="mob_dl_pdf", **STRETCH)
+    except ImportError:
+        dl.caption("PDF export needs reportlab in requirements.txt.")
+    except Exception:
+        dl.caption("The PDF could not be built for this selection.")
+
+
+# ---------------------------------------------------------------- 2. Mobility explorer
+def page_mob_explorer():
+    M = mob_context()
+    if M is None:
+        return
+    res = M["res"]
+    S, P, R = res["stores"], res["pings"], M["radius"]
+    mob_header("Mobility explorer", "GPS pings, catchments and movement on one map.", M)
+    c1, c2, c3 = st.columns([2.2, 1.2, 1.2], gap="small")
+    layers_sel = c1.multiselect("Map layers", ["GPS pings", "Stores", "Catchments", "Heatmap", "Movement", "Clusters"],
+                                default=["Stores", "Catchments", "Heatmap"], key="mob_layers")
+    store_opts = ["None"] + [f"{r.Store} · {r.Name}" for r in S.itertuples()]
+    pick = c2.selectbox("Highlight a store", store_opts, key="mob_sel_store")
+    devs = ["All devices"] + sorted(P["DeviceID"].unique().tolist())
+    dev = c3.selectbox("Device", devs, key="mob_sel_dev")
+
+    hi = None
+    if pick != "None":
+        found = S.index[S["Store"] == pick.split(" · ")[0]]
+        hi = int(found[0]) if len(found) else None
+    focus, near_idx = None, set()
+    if hi is not None:
+        d = mb.haversine_m(S["Latitude"].to_numpy(float), S["Longitude"].to_numpy(float), S.loc[hi, "Latitude"], S.loc[hi, "Longitude"])
+        near_idx = {int(i) for i in np.where((d < 2 * R) & (np.arange(len(S)) != hi))[0]}
+        focus = {hi} | near_idx
+
+    traces, layers = [], []
+    P_view = P if dev == "All devices" else P[P["DeviceID"] == dev]
+    if "Heatmap" in layers_sel:
+        h = P_view.sample(min(len(P_view), 30000), random_state=2)
+        traces.append(_density(lat=h["Latitude"], lon=h["Longitude"], z=np.ones(len(h)), radius=14, name="Ping density", showscale=False,
+                               colorscale=[[0, "rgba(37,125,224,0)"], [.4, "rgba(37,125,224,.35)"], [.75, "rgba(244,114,48,.6)"], [1, "rgba(220,60,61,.85)"]]))
+    if "Clusters" in layers_sel:
+        cell = 0.004
+        g = (P_view.assign(cy=np.floor(P_view["Latitude"] / cell), cx=np.floor(P_view["Longitude"] / cell))
+             .groupby(["cy", "cx"]).agg(n=("DeviceID", "size"), lat=("Latitude", "mean"), lon=("Longitude", "mean")).reset_index())
+        if not g.empty:
+            traces.append(_scatter(lat=g["lat"], lon=g["lon"], mode="markers+text", name="Clusters", text=g["n"].astype(str),
+                                   marker=dict(size=10 + 34 * np.sqrt(g["n"] / g["n"].max()), color=RIVER, opacity=.45), textfont=dict(size=10, color="#0e3d7e"),
+                                   hovertemplate="%{text} pings<extra></extra>"))
+    if "GPS pings" in layers_sel:
+        if hi is not None and dev == "All devices":
+            samp = P.sample(min(len(P), 12000), random_state=1)
+            ins = mb.haversine_m(samp["Latitude"].to_numpy(float), samp["Longitude"].to_numpy(float), S.loc[hi, "Latitude"], S.loc[hi, "Longitude"]) <= R
+            traces.append(ping_trace(samp, 12000, color=np.where(ins, ORANGE_HI, "#CBD2DC"), name="Pings (selected catchment in orange)"))
+        else:
+            traces.append(ping_trace(P_view, 12000))
+    if "Movement" in layers_sel:
+        if dev == "All devices":
+            st.caption("Pick a device above to draw its movement path.")
+        else:
+            path = P_view.sort_values("Timestamp")
+            traces.append(_scatter(lat=path["Latitude"], lon=path["Longitude"], mode="lines+markers", name=f"Path of {dev}",
+                                   line=dict(width=2, color=GAMOSA), marker=dict(size=6, color=GAMOSA),
+                                   customdata=path["Timestamp"].dt.strftime("%d %b %H:%M"), hovertemplate="%{customdata}<extra></extra>"))
+    if "Stores" in layers_sel:
+        traces += store_traces(S, cat_colors(list(S["Category"].unique())), focus)
+    if "Catchments" in layers_sel:
+        if hi is None:
+            layers += circle_layers(S, R, RIVER)
+        else:
+            layers += circle_layers(S.loc[[i for i in S.index if i not in focus]], R, RIVER, 0.05)
+            layers += circle_layers(S.loc[sorted(near_idx)], R, GAMOSA, 0.16) if near_idx else []
+            layers += circle_layers(S.loc[[hi]], R, RIVER, 0.22)
+    if not traces and not layers:
+        empty_state("🗺️", "No layers selected", "Choose at least one map layer above.")
+        return
+    if not traces:  # keep the map alive with an invisible trace
+        traces = [_scatter(lat=[S["Latitude"].mean()], lon=[S["Longitude"].mean()], mode="markers", marker=dict(size=1, opacity=0), showlegend=False, hoverinfo="skip")]
+    mcol, dcol = st.columns([3.1, 1.1], gap="medium")
+    with mcol, card("mob_explorer_map"):
+        show(map_figure(traces, layers, S["Latitude"], S["Longitude"], height=540))
+    with dcol, panel("Details"):
+        if hi is None:
+            st.markdown("Select a store to highlight its catchment and nearby competing stores. Other points are dimmed.")
+            st.caption("Hover any ping to see its device, time and nearest store. Pings are sampled for speed (max 12,000 shown).")
+        else:
+            r = S.loc[hi]
+            st.markdown(f'**{r["Store"]} · {r["Name"]}**  \n{r["Category"]} · {r["Address"]}')
+            st.markdown(f'📍 {r["Latitude"]:.5f}, {r["Longitude"]:.5f}')
+            a, b = st.columns(2)
+            a.metric("Unique devices", f'{int(r["Unique devices"]):,}')
+            b.metric("Matched pings", f'{int(r["Matched pings"]):,}')
+            a.metric("Peak hour", fmt_hour(r["Peak hour"]))
+            b.metric("Overlap", f'{r["Overlap rate %"]:.0f}% ({r["Overlap level"]})')
+            if near_idx:
+                st.markdown("**Nearby competing stores**")
+                for i in sorted(near_idx):
+                    n = S.loc[i]
+                    st.caption(f'{n["Store"]} · {n["Name"]} ({n["Category"]})')
+            else:
+                st.caption("No other store has an overlapping catchment.")
+
+
+# ---------------------------------------------------------------- 3. Store intelligence
+def page_mob_stores():
+    M = mob_context()
+    if M is None:
+        return
+    res = M["res"]
+    S, P = res["stores"], res["pings"]
+    mob_header("Store intelligence", "One profile per store, and side-by-side comparison.", M)
+    view = switch(["Store profile", "Compare stores", "All stores"], "mob_stores_view")
+    labels = {f"{r.Store} · {r.Name}": i for i, r in zip(S.index, S.itertuples())}
+    if view == "Store profile":
+        pick = st.selectbox("Store", list(labels), key="mob_prof_store")
+        i = labels[pick]
+        r = S.loc[i]
+        k = st.columns(6, gap="small")
+        vals = [("Category", r["Category"]), ("Unique devices", f'{int(r["Unique devices"]):,}'), ("Matched pings", f'{int(r["Matched pings"]):,}'),
+                ("Avg ping distance", f'{r["Avg distance (m)"]:.0f} m'), ("Overlap", f'{r["Overlap rate %"]:.0f}% · {r["Overlap level"]}'), ("Catchment overlap", f'{r["Catchment area overlap %"]:.0f}%')]
+        for c, (lab, v) in zip(k, vals):
+            c.metric(lab, v)
+        st.caption(f'📍 {r["Address"]} · {r["Latitude"]:.5f}, {r["Longitude"]:.5f}')
+        with card("mob_profile"):
+            t1, t2, t3 = st.tabs(["Hourly traffic", "Daily trend", "Nearby stores"])
+            with t1:
+                fig = px.bar(mb.store_hourly(res, i), x="Hour", y="Pings", color_discrete_sequence=[RIVER])
+                fig.update_layout(xaxis=dict(dtick=2, title=None), yaxis_title=None)
+                show(style(fig, 300).update_layout(margin=dict(l=0, r=0, t=10, b=0)))
+            with t2:
+                d = mb.store_daily(res, i)
+                if d.empty:
+                    st.caption("No pings in this catchment for the current filters.")
+                else:
+                    fig = px.area(d, x="Date", y="Pings")
+                    fig.update_traces(line=dict(color=RIVER, width=3), fillcolor="rgba(37,125,224,.12)")
+                    fig.update_layout(xaxis_title=None, yaxis_title=None)
+                    show(style(fig, 300).update_layout(margin=dict(l=0, r=0, t=10, b=0)))
+            with t3:
+                d = mb.haversine_m(S["Latitude"].to_numpy(float), S["Longitude"].to_numpy(float), r["Latitude"], r["Longitude"])
+                nb = S.assign(**{"Distance (m)": d.round(0)}).drop(index=i).sort_values("Distance (m)").head(6)
+                nb["Catchments overlap"] = nb["Distance (m)"] < 2 * M["radius"]
+                pr = res["pairs"]
+                shared = {}
+                for _, q in pr.iterrows():
+                    if q["Store A"] == r["Store"]:
+                        shared[q["Store B"]] = q["Shared devices"]
+                    elif q["Store B"] == r["Store"]:
+                        shared[q["Store A"]] = q["Shared devices"]
+                nb["Shared devices"] = nb["Store"].map(shared).fillna(0).astype(int)
+                st.dataframe(nb[["Store", "Name", "Category", "Distance (m)", "Catchments overlap", "Shared devices"]], hide_index=True, **STRETCH)
+    elif view == "Compare stores":
+        sel = st.multiselect("Choose two or three stores", list(labels), default=list(labels)[:2], max_selections=3, key="mob_cmp_sel")
+        if len(sel) < 2:
+            empty_state("⚖️", "Pick at least two stores", "Choose two or three stores to see them side by side.")
+        else:
+            ids = [s.split(" · ")[0] for s in sel]
+            st.dataframe(mb.compare_stores(res, ids), hide_index=True, **STRETCH)
+            frames = [mb.store_hourly(res, labels[s]).assign(Store=s.split(" · ")[0]) for s in sel]
+            fig = px.line(pd.concat(frames), x="Hour", y="Pings", color="Store", markers=True, color_discrete_sequence=SERIES)
+            fig.update_layout(xaxis=dict(dtick=2, title=None), yaxis_title=None, legend_title_text="")
+            with card("mob_cmp_chart"):
+                show(style(fig, 280).update_layout(margin=dict(l=0, r=0, t=10, b=0)))
+    else:
+        show_cols = ["Store", "Name", "Category", "Area", "Unique devices", "Matched pings", "Avg distance (m)", "Peak hour", "Overlap rate %", "Overlap level", "Nearby stores", "Catchment area overlap %"]
+        tbl = S[show_cols].sort_values("Unique devices", ascending=False).copy()
+        tbl["Peak hour"] = tbl["Peak hour"].map(fmt_hour)
+        st.dataframe(tbl, hide_index=True, height=420, **STRETCH)
+        mob_csv(tbl, "geopulse_stores.csv", "mob_dl_stores")
+
+
+# ---------------------------------------------------------------- 4. Catchment analysis
+def page_mob_catchment():
+    M = mob_context()
+    if M is None:
+        return
+    res = M["res"]
+    S, P, k, R = res["stores"], res["pings"], res["kpi"], M["radius"]
+    mob_header("Catchment analysis", f"{R:.0f} m buffers around each store, and where they overlap.", M)
+    pairs = res["pairs"]
+    n_over = int(pairs["Catchments overlap"].sum())
+    left, right = st.columns([1.7, 1], gap="medium")
+    with left, card("mob_catch_map"):
+        show_density = st.toggle("Show ping density", value=True, key="mob_catch_density")
+        colors = cat_colors(list(S["Category"].unique()))
+        traces = []
+        if show_density:
+            h = P.sample(min(len(P), 30000), random_state=2)
+            traces.append(_density(lat=h["Latitude"], lon=h["Longitude"], z=np.ones(len(h)), radius=12, showscale=False, name="Ping density",
+                                   colorscale=[[0, "rgba(37,125,224,0)"], [.4, "rgba(37,125,224,.3)"], [.75, "rgba(244,114,48,.55)"], [1, "rgba(220,60,61,.8)"]]))
+        traces += store_traces(S, colors)
+        # overlapping stores in orange, others blue
+        over_ids = set(pairs.loc[pairs["Catchments overlap"], "Store A"]) | set(pairs.loc[pairs["Catchments overlap"], "Store B"])
+        ov = S[S["Store"].isin(over_ids)]
+        alone = S[~S["Store"].isin(over_ids)]
+        layers = circle_layers(alone, R, RIVER, 0.12) + circle_layers(ov, R, GAMOSA, 0.16)
+        show(map_figure(traces, layers, S["Latitude"], S["Longitude"], height=500))
+        st.caption("Blue circles stand alone. Orange circles overlap another store's catchment, so the shared area is darker.")
+    with right:
+        with panel("Coverage and overlap"):
+            a, b = st.columns(2)
+            a.metric("Pings in a catchment", f'{k["match_rate"]:.1f}%', help="Matched pings divided by valid pings.")
+            b.metric("Pings in 2+ catchments", f'{k["pings_multi_catchment"]:,}')
+            a.metric("Overlapping store pairs", f"{n_over}")
+            b.metric("Stores sharing an area", f"{len(over_ids)} of {len(S)}")
+        with panel("Catchment competition score"):
+            st.markdown(f'**Region-wide:** {k["overlap_rate"]:.1f}%  \n'
+                        f'<span style="color:{MUTED};font-size:.82rem">devices linked to 2+ stores ÷ devices linked to at least 1 store, × 100. Denominator: all linked devices in the region.</span>', unsafe_allow_html=True)
+            d = S.sort_values("Overlap rate %", ascending=True).tail(8)
+            fig = px.bar(d, x="Overlap rate %", y="Store", orientation="h", text="Overlap rate %")
+            fig.update_traces(marker_color=[GAMOSA if v >= mb.OVERLAP_LEVELS[1] else ("#F5B38F" if v >= mb.OVERLAP_LEVELS[0] else "#A9C2F8") for v in d["Overlap rate %"]],
+                              texttemplate="%{text:.0f}%", textposition="outside", cliponaxis=False)
+            fig.update_layout(xaxis_title=None, yaxis_title=None, bargap=.3)
+            fig.update_xaxes(showgrid=False, showticklabels=False, range=[0, 120])
+            show(style(fig, 250).update_layout(margin=dict(l=0, r=30, t=4, b=0)))
+            st.caption("Store-specific: devices at that store also linked to another store ÷ devices at that store. Top 8 shown.")
+
+
+# ---------------------------------------------------------------- 5. Cannibalization insights
+def page_mob_cannibal():
+    M = mob_context()
+    if M is None:
+        return
+    res = M["res"]
+    S, P, k, pairs = res["stores"], res["pings"], res["kpi"], res["pairs"]
+    mob_header("Cannibalization insights", "Potential cannibalization indicators from shared devices.", M)
+    st.caption("Shared devices show that two stores draw on the same people. GPS proximity alone cannot show customers switching or sales being lost, so read these as potential indicators.")
+    a = st.columns(4, gap="small")
+    a[0].metric("Multi-store devices", f'{k["devices_multi"]:,}')
+    a[1].metric("Overlap rate (region)", f'{k["overlap_rate"]:.0f}%')
+    lv = S["Overlap level"].value_counts()
+    a[2].metric("High-overlap stores", int(lv.get("High", 0)), help=f"Overlap rate of {mb.OVERLAP_LEVELS[1]:.0f}% or more.")
+    a[3].metric("Low-overlap stores", int(lv.get("Low", 0)), help=f"Overlap rate below {mb.OVERLAP_LEVELS[0]:.0f}%.")
+    view = switch(["Overlap matrix", "Network", "Top pairs", "Distribution", "Daily trend"], "mob_can_view")
+    with card("mob_can_body"):
+        if view == "Overlap matrix":
+            ids = list(S["Store"])
+            A = res["assoc"].astype(np.int32)
+            mat = A.T @ A
+            fig = px.imshow(mat, x=ids, y=ids, color_continuous_scale=SEQ_BLUE, aspect="auto", labels=dict(color="Shared devices"))
+            fig.update_layout(coloraxis_colorbar=dict(thickness=10, len=.8))
+            show(style(fig, 460).update_layout(margin=dict(l=0, r=0, t=10, b=0)))
+            st.caption("Each cell is the number of distinct devices linked to both stores. The diagonal is each store's own device count.")
+        elif view == "Network":
+            top_n = st.slider("Strongest links to draw", 5, 60, 25, key="mob_net_n")
+            n = len(S)
+            ang = np.linspace(0, 2 * np.pi, n, endpoint=False)
+            xy = {sid: (np.cos(a_), np.sin(a_)) for sid, a_ in zip(S["Store"], ang)}
+            tp = pairs[pairs["Shared devices"] > 0].head(top_n)
+            fig = go.Figure()
+            mx = max(float(tp["Shared devices"].max()), 1.0) if not tp.empty else 1.0
+            for r in tp.itertuples():
+                (x0, y0), (x1, y1) = xy[r[1]], xy[r[2]]
+                fig.add_trace(go.Scatter(x=[x0, x1], y=[y0, y1], mode="lines", line=dict(width=0.8 + 7 * r[5] / mx, color="rgba(37,125,224,.35)"),
+                                         hovertemplate=f"{r[1]} & {r[2]}: {int(r[5])} shared devices<extra></extra>", showlegend=False))
+            colors = cat_colors(list(S["Category"].unique()))
+            fig.add_trace(go.Scatter(x=[xy[s][0] for s in S["Store"]], y=[xy[s][1] for s in S["Store"]], mode="markers+text", text=S["Store"], textposition="top center",
+                                     marker=dict(size=12 + 24 * S["Unique devices"] / max(S["Unique devices"].max(), 1), color=[colors[c] for c in S["Category"]], line=dict(color="#fff", width=2)),
+                                     customdata=S["Name"], hovertemplate="%{text} · %{customdata}<extra></extra>", showlegend=False))
+            fig.update_xaxes(visible=False)
+            fig.update_yaxes(visible=False, scaleanchor="x")
+            show(style(fig, 460).update_layout(margin=dict(l=0, r=0, t=10, b=0)))
+            st.caption("Stores sit on a circle. Line thickness is shared devices; marker size is each store's linked devices.")
+        elif view == "Top pairs":
+            tp = pairs.head(12)[["Store A", "Store B", "Shared devices", "Overlap % of smaller store", "Jaccard %", "Distance (m)", "Catchments overlap", "Same category"]]
+            st.dataframe(tp, hide_index=True, **STRETCH)
+            mob_csv(pairs, "geopulse_store_pairs.csv", "mob_dl_pairs")
+            st.markdown("**Compare a pair**")
+            c1, c2 = st.columns(2)
+            ids = list(S["Store"])
+            s1 = c1.selectbox("Store A", ids, index=0, key="mob_pair_a")
+            s2 = c2.selectbox("Store B", ids, index=min(1, len(ids) - 1), key="mob_pair_b")
+            if s1 == s2:
+                st.caption("Choose two different stores.")
+            else:
+                st.dataframe(mb.compare_stores(res, [s1, s2]), hide_index=True, **STRETCH)
+                row = pairs[((pairs["Store A"] == s1) & (pairs["Store B"] == s2)) | ((pairs["Store A"] == s2) & (pairs["Store B"] == s1))]
+                if not row.empty:
+                    r = row.iloc[0]
+                    st.caption(f'Shared devices: {int(r["Shared devices"]):,} ({r["Overlap % of smaller store"]:.0f}% of the smaller store) · {r["Distance (m)"]:.0f} m apart.')
+        elif view == "Distribution":
+            per = res["assoc"].sum(1)
+            dist = pd.Series(np.minimum(per[per > 0], 4)).value_counts().sort_index().reset_index()
+            dist.columns = ["Stores", "Devices"]
+            dist["Stores"] = dist["Stores"].map(lambda v: "4 or more" if v == 4 else str(v))
+            fig = px.bar(dist, x="Stores", y="Devices", text="Devices", color_discrete_sequence=[RIVER])
+            fig.update_traces(texttemplate="%{text:,}", textposition="outside", cliponaxis=False)
+            fig.update_layout(xaxis_title="Stores a device is linked to", yaxis_title=None)
+            show(style(fig, 360).update_layout(margin=dict(l=0, r=0, t=10, b=0)))
+            lvl = S["Overlap level"].value_counts().reindex(["Low", "Medium", "High"], fill_value=0)
+            st.caption(f"Store overlap levels: {lvl['Low']} low, {lvl['Medium']} medium, {lvl['High']} high (thresholds {mb.OVERLAP_LEVELS[0]:.0f}% and {mb.OVERLAP_LEVELS[1]:.0f}%).")
+        else:
+            m = P[P["Matched"]]
+            d = m.groupby("Date").agg(All=("DeviceID", "size"), Overlap=("NStores", lambda s: int((s >= 2).sum()))).reset_index()
+            d["Share %"] = (d["Overlap"] / d["All"] * 100).round(1)
+            fig = px.line(d, x="Date", y="Share %", markers=True, color_discrete_sequence=[GAMOSA])
+            fig.update_layout(xaxis_title=None, yaxis_title="% of matched pings in 2+ catchments")
+            show(style(fig, 360).update_layout(margin=dict(l=0, r=0, t=10, b=0)))
+    ins = [i for i in mb.build_insights(res)[1:3]]
+    for t in ins:
+        takeaway(html.escape(t))
+
+
+# ---------------------------------------------------------------- 6. Time and traffic
+def page_mob_time():
+    M = mob_context()
+    if M is None:
+        return
+    res = M["res"]
+    S, P = res["stores"], res["pings"]
+    mob_header("Time & traffic", "Hourly and daily mobility around your stores.", M)
+    c1, c2 = st.columns([1.4, 2], gap="small")
+    scope = c1.selectbox("Scope", ["All catchments"] + [f"{r.Store} · {r.Name}" for r in S.itertuples()], key="mob_time_scope")
+    with c2:
+        view = switch(["Hourly", "Day × hour", "Daily trend"], "mob_time_view")
+    if scope == "All catchments":
+        T = P[P["Matched"]]
+    else:
+        T = P[mb.pings_in_store(res, int(S.index[S["Store"] == scope.split(" · ")[0]][0]))]
+    if T.empty:
+        empty_state("🕒", "No pings in this scope", "Choose another store or widen the filters.")
+        return
+    hrs = T.groupby("Hour").size().reindex(range(24), fill_value=0)
+    peak = int(hrs.idxmax())
+    takeaway(f"Traffic peaks at <b>{peak:02d}:00</b> ({hrs.max() / hrs.sum() * 100:.0f}% of pings in this scope).")
+    with card("mob_time_body"):
+        if view == "Hourly":
+            fig = px.bar(hrs.reset_index().rename(columns={0: "Pings"}), x="Hour", y="Pings")
+            fig.update_traces(marker_color=[RIVER if h == peak else "#BFD3FB" for h in range(24)])
+            fig.update_layout(xaxis=dict(dtick=2, title=None), yaxis_title=None)
+            show(style(fig, 380).update_layout(margin=dict(l=0, r=0, t=10, b=0)))
+        elif view == "Day × hour":
+            z = T.assign(Day=T["Timestamp"].dt.dayofweek).groupby(["Day", "Hour"]).size().unstack(fill_value=0).reindex(index=range(7), columns=range(24), fill_value=0)
+            fig = px.imshow(z.to_numpy(), x=list(range(24)), y=DAYS, color_continuous_scale=SEQ_BLUE, aspect="auto", labels=dict(x="Hour", y="", color="Pings"))
+            fig.update_layout(coloraxis_colorbar=dict(thickness=10))
+            show(style(fig, 380).update_layout(margin=dict(l=0, r=0, t=10, b=0)))
+        else:
+            d = T.groupby("Date").size().reset_index(name="Pings")
+            fig = px.area(d, x="Date", y="Pings")
+            fig.update_traces(line=dict(color=RIVER, width=3), fillcolor="rgba(37,125,224,.12)")
+            fig.update_layout(xaxis_title=None, yaxis_title=None)
+            show(style(fig, 380).update_layout(margin=dict(l=0, r=0, t=10, b=0)))
+    mob_csv(hrs.reset_index().rename(columns={0: "Pings"}), "geopulse_hourly_traffic.csv", "mob_dl_hours")
+
+
+# ---------------------------------------------------------------- 7. Scenario simulator
+def _sim_set(lat: float, lon: float) -> None:
+    st.session_state["mob_sim_lat"], st.session_state["mob_sim_lon"] = float(lat), float(lon)
+
+
+def page_mob_simulator():
+    M = mob_context()
+    if M is None:
+        return
+    res = M["res"]
+    S, R = res["stores"], M["radius"]
+    mob_header("Scenario simulator", "Test a hypothetical new store location against the observed GPS data.", M)
+    st.session_state.setdefault("mob_sim_lat", round(float(S["Latitude"].mean()), 5))
+    st.session_state.setdefault("mob_sim_lon", round(float(S["Longitude"].mean()), 5))
+    left, right = st.columns([1.7, 1], gap="medium")
+    with right:
+        with panel("Proposed store"):
+            st.number_input("Latitude", min_value=mb.BBOX[0], max_value=mb.BBOX[2], step=0.001, format="%.5f", key="mob_sim_lat")
+            st.number_input("Longitude", min_value=mb.BBOX[1], max_value=mb.BBOX[3], step=0.001, format="%.5f", key="mob_sim_lon")
+            rad = st.slider("Hypothetical catchment radius (m)", 100, 1000, int(R), step=50, key="mob_sim_rad")
+            cats = sorted(set(S["Category"]) | set(mb.CATEGORIES))
+            cat = st.selectbox("Store category", cats, key="mob_sim_cat")
+            sug = mb.suggest_spots(res, 3)
+            if not sug.empty:
+                st.caption("High-traffic spots that no catchment covers:")
+                for j, r in enumerate(sug.itertuples()):
+                    st.button(f"Spot {j + 1}: {r.Devices} devices outside catchments", key=f"mob_spot_{j}", on_click=_sim_set, args=(r.Latitude, r.Longitude), **STRETCH)
+            st.button("Move to the centre of the stores", on_click=_sim_set, args=(S["Latitude"].mean(), S["Longitude"].mean()), key="mob_sim_center", **STRETCH)
+    lat, lon = float(st.session_state["mob_sim_lat"]), float(st.session_state["mob_sim_lon"])
+    sim = mb.simulate_site(res, lat, lon, float(rad), cat)
+    with left, card("mob_sim_map"):
+        colors = cat_colors(list(S["Category"].unique()))
+        traces = store_traces(S, colors)
+        traces.append(_scatter(lat=[lat], lon=[lon], mode="markers+text", name="Proposed store", text=["New"], textposition="top center",
+                               marker=dict(size=18, color=ORANGE_HI), hovertemplate="Proposed store<extra></extra>"))
+        if not sug.empty:
+            traces.append(_scatter(lat=sug["Latitude"], lon=sug["Longitude"], mode="markers", name="Uncovered traffic", marker=dict(size=11, color="#98A2B3"),
+                                   hovertemplate="%{customdata} devices outside catchments<extra></extra>", customdata=sug["Devices"]))
+        layers = circle_layers(S, R, RIVER, 0.08) + circle_layers(pd.DataFrame({"Latitude": [lat], "Longitude": [lon]}), float(rad), ORANGE_HI, 0.2)
+        show(map_figure(traces, layers, S["Latitude"], S["Longitude"], height=520))
+    with right, panel("Hypothetical location evaluation"):
+        st.markdown('<span class="gp-badge">Illustrative scenario</span>', unsafe_allow_html=True)
+        a, b = st.columns(2)
+        a.metric("Devices observed", f'{sim["devices"]:,}', help=f'Devices with at least {M["min_pings"]} pings within {rad} m of this point.')
+        b.metric("Existing catchments overlapping", len(sim["overlapping"]))
+        a.metric("Already linked to a store", "n/a" if np.isnan(sim["shared_pct"]) else f'{sim["shared_pct"]:.0f}%')
+        b.metric("New to your network", f'{sim["devices_new"]:,}')
+        pct = sim["percentile"]
+        if sim["devices"] and not np.isnan(pct):
+            st.caption(f'More observed devices than {pct:.0f}% of your existing stores (median store: {sim["median_existing"]:.0f}).')
+        if sim["same_category_close"]:
+            st.caption(f'{sim["same_category_close"]} existing {cat} store(s) have overlapping catchments.')
+        if not sim["overlapping"].empty:
+            st.dataframe(sim["overlapping"].head(5), hide_index=True, **STRETCH)
+        st.caption("These are counts of observed devices, not predicted sales or guaranteed success. Sales, revenue or validated demand data are needed for those claims.")
+
+
+# ---------------------------------------------------------------- 8. Data quality and methodology
+def _mob_upload_box() -> None:
+    with st.expander("Use your own GPS data"):
+        st.caption("Pings need DeviceID, Latitude, Longitude and Timestamp. Stores need Latitude and Longitude (plus Store, Name and Category if you have them). Use anonymised device IDs only.")
+        pf = st.file_uploader("GPS pings (CSV)", type="csv", key="mob_up_pings")
+        sf = st.file_uploader("Stores (CSV)", type="csv", key="mob_up_stores")
+        c1, c2 = st.columns(2)
+        if c1.button("Use these files", disabled=not (pf and sf), key="mob_up_go", **STRETCH):
+            try:
+                pings = mb.normalize_pings(pd.read_csv(pf, nrows=500_000))
+                stores = mb.normalize_stores(pd.read_csv(sf))
+                if stores.empty:
+                    raise ValueError("The stores file has no usable rows.")
+                st.session_state["mob_upload"] = {"pings": pings, "stores": stores}
+                st.session_state["mob_processed_at"] = pd.Timestamp.now()
+                st.rerun()
+            except Exception as e:
+                st.error(f"Could not read the files. {e}")
+        if "mob_upload" in st.session_state and c2.button("Back to simulated data", key="mob_up_reset", **STRETCH):
+            st.session_state.pop("mob_upload", None)
+            st.rerun()
+
+
+def page_mob_quality():
+    M = mob_context()
+    if M is None:
+        _mob_upload_box()
+        return
+    res, rep = M["res"], M["report"]
+    mob_header("Data quality & methodology", "What was checked, what was removed and how every number is calculated.", M)
+    k = res["kpi"]
+    c = st.columns(4, gap="small")
+    valid = int(rep.loc[rep["Check"] == "Valid pings used", "Rows"].iloc[0])
+    total = int(rep.loc[rep["Check"] == "Records received", "Rows"].iloc[0])
+    c[0].metric("Records received", f"{total:,}")
+    c[1].metric("Valid pings", f"{valid:,}", f"{valid / max(total, 1) * 100:.1f}%", delta_color="off")
+    c[2].metric("Data match rate", f'{k["match_rate"]:.1f}%', help="Matched pings divided by valid pings in the current filters.")
+    c[3].metric("Data period", f'{M["d0"]:%d %b} to {M["d1"]:%d %b}')
+    left, right = st.columns([1.3, 1], gap="medium")
+    with left, panel("Validation checks"):
+        st.dataframe(rep, hide_index=True, column_config={"Share %": st.column_config.NumberColumn(format="%.2f")}, **STRETCH)
+        mob_csv(rep, "geopulse_validation_report.csv", "mob_dl_report")
+    with right, panel("Where the rows went"):
+        drop = rep[~rep["Check"].isin(["Records received", "Valid pings used"])]
+        fig = px.bar(drop, x="Rows", y="Check", orientation="h", text="Rows", color_discrete_sequence=[GAMOSA])
+        fig.update_traces(texttemplate="%{text:,}", textposition="outside", cliponaxis=False)
+        fig.update_layout(xaxis_title=None, yaxis_title=None, bargap=.4)
+        fig.update_xaxes(showgrid=False, showticklabels=False)
+        show(style(fig, 230).update_layout(margin=dict(l=0, r=40, t=4, b=0)))
+        st.session_state.setdefault("mob_processed_at", pd.Timestamp.now())
+        st.caption(f'Data freshness: latest ping {M["clean"]["Timestamp"].max():%d %b %Y %H:%M}; processed {st.session_state["mob_processed_at"]:%d %b %Y %H:%M} this session. '
+                   f'Source: {M["src"].lower()}.')
+    with st.expander("Methodology and definitions", expanded=False):
+        st.markdown(
+            f"""
+**Ping.** One GPS record: an anonymised DeviceID, a latitude and longitude, and a timestamp.
+
+**Valid ping.** Has all four fields, coordinates in range and not exactly 0, 0, a location inside the Guwahati study area, and is not an exact duplicate.
+
+**Catchment.** A circle of **{M["radius"]:.0f} m** around a store (straight-line distance, haversine). A ping is **matched** when it falls inside at least one catchment.
+
+**Associated device.** A device with at least **{M["min_pings"]} pings** inside a store's catchment. This ignores people who only walk past.
+
+**Overlap rate (region-wide).** Devices associated with 2 or more stores ÷ devices associated with at least 1 store × 100. The denominator is every linked device in the region.
+
+**Overlap rate (per store).** Devices at that store that are also associated with another store ÷ devices at that store × 100. The denominator is that store's own devices. Levels: Low below {mb.OVERLAP_LEVELS[0]:.0f}%, Medium up to {mb.OVERLAP_LEVELS[1]:.0f}%, High above.
+
+**Catchment area overlap.** Share of a store's circle that lies inside another store's circle (sampled on 400 points).
+
+**Peak hour.** The hour of day with the most matched pings in that catchment.
+
+**Limits.** GPS proximity shows shared catchments, not customers switching or sales lost. Pings are a sample of devices, not all shoppers. {"The demo pings are simulated and anonymised; they illustrate the method, not real behaviour." if M["src"] == "Simulated" else "Results are only as good as the uploaded data."}
+""")
+    _mob_upload_box()
+
+
+# ---------------------------------------------------------------- 9. Ask GeoPulse
+def _ask(q: str) -> None:
+    st.session_state["mob_q"] = q
+
+
+def page_mob_assistant():
+    M = mob_context()
+    if M is None:
+        return
+    res = M["res"]
+    mob_header("Ask GeoPulse", "Answers come from the numbers calculated for your current filters.", M)
+    st.caption("A rule-based helper, not a language model: it only reads calculated metrics, so it cannot invent figures.")
+    cols = st.columns(3, gap="small")
+    for i, q in enumerate(mb.SUGGESTED):
+        cols[i % 3].button(q, key=f"mob_sq_{i}", on_click=_ask, args=(q,), **STRETCH)
+    q = st.text_input("Or ask your own question", key="mob_q", placeholder="For example: Compare S001 and S005")
+    if q.strip():
+        with card("mob_answer"):
+            st.markdown(mb.answer(q, res))
+    notes = mb.build_insights(res)
+    if notes:
+        with panel("Automated insights for these filters"):
+            for t in notes:
+                st.markdown(f"- {t}")
+
+
+# ---------------------------------------------------------------- Company and legal pages
+LEGAL_UPDATED = "5 December 2026"
+
+
+def legal_block(title: str, body: str) -> None:
+    with card("legal_" + re.sub(r"\W+", "_", title.lower()).strip("_")):
+        st.markdown(f'<div class="gp-panel-title">{html.escape(title)}</div>', unsafe_allow_html=True)
+        st.markdown(body)
+
+
+def page_about():
+    page_header("About GeoPulse", "Retail location intelligence for Guwahati, Assam.")
+    left, right = st.columns([1.3, 1], gap="medium")
+    with left:
+        legal_block("Our mission", (
+            "Choosing where to open a shop is expensive to get wrong. GeoPulse turns footfall, competitor and rent "
+            "data into a clear, ranked view of which areas of Guwahati deserve a site visit.\n\n"
+            "It is built for small retailers, franchise planners and analysts who want a data-backed starting point "
+            "without needing a GIS team."))
+        legal_block("What it is, and what it is not", (
+            "GeoPulse helps you **shortlist** areas. Demo numbers are simulated, forecasts assume recent patterns continue, "
+            "and distances are straight-line. Treat every result as a starting point and confirm it with an on-the-ground visit."))
+    with right:
+        legal_block("At a glance", (
+            "- **Coverage:** Guwahati, Assam\n"
+            "- **Store data:** simulated, OpenStreetMap or Google Places\n"
+            "- **Your data:** upload CSVs to replace the demo numbers\n"
+            "- **Map data:** © OpenStreetMap contributors"))
+        legal_block("Get in touch", "Questions or feedback? Visit the **Contact** page.")
+
+
+def page_features():
+    page_header("Features", "Everything GeoPulse can do, page by page.")
+    feats = [
+        ("Executive overview", "Six clickable KPIs, GPS activity, hourly traffic, top stores and a coverage map on one screen."),
+        ("Mobility map", "Toggle GPS pings, stores, catchments, heat map, movement paths and clusters. Highlight a store to dim the rest."),
+        ("Store intelligence", "A profile for every store, plus side-by-side comparison of two or three stores."),
+        ("Catchment analysis", "Catchment circles from 100 to 1,000 m, overlapping zones and a catchment competition score."),
+        ("Cannibalization insights", "Overlap matrix, store network, top pairs and low, medium or high overlap levels."),
+        ("Time & traffic", "Hourly, day-by-hour and daily trends for all catchments or a single store."),
+        ("Scenario simulator", "Place a hypothetical store and see observed devices, overlap with existing stores and uncovered hot spots."),
+        ("Data quality", "Validation report, methodology, data freshness and upload of your own GPS and store files."),
+        ("Ask GeoPulse", "Questions answered from the calculated metrics, plus automatic insights for your filters."),
+        ("Area analysis", "Where to open, Compare & forecast, Explore and Area overview for area-level decisions."),
+        ("Bring your own data", "Upload CSVs for areas, visits and stores, or GPS pings and stores. Templates show the columns."),
+        ("Live store sources", "Load shops from OpenStreetMap for free, or from Google Places with your own API key."),
+    ]
+    for row in range(0, len(feats), 4):
+        for col, (t, d) in zip(st.columns(4, gap="small"), feats[row:row + 4]):
+            col.markdown(f'<div class="gp-pick"><div class="gp-name">{html.escape(t)}</div>'
+                         f'<div class="gp-why">{html.escape(d)}</div></div>', unsafe_allow_html=True)
+        st.write("")
+    takeaway("Start on <b>Overview</b>, narrow with the sidebar filters, then use <b>Where to open</b> to decide.")
+
+
+def page_contact():
+    page_header("Contact", "Questions, feedback or a bug to report? We would like to hear from you.")
+    left, right = st.columns([1.2, 1], gap="medium")
+    with left, panel("Send a message"):
+        name = st.text_input("Your name", key="ct_name")
+        subject = st.text_input("Subject", value="GeoPulse enquiry", key="ct_subject")
+        message = st.text_area("Message", height=160, key="ct_msg")
+        if SUPPORT_EMAIL:
+            body = (f"Hi,\n\n{message}\n\nRegards,\n{name}").strip()
+            link = f"mailto:{SUPPORT_EMAIL}?subject={quote(subject)}&body={quote(body)}"
+            if hasattr(st, "link_button"):
+                st.link_button("Open in my email app", link, **STRETCH)
+            else:
+                st.markdown(f"[Open in my email app]({link})")
+            st.caption("This opens your own email app with the message filled in. Nothing is sent or stored by GeoPulse.")
+        else:
+            st.info("No contact email is set yet. Add it to SUPPORT_EMAIL in app.py.")
+    with right:
+        with panel("Email"):
+            st.markdown(f"**{html.escape(SUPPORT_EMAIL)}**" if SUPPORT_EMAIL else "Not set")
+            st.caption("We aim to reply within a few working days.")
+        with panel("For a faster answer, include"):
+            st.markdown("- The page and view you were on\n- What you expected and what happened\n"
+                        "- Whether you used demo data or your own files\n- The sidebar filters you had selected")
+
+
+def page_privacy():
+    page_header("Privacy Policy", f"Last updated {LEGAL_UPDATED}.")
+    legal_block("Summary", (
+        "GeoPulse does not ask you to create an account, does not sell data and has no advertising or analytics trackers of its own. "
+        "This page explains what the app processes and which outside services it contacts."))
+    legal_block("1. Information we process", (
+        "- **Files you upload** (areas, weekly, hourly and store CSVs) are read into your browser session to draw charts and maps. "
+        "They are not written to a database by the app and are cleared when your session ends.\n"
+        "- **Filter and page choices** are held in session state so the app can remember them while you use it.\n"
+        "- **Messages you email us** (via the Contact page) go through your own email app. We keep them only as long as needed to reply.\n"
+        "- **Google Places API key**, if you enter one, is used only to make requests for your session. Prefer adding it to app secrets on a deployed app."))
+    legal_block("2. Outside services the app contacts", (
+        "To work, your browser or the app server connects to third parties, who can see your IP address and basic request details under their own policies:\n"
+        "- **OpenStreetMap / Overpass API:** store lists and map tiles.\n"
+        "- **Esri:** satellite imagery and place labels on the map.\n"
+        "- **Google Places API:** only if you choose it as the store source.\n"
+        "- **Google Fonts and cdnjs:** fonts and the map library.\n"
+        "- **Your hosting provider:** may keep server logs (for example IP addresses and timestamps)."))
+    legal_block("3. How we use information", (
+        "Only to provide the features you ask for: analysing your selection, loading store data and answering your messages. "
+        "We do not use your uploaded data to profile you, and we do not sell or rent it."))
+    legal_block("4. Caching and retention", (
+        "Store lists fetched from OpenStreetMap or Google Places are cached on the server for up to 24 hours to save requests. "
+        "Uploaded files are not intentionally kept after your session."))
+    legal_block("5. Your choices and rights", (
+        "You can clear your session by closing the tab or refreshing, use the demo data without uploading anything, and ask us to delete any email "
+        "correspondence. Depending on where you live, you may have rights to access, correct or delete personal data; contact us to exercise them."))
+    legal_block("6. Security", (
+        "Data is sent over HTTPS when the app is hosted with it. No online service is completely secure, so avoid uploading personal or confidential data you do not need."))
+    legal_block("7. Children", "GeoPulse is a business analytics tool and is not directed at children.")
+    legal_block("8. Changes and contact", (
+        f"We may update this policy and will change the date above when we do. Questions: **{html.escape(SUPPORT_EMAIL)}**."))
+    st.caption("This page is a plain-language template, not legal advice. Have it reviewed against the laws that apply to you before relying on it.")
+
+
+def page_cookies():
+    page_header("Cookie Policy", f"Last updated {LEGAL_UPDATED}.")
+    legal_block("What are cookies?", (
+        "Cookies are small files a website stores in your browser. Some are essential for a site to work; others measure use or show ads."))
+    legal_block("Cookies and similar storage on GeoPulse", (
+        "| Type | Purpose | Set by |\n|---|---|---|\n"
+        "| Essential | Keeps your session working (for example Streamlit's security and session handling) | Streamlit framework / hosting provider |\n"
+        "| Analytics | None used by the app | n/a |\n"
+        "| Advertising | None used by the app | n/a |\n\n"
+        "Your filters and uploads live in session state on the server, not in cookies."))
+    legal_block("Third-party content", (
+        "Map tiles, fonts and scripts are loaded from OpenStreetMap, Esri, Google Fonts and cdnjs. These providers may set their own cookies or log your IP address. "
+        "Check their policies for details."))
+    legal_block("Managing cookies", (
+        "You can block or delete cookies in your browser settings. Blocking essential cookies may stop the app from working properly. "
+        "Because GeoPulse uses only essential cookies, it does not show a consent banner. If analytics or advertising is added later, this page and a consent prompt will be updated first."))
+    legal_block("Contact", f"Questions about this policy: **{html.escape(SUPPORT_EMAIL)}**.")
+    st.caption("This page is a plain-language template, not legal advice. Check which cookies your own hosting setup adds and adjust the table to match.")
+
+
+# =====================================================================
+# APP SHELL
+# =====================================================================
+def password_gate() -> None:
+    """Optional login. Set APP_PASSWORD in Streamlit secrets to turn it on."""
+    try:
+        password = st.secrets.get("APP_PASSWORD")
+    except Exception:
+        password = None
+    if not password or st.session_state.get("authed"):
+        return
+    st.title("GeoPulse")
+    st.caption("Enter the password to continue.")
+    entered = st.text_input("Password", type="password")
+    if st.button("Sign in"):
+        if hmac.compare_digest(str(entered), str(password)):
+            st.session_state["authed"] = True
+            st.rerun()
+        else:
+            st.error("That password is not correct.")
+    st.stop()
+
+
+def reset_filters() -> None:
+    for k in ("f_areas", "f_cats", "f_window"):
+        st.session_state.pop(k, None)
+
+
+def get_api_key(box) -> str:
+    """Prefer Streamlit secrets (GOOGLE_PLACES_API_KEY). Fall back to a password box that lives only in this session."""
+    try:
+        k = st.secrets.get("GOOGLE_PLACES_API_KEY")
+    except Exception:
+        k = None
+    if k:
+        box.caption("Google Places key loaded from app secrets.")
+        return str(k).strip()
+    k = box.text_input("Google Places API key", type="password", key="gp_key",
+                       help="Kept only for this browser session and never written to disk or shown again. For a deployed app, add GOOGLE_PLACES_API_KEY to Streamlit secrets instead.")
+    n_areas = len(prepare_areas(st.session_state["upload"]["areas"])) if "areas" in st.session_state.get("upload", {}) else len(demo_areas())
+    box.caption(f"One full load makes up to {google_request_estimate(n_areas):,} Google requests, billed to your key, then is cached for 24 hours.")
+    return k.strip()
+
+
+def build_context(compact: bool = False) -> dict:
+    sb = st.sidebar
+    filt = sb.expander("Area filters (for Area analysis pages)", expanded=False) if compact else sb.container()  # drawn first, filled once the data (and so the filter options) is known
+    src = sb.expander("Data source", expanded=str(st.session_state.get("store_source", "Simulated")).startswith("Google"))
+    up = st.session_state.get("upload", {})
+    has_upload = "stores" in up
+    source = src.selectbox(
+        "Retailer source", ["Simulated", "OpenStreetMap (all shops)", "Google Places (API key)"], key="store_source", index=0,
+        disabled=has_upload, help="Simulated is instant. OpenStreetMap is free and lists most shops. Google Places usually has the most complete list but needs your own API key.",
+    )
+    api_key = ""
+    if source.startswith("Google") and not has_upload:
+        api_key = get_api_key(src)
+    data = load_data("Uploaded" if has_upload else source, api_key)
+
+    opts_a = list(data["areas"]["Area"])
+    opts_c = sorted(data["stores"]["Category"].unique()) or list(CATS)
+    st.session_state["f_areas"] = [a for a in st.session_state.get("f_areas", opts_a) if a in opts_a] or opts_a
+    st.session_state["f_cats"] = [c for c in st.session_state.get("f_cats", opts_c) if c in opts_c] or opts_c
+    st.session_state.setdefault("f_window", 52)
+    with filt:
+        for note in data["notes"]:
+            st.warning(note)
+        st.markdown('<div class="gp-side-label">Filters</div>', unsafe_allow_html=True)
+        f_areas = st.multiselect("Areas", opts_a, key="f_areas")
+        f_cats = st.multiselect("Store categories", opts_c, key="f_cats")
+        window = st.select_slider("Time window", options=[12, 26, 52], key="f_window", format_func=lambda w: f"Last {w} weeks")
+        st.markdown(f'<div class="gp-filter-chip">{len(f_areas)} of {len(opts_a)} areas · {len(f_cats)} of {len(opts_c)} categories · last {window} weeks</div>', unsafe_allow_html=True)
+        st.button("Reset filters", on_click=reset_filters, **STRETCH)
+
+    areas = data["areas"][data["areas"]["Area"].isin(f_areas)].copy()
+    stores = data["stores"][data["stores"]["Area"].isin(f_areas) & data["stores"]["Category"].isin(f_cats)].reset_index(drop=True)
+    areas["Retail Stores"] = areas["Area"].map(stores.groupby("Area").size()).fillna(0).astype(int)
+
+    all_stores = data["all_stores"][data["all_stores"]["Category"].isin(f_cats)].reset_index(drop=True)
+    weekly = data["weekly"][data["weekly"]["Area"].isin(f_areas)]
+    if not weekly.empty:
+        cutoff = sorted(weekly["Week"].unique())[-window:][0]
+        weekly = weekly[weekly["Week"] >= cutoff]
+    hourly = data["hourly"][data["hourly"]["Area"].isin(f_areas)]
+
+    sb.caption("Guwahati, Assam · Map data © OpenStreetMap contributors")
+    return {"areas": areas.reset_index(drop=True), "stores": stores, "all_stores": all_stores, "weekly": weekly, "hourly": hourly,
+            "mode": data["mode"], "store_src": data["store_src"]}
+
+
+password_gate()
+
+st.sidebar.markdown(
+    '<div class="gp-brand"><div class="gp-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>'
+    '<div><div class="gp-brand-name">GeoPulse</div><div class="gp-brand-sub">Retail mobility analytics</div></div></div>',
+    unsafe_allow_html=True)
+
+P_MOB = {
+    "overview": st.Page(page_mob_overview, title="Overview", icon=":material/dashboard:", default=True),
+    "explorer": st.Page(page_mob_explorer, title="Map", icon=":material/map:", url_path="mobility-map"),
+    "stores": st.Page(page_mob_stores, title="Stores", icon=":material/storefront:", url_path="stores"),
+    "catchment": st.Page(page_mob_catchment, title="Catchments", icon=":material/radar:", url_path="catchments"),
+    "cannibal": st.Page(page_mob_cannibal, title="Overlap", icon=":material/hub:", url_path="cannibalization"),
+    "time": st.Page(page_mob_time, title="Traffic", icon=":material/schedule:", url_path="time-traffic"),
+    "simulator": st.Page(page_mob_simulator, title="Simulator", icon=":material/tune:", url_path="simulator"),
+    "quality": st.Page(page_mob_quality, title="Quality", icon=":material/verified_user:", url_path="data-quality"),
+    "assistant": st.Page(page_mob_assistant, title="Ask", icon=":material/chat:", url_path="ask"),
+}
+P_AREA = [
+    st.Page(page_overview, title="Areas", icon=":material/dashboard:", url_path="area-overview"),
+    st.Page(page_explore, title="Explore", icon=":material/map:", url_path="explore"),
+    st.Page(page_where, title="Where to open", icon=":material/pin_drop:", url_path="where-to-open"),
+    st.Page(page_compare, title="Compare", icon=":material/compare_arrows:", url_path="compare"),
+    st.Page(page_data, title="Data", icon=":material/upload_file:", url_path="data"),
+    st.Page(page_help, title="Help", icon=":material/help:", url_path="help"),
+]
+P_ABOUT = st.Page(page_about, title="About", icon=":material/info:", url_path="about")
+P_FEATURES = st.Page(page_features, title="Features", icon=":material/auto_awesome:", url_path="features")
+P_CONTACT = st.Page(page_contact, title="Contact", icon=":material/mail:", url_path="contact")
+P_PRIVACY = st.Page(page_privacy, title="Privacy Policy", icon=":material/lock:", url_path="privacy-policy")
+P_COOKIES = st.Page(page_cookies, title="Cookie Policy", icon=":material/cookie:", url_path="cookie-policy")
+ALL_PAGES = list(P_MOB.values()) + P_AREA + [P_ABOUT, P_FEATURES, P_CONTACT, P_PRIVACY, P_COOKIES]
+_hidden_nav = True
+try:
+    pg = st.navigation(ALL_PAGES, position="hidden")  # the menu is drawn below, so About / Legal pages stay out of it
+except TypeError:  # older Streamlit: fall back to the default sidebar menu
+    pg = st.navigation(ALL_PAGES)
+    _hidden_nav = False
+
+if _hidden_nav:
+    with st.container(key="gp_nav"):
+        for _col, _page in zip(st.columns(len(P_MOB), gap="small"), P_MOB.values()):
+            _col.page_link(_page)
+        _row = st.columns([1.2] + [1] * len(P_AREA), gap="small")
+        _row[0].caption("Area analysis")
+        for _col, _page in zip(_row[1:], P_AREA):
+            _col.page_link(_page)
+
+CTX = build_context(compact=pg.title in {p_.title for p_ in P_MOB.values()})
+if CTX["areas"].empty:
+    st.warning("No areas are selected. Choose at least one area in the sidebar.")
+    st.stop()
+
+pg.run()
+
+
+# Footer links on every page
+st.markdown("---")
+_links = [(P_ABOUT, "About"), (P_FEATURES, "Features"), (P_CONTACT, "Contact"), (P_PRIVACY, "Privacy Policy"), (P_COOKIES, "Cookie Policy")]
+for _col, (_page, _label) in zip(st.columns(len(_links), gap="small"), _links):
+    _col.page_link(_page, label=_label)
+st.caption("© 2026 GeoPulse · Map data © OpenStreetMap contributors")
