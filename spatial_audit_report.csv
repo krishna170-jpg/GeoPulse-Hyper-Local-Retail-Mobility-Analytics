@@ -1,0 +1,11 @@
+CHECK,VALUE,STATUS,NOTE
+Total ping rows,8523.0,PASS,
+Rows with missing or unreadable timestamp/coordinates,0.0,PASS,
+Duplicate PINGID rows,0.0,PASS,PINGID should be unique
+Pings without a STOREID,0.0,PASS,0.00% of rows
+Coordinates outside valid range,0.0,PASS,
+Median ping-to-store distance (m),182.2,PASS,
+"Pings more than 1,000 m from their store",0.0,PASS,Check the catchment radius
+Unique devices,400.0,PASS,
+Devices linked to 2 or more stores,396.0,PASS,99.0% of devices
+Devices linked to 5 or more stores,0.0,PASS,Very high counts can mean a catchment radius that is too wide
