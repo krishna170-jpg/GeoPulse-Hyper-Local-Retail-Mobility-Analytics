@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: fct_device_store_visits
+    description: One row per device and store.
+    columns:
+      - {name: deviceid, tests: [not_null]}
+      - {name: storeid, tests: [not_null]}
+      - {name: ping_count, tests: [not_null]}
+  - name: fct_device_cannibalization
+    description: Percentage of unique devices linked to multiple stores, overall and per store.
+    columns:
+      - {name: scope, tests: [not_null, unique]}
+      - {name: multi_store_pct, tests: [not_null]}
+  - name: fct_daily_cannibalization
+    description: Same measure for each day.
+    columns:
+      - {name: visit_date, tests: [not_null, unique]}

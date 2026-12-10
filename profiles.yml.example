@@ -1,0 +1,14 @@
+# Copy to ~/.dbt/profiles.yml and set the environment variables. Never commit real credentials.
+geopulse:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'ACCOUNTADMIN') }}"
+      database: GEOPULSE_DB
+      warehouse: GEOPULSE_WH
+      schema: ANALYTICS
+      threads: 4

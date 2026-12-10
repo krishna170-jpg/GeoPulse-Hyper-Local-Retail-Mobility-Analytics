@@ -1,0 +1,9 @@
+name: geopulse_cannibalization
+version: "1.0.0"
+config-version: 2
+profile: geopulse
+model-paths: ["models"]
+test-paths: ["tests"]
+models:
+  geopulse_cannibalization:
+    +materialized: table

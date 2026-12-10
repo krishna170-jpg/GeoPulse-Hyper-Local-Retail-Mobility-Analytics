@@ -1,0 +1,15 @@
+version: 2
+sources:
+  - name: geopulse_raw
+    database: GEOPULSE_DB
+    schema: RAW
+    tables:
+      - name: ping_to_store
+        description: GPS pings matched to a store (loaded by Member 3 from ping_to_store.csv).
+        columns:
+          - name: pingid
+            tests: [not_null, unique]
+          - name: deviceid
+            tests: [not_null]
+          - name: storeid
+            tests: [not_null]
